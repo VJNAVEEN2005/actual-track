@@ -1,4 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
+import '../widgets/motion.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
@@ -51,7 +52,9 @@ class DashboardScreen extends StatelessWidget {
                 Text('Accounts & Liquidity', style: AppTypography.heading3),
                 Text(
                   '${provider.accounts.length} active',
-                  style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                  style: AppTypography.caption.copyWith(
+                    color: AppColors.textMuted,
+                  ),
                 ),
               ],
             ),
@@ -74,34 +77,54 @@ class DashboardScreen extends StatelessWidget {
                         color: AppColors.emeraldLight,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(Icons.account_balance_outlined, color: AppColors.emerald, size: 24),
+                      child: const Icon(
+                        Icons.account_balance_outlined,
+                        color: AppColors.emerald,
+                        size: 24,
+                      ),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('No accounts added yet', style: AppTypography.heading3.copyWith(fontSize: 15)),
+                          Text(
+                            'No accounts added yet',
+                            style: AppTypography.heading3.copyWith(
+                              fontSize: 15,
+                            ),
+                          ),
                           const SizedBox(height: 2),
                           Text(
                             'Add your bank accounts, savings, or cash wallets to track balances.',
-                            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                            style: AppTypography.caption.copyWith(
+                              color: AppColors.textMuted,
+                            ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 12),
                     ElevatedButton.icon(
-                      onPressed: () => context.read<NavigationProvider>().setIndex(3),
+                      onPressed: () =>
+                          context.read<NavigationProvider>().setIndex(3),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.emerald,
                         foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                         elevation: 0,
                       ),
                       icon: const Icon(Icons.add, size: 16),
-                      label: const Text('Add Account', style: TextStyle(fontWeight: FontWeight.w600)),
+                      label: const Text(
+                        'Add Account',
+                        style: TextStyle(fontWeight: FontWeight.w600),
+                      ),
                     ),
                   ],
                 ),
@@ -112,9 +135,13 @@ class DashboardScreen extends StatelessWidget {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: provider.accounts.length,
-                  separatorBuilder: (context, index) => const SizedBox(width: 14),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(width: 14),
                   itemBuilder: (context, index) {
-                    return AccountCard(account: provider.accounts[index]);
+                    return FadeSlideIn(
+                      index: index,
+                      child: AccountCard(account: provider.accounts[index]),
+                    );
                   },
                 ),
               ),
@@ -170,11 +197,17 @@ class DashboardScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Financial Overview', style: AppTypography.heading2.copyWith(fontSize: 20)),
+                Text(
+                  'Financial Overview',
+                  style: AppTypography.heading2.copyWith(fontSize: 20),
+                ),
                 const SizedBox(height: 2),
                 Text(
                   'Zero-based budget & ledger',
-                  style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11),
+                  style: AppTypography.caption.copyWith(
+                    color: AppColors.textMuted,
+                    fontSize: 11,
+                  ),
                 ),
               ],
             ),
@@ -187,12 +220,18 @@ class DashboardScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.emeraldLight,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.emerald.withValues(alpha: 0.3)),
+                border: Border.all(
+                  color: AppColors.emerald.withValues(alpha: 0.3),
+                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.sync_rounded, color: AppColors.emerald, size: 14),
+                  const Icon(
+                    Icons.sync_rounded,
+                    color: AppColors.emerald,
+                    size: 14,
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     'Wi-Fi Sync',
@@ -230,16 +269,25 @@ class DashboardScreen extends StatelessWidget {
               onTap: () => context.read<NavigationProvider>().setIndex(8),
               borderRadius: BorderRadius.circular(20),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.emeraldLight,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AppColors.emerald.withValues(alpha: 0.3)),
+                  border: Border.all(
+                    color: AppColors.emerald.withValues(alpha: 0.3),
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.sync_rounded, color: AppColors.emerald, size: 14),
+                    const Icon(
+                      Icons.sync_rounded,
+                      color: AppColors.emerald,
+                      size: 14,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       'Wi-Fi Sync • SQLite',
@@ -259,14 +307,20 @@ class DashboardScreen extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.emerald,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
                 elevation: 0,
               ),
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('Add Transaction', style: TextStyle(fontWeight: FontWeight.w600)),
+              label: const Text(
+                'Add Transaction',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
             ),
           ],
         ),
@@ -283,6 +337,7 @@ class DashboardScreen extends StatelessWidget {
       MetricCard(
         title: 'Spendable Liquidity',
         value: Formatters.currency(provider.liquidNetWorth),
+        amount: provider.liquidNetWorth,
         badgeText: provider.totalInvestments > 0
             ? 'Inv: ${Formatters.currency(provider.totalInvestments)}'
             : 'Liquid cash',
@@ -293,6 +348,7 @@ class DashboardScreen extends StatelessWidget {
       MetricCard(
         title: 'Monthly Inflow',
         value: Formatters.currency(provider.monthlyInflow),
+        amount: provider.monthlyInflow,
         badgeText: 'Active income',
         badgeColor: AppColors.cobalt,
         accentColor: AppColors.cobalt,
@@ -301,6 +357,7 @@ class DashboardScreen extends StatelessWidget {
       MetricCard(
         title: 'Monthly Outflow',
         value: Formatters.currency(provider.monthlyOutflow),
+        amount: provider.monthlyOutflow,
         badgeText: 'Total spend',
         badgeColor: AppColors.coral,
         accentColor: AppColors.coral,
@@ -309,6 +366,7 @@ class DashboardScreen extends StatelessWidget {
       MetricCard(
         title: 'Free to Budget',
         value: Formatters.currency(provider.availableToBudget),
+        amount: provider.availableToBudget,
         badgeText: 'Zero-based target',
         badgeColor: AppColors.violet,
         accentColor: AppColors.violet,
@@ -316,15 +374,21 @@ class DashboardScreen extends StatelessWidget {
       ),
     ];
 
+    final animated = [
+      for (var i = 0; i < cards.length; i++)
+        FadeSlideIn(index: i, child: cards[i]),
+    ];
     if (isDesktop) {
       return Row(
-        children: cards
-            .map((c) => Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: c,
-                  ),
-                ))
+        children: animated
+            .map(
+              (c) => Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: c,
+                ),
+              ),
+            )
             .toList(),
       );
     } else {
@@ -335,7 +399,7 @@ class DashboardScreen extends StatelessWidget {
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
         childAspectRatio: isTablet ? 1.8 : 1.35,
-        children: cards,
+        children: animated,
       );
     }
   }
@@ -345,8 +409,27 @@ class DashboardScreen extends StatelessWidget {
     final inflows = provider.cumulativeWeeklyInflow;
     final outflows = provider.cumulativeWeeklyOutflow;
 
-    final inflowSpots = inflows.asMap().entries.map((e) => FlSpot(e.key.toDouble(), e.value)).toList();
-    final outflowSpots = outflows.asMap().entries.map((e) => FlSpot(e.key.toDouble(), e.value)).toList();
+    // Only plot weeks that exist in this month, and no future weeks for the current month.
+    final m = provider.selectedMonth;
+    final daysInMonth = DateTime(m.year, m.month + 1, 0).day;
+    var weekCount = (daysInMonth - 1) ~/ 7 + 1;
+    final now = DateTime.now();
+    if (now.year == m.year && now.month == m.month)
+      weekCount = (now.day - 1) ~/ 7 + 1;
+    final inflowSpots = inflows
+        .take(weekCount)
+        .toList()
+        .asMap()
+        .entries
+        .map((e) => FlSpot(e.key.toDouble(), e.value))
+        .toList();
+    final outflowSpots = outflows
+        .take(weekCount)
+        .toList()
+        .asMap()
+        .entries
+        .map((e) => FlSpot(e.key.toDouble(), e.value))
+        .toList();
 
     double maxVal = 1000.0;
     for (final v in [...inflows, ...outflows]) {
@@ -368,65 +451,101 @@ class DashboardScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (!isDesktop) ...[
-            Text('Cumulative Cash Flow', style: AppTypography.heading3.copyWith(fontSize: 16)),
+            Text(
+              'Cumulative Cash Flow',
+              style: AppTypography.heading3.copyWith(fontSize: 16),
+            ),
             const SizedBox(height: 2),
-            Text('Income vs. Expenses trajectory',
-                style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11)),
+            Text(
+              'Income vs. Expenses trajectory',
+              style: AppTypography.caption.copyWith(
+                color: AppColors.textMuted,
+                fontSize: 11,
+              ),
+            ),
             const SizedBox(height: 10),
             Row(
               children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: isSurplus ? AppColors.emeraldLight : AppColors.coralLight,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: (isSurplus ? AppColors.emerald : AppColors.coral).withValues(alpha: 0.3),
+                Flexible(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
                     ),
-                  ),
-                  child: Text(
-                    '${isSurplus ? "+" : ""}${Formatters.currency(netFlow)} Net',
-                    style: TextStyle(
-                      color: isSurplus ? AppColors.emerald : AppColors.coral,
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w700,
+                    decoration: BoxDecoration(
+                      color: isSurplus
+                          ? AppColors.emeraldLight
+                          : AppColors.coralLight,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: (isSurplus ? AppColors.emerald : AppColors.coral)
+                            .withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Text(
+                      '${isSurplus ? "+" : ""}${Formatters.currency(netFlow)} Net',
+                      style: TextStyle(
+                        color: isSurplus ? AppColors.emerald : AppColors.coral,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ),
+                const SizedBox(width: 8),
                 const Spacer(),
-                _chartLegend('Inflow', AppColors.emerald),
-                const SizedBox(width: 10),
-                _chartLegend('Outflow', AppColors.coral),
+                _chartLegend('In', AppColors.emerald),
+                const SizedBox(width: 8),
+                _chartLegend('Out', AppColors.coral),
               ],
             ),
           ] else ...[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Text('Cumulative Cash Flow', style: AppTypography.heading3),
                     const SizedBox(height: 2),
-                    Text('Income vs. Expenses trajectory across weeks',
-                        style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+                    Text(
+                      'Income vs. Expenses trajectory across weeks',
+                      style: AppTypography.caption.copyWith(
+                        color: AppColors.textMuted,
+                      ),
+                    ),
                   ],
                 ),
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
-                        color: isSurplus ? AppColors.emeraldLight : AppColors.coralLight,
+                        color: isSurplus
+                            ? AppColors.emeraldLight
+                            : AppColors.coralLight,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: (isSurplus ? AppColors.emerald : AppColors.coral).withValues(alpha: 0.3),
+                          color:
+                              (isSurplus ? AppColors.emerald : AppColors.coral)
+                                  .withValues(alpha: 0.3),
                         ),
                       ),
                       child: Text(
                         '${isSurplus ? "+" : ""}${Formatters.currency(netFlow)} Net',
                         style: TextStyle(
-                          color: isSurplus ? AppColors.emerald : AppColors.coral,
+                          color: isSurplus
+                              ? AppColors.emerald
+                              : AppColors.coral,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                         ),
@@ -444,170 +563,198 @@ class DashboardScreen extends StatelessWidget {
           const SizedBox(height: 24),
           SizedBox(
             height: 200,
-            child: LineChart(
-              LineChartData(
-                minY: 0,
-                maxY: maxVal * 1.15,
-                lineTouchData: LineTouchData(
-                  enabled: true,
-                  touchTooltipData: LineTouchTooltipData(
-                    getTooltipColor: (_) => AppColors.surface,
-                                        tooltipBorder: const BorderSide(color: AppColors.border),
-                    getTooltipItems: (touchedSpots) {
-                      return touchedSpots.map((spot) {
-                        final isInflow = spot.barIndex == 0;
-                        return LineTooltipItem(
-                          '${isInflow ? "Inflow: " : "Outflow: "}${Formatters.currency(spot.y)}',
-                          TextStyle(
-                            color: isInflow ? AppColors.emerald : AppColors.coral,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: Motion.slow,
+              curve: Motion.out,
+              builder: (context, rise, _) => LineChart(
+                duration: Motion.medium,
+                curve: Motion.out,
+                LineChartData(
+                  minX: 0,
+                  maxX: ((daysInMonth - 1) ~/ 7).toDouble(),
+                  minY: 0,
+                  maxY: maxVal * 1.15,
+                  lineTouchData: LineTouchData(
+                    enabled: true,
+                    touchTooltipData: LineTouchTooltipData(
+                      getTooltipColor: (_) => AppColors.surface,
+                      tooltipBorder: const BorderSide(color: AppColors.border),
+                      getTooltipItems: (touchedSpots) {
+                        return touchedSpots.map((spot) {
+                          final isInflow = spot.barIndex == 0;
+                          return LineTooltipItem(
+                            '${isInflow ? "Inflow: " : "Outflow: "}${Formatters.currency(spot.y)}',
+                            TextStyle(
+                              color: isInflow
+                                  ? AppColors.emerald
+                                  : AppColors.coral,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
+                            ),
+                          );
+                        }).toList();
+                      },
+                    ),
+                    getTouchedSpotIndicator: (barData, spotIndexes) {
+                      return spotIndexes.map((index) {
+                        return TouchedSpotIndicatorData(
+                          FlLine(
+                            color: AppColors.textMuted.withValues(alpha: 0.3),
+                            strokeWidth: 1.5,
+                            dashArray: [4, 4],
+                          ),
+                          FlDotData(
+                            show: true,
+                            getDotPainter: (spot, percent, barData, index) =>
+                                FlDotCirclePainter(
+                                  radius: 6,
+                                  color: barData.color ?? AppColors.emerald,
+                                  strokeWidth: 2.5,
+                                  strokeColor: Colors.white,
+                                ),
                           ),
                         );
                       }).toList();
                     },
                   ),
-                  getTouchedSpotIndicator: (barData, spotIndexes) {
-                    return spotIndexes.map((index) {
-                      return TouchedSpotIndicatorData(
-                        FlLine(
-                          color: AppColors.textMuted.withValues(alpha: 0.3),
-                          strokeWidth: 1.5,
-                          dashArray: [4, 4],
-                        ),
-                        FlDotData(
-                          show: true,
-                          getDotPainter: (spot, percent, barData, index) => FlDotCirclePainter(
-                            radius: 6,
-                            color: barData.color ?? AppColors.emerald,
-                            strokeWidth: 2.5,
-                            strokeColor: Colors.white,
-                          ),
-                        ),
-                      );
-                    }).toList();
-                  },
-                ),
-                gridData: FlGridData(
-                  show: true,
-                  drawVerticalLine: false,
-                  getDrawingHorizontalLine: (value) => FlLine(
-                    color: AppColors.borderSubtle,
-                    strokeWidth: 1,
+                  gridData: FlGridData(
+                    show: true,
+                    drawVerticalLine: false,
+                    getDrawingHorizontalLine: (value) =>
+                        FlLine(color: AppColors.borderSubtle, strokeWidth: 1),
                   ),
-                ),
-                titlesData: FlTitlesData(
-                  leftTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      reservedSize: 44,
-                      getTitlesWidget: (value, meta) {
-                        if (value == meta.min || value == meta.max) return const SizedBox.shrink();
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: Text(
-                            Formatters.compactCurrency(value),
-                            style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 10),
-                            textAlign: TextAlign.right,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  rightTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  topTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      reservedSize: 24,
-                      getTitlesWidget: (value, meta) {
-                        final days = isDesktop
-                            ? const ['W1 (1-7)', 'W2 (8-14)', 'W3 (15-21)', 'W4 (22-28)', 'W5 (29+)']
-                            : const ['W1', 'W2', 'W3', 'W4', 'W5'];
-                        final idx = value.toInt();
-                        if (idx >= 0 && idx < days.length) {
+                  titlesData: FlTitlesData(
+                    leftTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 44,
+                        getTitlesWidget: (value, meta) {
+                          if (value == meta.min || value == meta.max)
+                            return const SizedBox.shrink();
                           return Padding(
-                            padding: const EdgeInsets.only(top: 4),
+                            padding: const EdgeInsets.only(right: 6),
                             child: Text(
-                              days[idx],
+                              Formatters.compactCurrency(value),
                               style: AppTypography.caption.copyWith(
                                 color: AppColors.textMuted,
                                 fontSize: 10,
-                                fontWeight: FontWeight.w600,
                               ),
+                              textAlign: TextAlign.right,
                             ),
                           );
-                        }
-                        return const SizedBox.shrink();
-                      },
+                        },
+                      ),
+                    ),
+                    rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 24,
+                        getTitlesWidget: (value, meta) {
+                          final days = isDesktop
+                              ? const [
+                                  'W1 (1-7)',
+                                  'W2 (8-14)',
+                                  'W3 (15-21)',
+                                  'W4 (22-28)',
+                                  'W5 (29+)',
+                                ]
+                              : const ['W1', 'W2', 'W3', 'W4', 'W5'];
+                          final idx = value.toInt();
+                          if (idx >= 0 && idx < days.length) {
+                            return Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Text(
+                                days[idx],
+                                style: AppTypography.caption.copyWith(
+                                  color: AppColors.textMuted,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            );
+                          }
+                          return const SizedBox.shrink();
+                        },
+                      ),
                     ),
                   ),
+                  borderData: FlBorderData(show: false),
+                  lineBarsData: [
+                    // Inflow Line
+                    LineChartBarData(
+                      spots: [
+                        for (final s in inflowSpots) FlSpot(s.x, s.y * rise),
+                      ],
+                      isCurved: true,
+                      curveSmoothness: 0.35,
+                      preventCurveOverShooting: true,
+                      color: AppColors.emerald,
+                      barWidth: 3,
+                      isStrokeCapRound: true,
+                      dotData: FlDotData(
+                        show: true,
+                        getDotPainter: (spot, percent, barData, index) =>
+                            FlDotCirclePainter(
+                              radius: 4,
+                              color: AppColors.emerald,
+                              strokeWidth: 2,
+                              strokeColor: Colors.white,
+                            ),
+                      ),
+                      belowBarData: BarAreaData(
+                        show: true,
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            AppColors.emerald.withValues(alpha: 0.22),
+                            AppColors.emerald.withValues(alpha: 0.0),
+                          ],
+                        ),
+                      ),
+                    ),
+                    // Outflow Line
+                    LineChartBarData(
+                      spots: [
+                        for (final s in outflowSpots) FlSpot(s.x, s.y * rise),
+                      ],
+                      isCurved: true,
+                      curveSmoothness: 0.35,
+                      preventCurveOverShooting: true,
+                      color: AppColors.coral,
+                      barWidth: 3,
+                      isStrokeCapRound: true,
+                      dotData: FlDotData(
+                        show: true,
+                        getDotPainter: (spot, percent, barData, index) =>
+                            FlDotCirclePainter(
+                              radius: 4,
+                              color: AppColors.coral,
+                              strokeWidth: 2,
+                              strokeColor: Colors.white,
+                            ),
+                      ),
+                      belowBarData: BarAreaData(
+                        show: true,
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            AppColors.coral.withValues(alpha: 0.18),
+                            AppColors.coral.withValues(alpha: 0.0),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                borderData: FlBorderData(show: false),
-                lineBarsData: [
-                  // Inflow Line
-                  LineChartBarData(
-                    spots: inflowSpots,
-                    isCurved: true,
-                    curveSmoothness: 0.35,
-                    color: AppColors.emerald,
-                    barWidth: 3,
-                    isStrokeCapRound: true,
-                    dotData: FlDotData(
-                      show: true,
-                      getDotPainter: (spot, percent, barData, index) => FlDotCirclePainter(
-                        radius: 4,
-                        color: AppColors.emerald,
-                        strokeWidth: 2,
-                        strokeColor: Colors.white,
-                      ),
-                    ),
-                    belowBarData: BarAreaData(
-                      show: true,
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          AppColors.emerald.withValues(alpha: 0.22),
-                          AppColors.emerald.withValues(alpha: 0.0),
-                        ],
-                      ),
-                    ),
-                  ),
-                  // Outflow Line
-                  LineChartBarData(
-                    spots: outflowSpots,
-                    isCurved: true,
-                    curveSmoothness: 0.35,
-                    color: AppColors.coral,
-                    barWidth: 3,
-                    isStrokeCapRound: true,
-                    dotData: FlDotData(
-                      show: true,
-                      getDotPainter: (spot, percent, barData, index) => FlDotCirclePainter(
-                        radius: 4,
-                        color: AppColors.coral,
-                        strokeWidth: 2,
-                        strokeColor: Colors.white,
-                      ),
-                    ),
-                    belowBarData: BarAreaData(
-                      show: true,
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          AppColors.coral.withValues(alpha: 0.18),
-                          AppColors.coral.withValues(alpha: 0.0),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
               ),
             ),
           ),
@@ -626,7 +773,10 @@ class DashboardScreen extends StatelessWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 6),
-        Text(label, style: AppTypography.caption.copyWith(fontWeight: FontWeight.w600)),
+        Text(
+          label,
+          style: AppTypography.caption.copyWith(fontWeight: FontWeight.w600),
+        ),
       ],
     );
   }
@@ -644,13 +794,19 @@ class DashboardScreen extends StatelessWidget {
                 Text('Budget Envelopes', style: AppTypography.heading3),
                 Text(
                   '${provider.categories.length} categories active',
-                  style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                  style: AppTypography.caption.copyWith(
+                    color: AppColors.textMuted,
+                  ),
                 ),
               ],
             ),
             TextButton.icon(
               onPressed: () => AddCategoryModal.show(context),
-              icon: const Icon(Icons.add_circle_outline, size: 16, color: AppColors.emerald),
+              icon: const Icon(
+                Icons.add_circle_outline,
+                size: 16,
+                color: AppColors.emerald,
+              ),
               label: Text(
                 'New Envelope',
                 style: AppTypography.caption.copyWith(
@@ -673,22 +829,41 @@ class DashboardScreen extends StatelessWidget {
             ),
             child: Column(
               children: [
-                const Icon(Icons.all_inbox_outlined, size: 32, color: AppColors.textMuted),
+                const Icon(
+                  Icons.all_inbox_outlined,
+                  size: 32,
+                  color: AppColors.textMuted,
+                ),
                 const SizedBox(height: 10),
-                Text('No Budget Envelopes Yet', style: AppTypography.heading3.copyWith(fontSize: 15)),
+                Text(
+                  'No Budget Envelopes Yet',
+                  style: AppTypography.heading3.copyWith(fontSize: 15),
+                ),
                 const SizedBox(height: 4),
-                Text('Create category envelopes to begin allocating your monthly budget.', style: AppTypography.caption, textAlign: TextAlign.center),
+                Text(
+                  'Create category envelopes to begin allocating your monthly budget.',
+                  style: AppTypography.caption,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 14),
                 ElevatedButton.icon(
                   onPressed: () => AddCategoryModal.show(context),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.emerald,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
                   icon: const Icon(Icons.add, size: 16),
-                  label: const Text('Create Envelope', style: TextStyle(fontWeight: FontWeight.w600)),
+                  label: const Text(
+                    'Create Envelope',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
                 ),
               ],
             ),
@@ -711,7 +886,10 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRecentTransactionsSection(BuildContext context, AppProvider provider) {
+  Widget _buildRecentTransactionsSection(
+    BuildContext context,
+    AppProvider provider,
+  ) {
     final recent = provider.transactions.take(6).toList();
 
     return Column(
@@ -739,11 +917,22 @@ class DashboardScreen extends StatelessWidget {
             ),
             child: Column(
               children: [
-                const Icon(Icons.receipt_long_outlined, size: 32, color: AppColors.textMuted),
+                const Icon(
+                  Icons.receipt_long_outlined,
+                  size: 32,
+                  color: AppColors.textMuted,
+                ),
                 const SizedBox(height: 10),
-                Text('No Transactions Yet', style: AppTypography.heading3.copyWith(fontSize: 15)),
+                Text(
+                  'No Transactions Yet',
+                  style: AppTypography.heading3.copyWith(fontSize: 15),
+                ),
                 const SizedBox(height: 4),
-                Text('Your recent income, expenses, and transfers will appear here.', style: AppTypography.caption, textAlign: TextAlign.center),
+                Text(
+                  'Your recent income, expenses, and transfers will appear here.',
+                  style: AppTypography.caption,
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           )

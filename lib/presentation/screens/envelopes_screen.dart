@@ -8,9 +8,34 @@ import '../../providers/app_provider.dart';
 import '../widgets/add_category_modal.dart';
 import '../widgets/edit_budget_dialog.dart';
 import '../widgets/envelope_card.dart';
+import '../widgets/envelope_history_sheet.dart';
+import '../widgets/month_selector_bar.dart';
+import '../widgets/motion.dart';
 
 class EnvelopesScreen extends StatelessWidget {
   const EnvelopesScreen({super.key});
+
+  void _confirmResetAll(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Reset all envelopes?'),
+        content: const Text(
+          'Every envelope starts fresh from now with its full budget.\n\nNo transactions are deleted - history stays available.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.of(ctx).pop();
+              await context.read<AppProvider>().resetAllEnvelopes();
+            },
+            child: const Text('Reset all'),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,8 +100,8 @@ class EnvelopesScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Free to Assign:', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
-                    Text(
-                      Formatters.currency(provider.availableToBudget),
+                    AnimatedAmount(
+                      provider.availableToBudget,
                       style: AppTypography.heading3.copyWith(
                         color: AppColors.emerald,
                         fontSize: 16,
@@ -113,8 +138,8 @@ class EnvelopesScreen extends StatelessWidget {
                         child: Row(
                           children: [
                             Text('Free to Assign: ', style: AppTypography.caption),
-                            Text(
-                              Formatters.currency(provider.availableToBudget),
+                            AnimatedAmount(
+                      provider.availableToBudget,
                               style: AppTypography.heading3.copyWith(
                                 color: AppColors.emerald,
                                 fontSize: 16,
@@ -143,7 +168,28 @@ class EnvelopesScreen extends StatelessWidget {
                 ],
               ),
             ],
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              children: [
+                const MonthSelectorBar(),
+                if (grouped.isNotEmpty)
+                  TextButton.icon(
+                    onPressed: () => _confirmResetAll(context),
+                    icon: const Icon(Icons.restart_alt_rounded, size: 18),
+                    label: const Text('Reset all'),
+                  ),
+              ],
+            ),
+            Text(
+              provider.autoMonthlyReset
+                  ? 'Envelopes reset automatically every month. Tap the clock icon for history.'
+                  : 'Auto monthly reset is off (Settings). Spending carries over until you reset.',
+              style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11),
+            ),
+            const SizedBox(height: 16),
 
             if (grouped.isEmpty)
               Container(
@@ -233,9 +279,13 @@ class EnvelopesScreen extends StatelessWidget {
                         separatorBuilder: (context, index) => const SizedBox(height: 10),
                         itemBuilder: (context, index) {
                           final cat = list[index];
-                          return EnvelopeCard(
-                            category: cat,
-                            onEditBudget: () => EditBudgetDialog.show(context, cat),
+                          return FadeSlideIn(
+                            index: index,
+                            child: EnvelopeCard(
+                              category: cat,
+                              onEditBudget: () => EditBudgetDialog.show(context, cat),
+                              onHistory: () => EnvelopeHistorySheet.show(context, cat),
+                            ),
                           );
                         },
                       ),

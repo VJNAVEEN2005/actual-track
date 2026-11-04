@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/utils/formatters.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../providers/app_provider.dart';
@@ -248,7 +249,7 @@ class _AddCategoryModalState extends State<AddCategoryModal> {
               style: AppTypography.currencyMedium,
               decoration: InputDecoration(
                 labelText: 'Monthly Budget Allocation',
-                prefixText: '₹ ',
+                prefixText: '${Formatters.symbol} ',
                 hintText: '0.00',
                 filled: true,
                 fillColor: AppColors.surfaceSecondary,

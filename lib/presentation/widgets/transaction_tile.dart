@@ -60,6 +60,7 @@ class TransactionTile extends StatelessWidget {
             ),
             const SizedBox(width: 14),
             Expanded(
+              flex: 3,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -70,7 +71,10 @@ class TransactionTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
-                  Row(
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
                         Formatters.shortDate(transaction.date),
@@ -80,7 +84,6 @@ class TransactionTile extends StatelessWidget {
                         ),
                       ),
                       if (account != null) ...[
-                        const SizedBox(width: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                           decoration: BoxDecoration(
@@ -97,7 +100,6 @@ class TransactionTile extends StatelessWidget {
                         ),
                       ],
                       if (category != null) ...[
-                        const SizedBox(width: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                           decoration: BoxDecoration(
@@ -119,11 +121,16 @@ class TransactionTile extends StatelessWidget {
                 ],
               ),
             ),
-            Column(
+            // Bounded so long notes ellipsize instead of overflowing on phones.
+            Flexible(
+              flex: 2,
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
                   '${isIncome ? '+' : '-'}${Formatters.currency(transaction.amount)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTypography.currencySmall.copyWith(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -141,6 +148,7 @@ class TransactionTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
               ],
+            ),
             ),
             const SizedBox(width: 10),
             IconButton(

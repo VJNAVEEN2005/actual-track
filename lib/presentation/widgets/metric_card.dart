@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
+import 'motion.dart';
 
 class MetricCard extends StatelessWidget {
   final String title;
   final String value;
+
+  /// When set, the value counts up / rolls instead of showing [value] statically.
+  final double? amount;
   final String? badgeText;
   final Color? badgeColor;
   final Color accentColor;
@@ -14,6 +18,7 @@ class MetricCard extends StatelessWidget {
     super.key,
     required this.title,
     required this.value,
+    this.amount,
     this.badgeText,
     this.badgeColor,
     required this.accentColor,
@@ -24,7 +29,8 @@ class MetricCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isCompact = MediaQuery.of(context).size.width < 900;
 
-    return Container(
+    return PressScale(
+      child: Container(
       padding: EdgeInsets.all(isCompact ? 12 : 18),
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -68,12 +74,19 @@ class MetricCard extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(
-              value,
-              style: isCompact
-                  ? AppTypography.currencyMedium.copyWith(fontSize: 17)
-                  : AppTypography.currencyMedium,
-            ),
+            child: amount != null
+                ? AnimatedAmount(
+                    amount!,
+                    style: isCompact
+                        ? AppTypography.currencyMedium.copyWith(fontSize: 17)
+                        : AppTypography.currencyMedium,
+                  )
+                : Text(
+                    value,
+                    style: isCompact
+                        ? AppTypography.currencyMedium.copyWith(fontSize: 17)
+                        : AppTypography.currencyMedium,
+                  ),
           ),
           SizedBox(height: isCompact ? 4 : 8),
           if (badgeText != null)
@@ -107,6 +120,7 @@ class MetricCard extends StatelessWidget {
             SizedBox(height: isCompact ? 12 : 20),
         ],
       ),
+    ),
     );
   }
 }

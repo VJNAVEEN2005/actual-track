@@ -1,17 +1,25 @@
 import 'package:intl/intl.dart';
 
 class Formatters {
-  static final NumberFormat _currencyFormat = NumberFormat.currency(
+  static String symbol = '₹';
+
+  static NumberFormat _currencyFormat = NumberFormat.currency(
     locale: 'en_IN',
     symbol: '₹',
     decimalDigits: 2,
   );
 
-  static final NumberFormat _compactCurrency = NumberFormat.compactCurrency(
+  static NumberFormat _compactCurrency = NumberFormat.compactCurrency(
     locale: 'en_IN',
     symbol: '₹',
     decimalDigits: 1,
   );
+
+  static void setSymbol(String s) {
+    symbol = s;
+    _currencyFormat = NumberFormat.currency(locale: 'en_IN', symbol: s, decimalDigits: 2);
+    _compactCurrency = NumberFormat.compactCurrency(locale: 'en_IN', symbol: s, decimalDigits: 1);
+  }
 
   static final DateFormat _dateFormat = DateFormat('MMM d, yyyy');
   static final DateFormat _shortDateFormat = DateFormat('MMM d');

@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../core/utils/formatters.dart';
 import 'package:uuid/uuid.dart';
 import '../data/local/db_helper.dart';
 import '../data/models/account_model.dart';
@@ -42,6 +44,38 @@ class AppProvider extends ChangeNotifier {
   bool get hasGeminiKey => _geminiApiKey.trim().isNotEmpty;
   String get geminiModel => _geminiModel;
   bool get aiVoiceEnabled => _aiVoiceEnabled;
+
+  // --- ENVELOPE PREFERENCES ---
+  // Envelope "spent" is derived from transactions (never stored cumulatively),
+  // so changing these never touches the user's ledger data.
+  bool _autoMonthlyReset = true;
+  Map<String, DateTime> _envelopeResets = {};
+  String _currencySymbol = '₹';
+
+  bool get autoMonthlyReset => _autoMonthlyReset;
+  String get currencySymbol => _currencySymbol;
+  DateTime? envelopeResetAt(String categoryId) => _envelopeResets[categoryId];
+
+  // Spending for one envelope in the selected month, honouring manual resets.
+  double _envelopeSpent(String categoryId) {
+    final monthStart = _selectedMonth;
+    final monthEnd = DateTime(_selectedMonth.year, _selectedMonth.month + 1, 1);
+    final resetAt = _envelopeResets[categoryId];
+    var from = _autoMonthlyReset ? monthStart : DateTime(1970);
+    if (resetAt != null && resetAt.isAfter(from)) from = resetAt;
+    return _transactions
+        .where((tx) =>
+            tx.categoryId == categoryId &&
+            !tx.isIncome &&
+            !_isTransferTx(tx) &&
+            !tx.date.isBefore(from) &&
+            tx.date.isBefore(monthEnd))
+        .fold(0.0, (sum, tx) => sum + tx.amount);
+  }
+
+  void _applyEnvelopeSpent() {
+    _categories = _categories.map((c) => c.copyWith(spent: _envelopeSpent(c.id))).toList();
+  }
 
   // --- DERIVED METRICS FOR SELECTED MONTH ---
   // Spendable liquid accounts (Checking, Savings, Cash, Credit) - excludes investments!
@@ -131,7 +165,7 @@ class AppProvider extends ChangeNotifier {
     final weeks = [0.0, 0.0, 0.0, 0.0, 0.0];
     for (final tx in _transactions) {
       if (tx.date.year == _selectedMonth.year && tx.date.month == _selectedMonth.month) {
-        if (tx.isIncome) {
+        if (tx.isIncome && !_isTransferTx(tx)) {
           final day = tx.date.day;
           final w = (day - 1) ~/ 7;
           final idx = w.clamp(0, 4);
@@ -152,7 +186,7 @@ class AppProvider extends ChangeNotifier {
     final weeks = [0.0, 0.0, 0.0, 0.0, 0.0];
     for (final tx in _transactions) {
       if (tx.date.year == _selectedMonth.year && tx.date.month == _selectedMonth.month) {
-        if (!tx.isIncome) {
+        if (!tx.isIncome && !_isTransferTx(tx)) {
           final day = tx.date.day;
           final w = (day - 1) ~/ 7;
           final idx = w.clamp(0, 4);
@@ -197,16 +231,19 @@ class AppProvider extends ChangeNotifier {
   // Month navigation
   void nextMonth() {
     _selectedMonth = DateTime(_selectedMonth.year, _selectedMonth.month + 1, 1);
+    _applyEnvelopeSpent();
     notifyListeners();
   }
 
   void prevMonth() {
     _selectedMonth = DateTime(_selectedMonth.year, _selectedMonth.month - 1, 1);
+    _applyEnvelopeSpent();
     notifyListeners();
   }
 
   void setMonth(DateTime month) {
     _selectedMonth = DateTime(month.year, month.month, 1);
+    _applyEnvelopeSpent();
     notifyListeners();
   }
 
@@ -218,6 +255,19 @@ class AppProvider extends ChangeNotifier {
     _geminiModel = (await DbHelper.instance.getSetting('gemini_model')) ?? 'gemini-3.8-flash';
     final voiceVal = await DbHelper.instance.getSetting('ai_voice_enabled');
     _aiVoiceEnabled = voiceVal == null ? true : voiceVal == 'true';
+
+    _autoMonthlyReset = (await DbHelper.instance.getSetting('envelope_auto_reset')) != 'false';
+    _currencySymbol = (await DbHelper.instance.getSetting('currency_symbol')) ?? '₹';
+    Formatters.setSymbol(_currencySymbol);
+    try {
+      final raw = await DbHelper.instance.getSetting('envelope_resets');
+      if (raw != null) {
+        _envelopeResets = (jsonDecode(raw) as Map<String, dynamic>)
+            .map((k, v) => MapEntry(k, DateTime.parse(v as String)));
+      }
+    } catch (_) {
+      _envelopeResets = {};
+    }
 
     await _repository.seedIfEmpty();
     await refreshData();
@@ -249,7 +299,51 @@ class AppProvider extends ChangeNotifier {
     _categories = await _repository.getCategories();
     _transactions = await _repository.getTransactions();
     _schedules = await _repository.getSchedules();
+    _applyEnvelopeSpent();
     notifyListeners();
+  }
+
+  Future<void> setAutoMonthlyReset(bool enabled) async {
+    _autoMonthlyReset = enabled;
+    await DbHelper.instance.setSetting('envelope_auto_reset', enabled ? 'true' : 'false');
+    _applyEnvelopeSpent();
+    notifyListeners();
+  }
+
+  Future<void> setCurrencySymbol(String symbol) async {
+    _currencySymbol = symbol;
+    Formatters.setSymbol(symbol);
+    await DbHelper.instance.setSetting('currency_symbol', symbol);
+    notifyListeners();
+  }
+
+  Future<void> _saveEnvelopeResets() async {
+    await DbHelper.instance.setSetting(
+      'envelope_resets',
+      jsonEncode(_envelopeResets.map((k, v) => MapEntry(k, v.toIso8601String()))),
+    );
+    _applyEnvelopeSpent();
+    notifyListeners();
+  }
+
+  /// Manual reset: spending before now no longer counts against the envelope.
+  /// Transactions are kept untouched in the ledger.
+  Future<void> resetEnvelope(String categoryId) async {
+    _envelopeResets[categoryId] = DateTime.now();
+    await _saveEnvelopeResets();
+  }
+
+  Future<void> resetAllEnvelopes() async {
+    final now = DateTime.now();
+    for (final c in _categories) {
+      _envelopeResets[c.id] = now;
+    }
+    await _saveEnvelopeResets();
+  }
+
+  Future<void> undoEnvelopeReset(String categoryId) async {
+    _envelopeResets.remove(categoryId);
+    await _saveEnvelopeResets();
   }
 
   void setSearchQuery(String query) {

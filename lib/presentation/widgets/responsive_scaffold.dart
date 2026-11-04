@@ -17,6 +17,7 @@ import '../screens/settings_screen.dart';
 import '../screens/sync_screen.dart';
 import '../screens/transactions_screen.dart';
 import 'add_transaction_modal.dart';
+import 'motion.dart';
 
 class ResponsiveScaffold extends StatelessWidget {
   const ResponsiveScaffold({super.key});
@@ -46,7 +47,19 @@ class ResponsiveScaffold extends StatelessWidget {
             _buildDesktopSidebar(context, nav),
             const VerticalDivider(width: 1, thickness: 1, color: AppColors.border),
             Expanded(
-              child: _screens[nav.currentIndex],
+              child: AnimatedSwitcher(
+                duration: Motion.medium,
+                switchInCurve: Motion.out,
+                switchOutCurve: Curves.easeIn,
+                transitionBuilder: (child, a) => FadeTransition(
+                  opacity: a,
+                  child: SlideTransition(
+                    position: Tween(begin: const Offset(0, 0.025), end: Offset.zero).animate(a),
+                    child: child,
+                  ),
+                ),
+                child: KeyedSubtree(key: ValueKey(nav.currentIndex), child: _screens[nav.currentIndex]),
+              ),
             ),
           ],
         ),
@@ -88,6 +101,24 @@ class ResponsiveScaffold extends StatelessWidget {
           ),
           actions: [
             IconButton(
+              tooltip: 'Analytics',
+              icon: Icon(
+                nav.currentIndex == 5 ? Icons.pie_chart_rounded : Icons.pie_chart_outline_rounded,
+                color: nav.currentIndex == 5 ? AppColors.emerald : AppColors.textPrimary,
+                size: 22,
+              ),
+              onPressed: () => nav.setIndex(5),
+            ),
+            IconButton(
+              tooltip: 'Calendar',
+              icon: Icon(
+                nav.currentIndex == 2 ? Icons.calendar_month_rounded : Icons.calendar_month_outlined,
+                color: nav.currentIndex == 2 ? AppColors.emerald : AppColors.textPrimary,
+                size: 22,
+              ),
+              onPressed: () => nav.setIndex(2),
+            ),
+            IconButton(
               tooltip: 'Wi-Fi Sync',
               icon: Icon(
                 nav.currentIndex == 8 ? Icons.sync_rounded : Icons.sync_rounded,
@@ -108,7 +139,19 @@ class ResponsiveScaffold extends StatelessWidget {
             const SizedBox(width: 6),
           ],
         ),
-        body: _screens[nav.currentIndex],
+        body: AnimatedSwitcher(
+                duration: Motion.medium,
+                switchInCurve: Motion.out,
+                switchOutCurve: Curves.easeIn,
+                transitionBuilder: (child, a) => FadeTransition(
+                  opacity: a,
+                  child: SlideTransition(
+                    position: Tween(begin: const Offset(0, 0.025), end: Offset.zero).animate(a),
+                    child: child,
+                  ),
+                ),
+                child: KeyedSubtree(key: ValueKey(nav.currentIndex), child: _screens[nav.currentIndex]),
+              ),
         bottomNavigationBar: _buildMobileBottomBar(context, nav),
         floatingActionButton: FloatingActionButton(
           onPressed: () => AddTransactionModal.show(context),

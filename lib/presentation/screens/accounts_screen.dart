@@ -76,7 +76,7 @@ class AccountsScreen extends StatelessWidget {
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   decoration: InputDecoration(
                     labelText: 'Initial Balance',
-                    prefixText: '₹ ',
+                    prefixText: '${Formatters.symbol} ',
                     filled: true,
                     fillColor: AppColors.surfaceSecondary,
                     border: OutlineInputBorder(

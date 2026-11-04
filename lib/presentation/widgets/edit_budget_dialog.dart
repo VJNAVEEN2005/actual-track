@@ -82,7 +82,7 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
 
   void _save() {
     final name = _nameController.text.trim();
-    final amount = double.tryParse(_budgetController.text.trim());
+    final amount = double.tryParse(_budgetController.text.trim().replaceAll(',', ''));
 
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -106,8 +106,42 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
       iconCode: _selectedIcon,
     );
 
-    context.read<AppProvider>().updateCategory(updated);
+    final messenger = ScaffoldMessenger.of(context);
     Navigator.of(context).pop();
+    context.read<AppProvider>().updateCategory(updated).then(
+          (_) => messenger.showSnackBar(SnackBar(content: Text('Envelope "$name" updated.'))),
+          onError: (e) => messenger.showSnackBar(SnackBar(content: Text('Update failed: $e'))),
+        );
+  }
+
+  void _confirmReset() {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: Text('Reset "${widget.category.name}"?'),
+        content: const Text(
+          'Spending recorded before now will stop counting against this envelope, so it starts fresh with its full budget.\n\nYour transactions are NOT deleted.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.of(ctx).pop();
+              await context.read<AppProvider>().resetEnvelope(widget.category.id);
+              if (mounted) {
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Envelope "${widget.category.name}" reset.')),
+                );
+              }
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.cobalt, foregroundColor: Colors.white),
+            child: const Text('Reset'),
+          ),
+        ],
+      ),
+    );
   }
 
   void _confirmDelete() {
@@ -150,9 +184,10 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       child: Container(
         width: 460,
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
@@ -168,7 +203,7 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
+                  Expanded(child: Row(
                     children: [
                       Container(
                         padding: const EdgeInsets.all(10),
@@ -183,7 +218,7 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      Column(
+                      Expanded(child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Edit Envelope', style: AppTypography.heading2.copyWith(fontSize: 18)),
@@ -192,9 +227,9 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
                             style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                           ),
                         ],
-                      ),
+                      )),
                     ],
-                  ),
+                  )),
                   IconButton(
                     icon: const Icon(Icons.close, color: AppColors.textMuted),
                     onPressed: () => Navigator.of(context).pop(),
@@ -245,7 +280,7 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
                 style: AppTypography.currencyMedium,
                 decoration: InputDecoration(
                   labelText: 'Monthly Budget Allocation',
-                  prefixText: '₹ ',
+                  prefixText: '${Formatters.symbol} ',
                   filled: true,
                   fillColor: AppColors.surfaceSecondary,
                   border: OutlineInputBorder(
@@ -259,8 +294,9 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
               // Color Palette Picker
               Text('Envelope Color', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: _colorOptions.map((color) {
                   final isSelected = _selectedColor == color.toARGB32();
                   return GestureDetector(
@@ -285,8 +321,9 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
               // Icon Selector
               Text('Envelope Icon', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: _iconOptions.map((icon) {
                   final isSelected = _selectedIcon == icon.codePoint;
                   return GestureDetector(
@@ -313,9 +350,20 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
               const SizedBox(height: 24),
 
               // Action Buttons: Delete on left, Cancel & Save on right
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
                 children: [
+                  TextButton.icon(
+                    onPressed: _confirmReset,
+                    icon: const Icon(Icons.restart_alt_rounded, size: 18, color: AppColors.cobalt),
+                    label: Text(
+                      'Reset Spending',
+                      style: AppTypography.caption.copyWith(color: AppColors.cobalt, fontWeight: FontWeight.w700),
+                    ),
+                  ),
                   TextButton.icon(
                     onPressed: _confirmDelete,
                     icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.coral),

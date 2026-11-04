@@ -3,15 +3,18 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/formatters.dart';
 import '../../data/models/category_model.dart';
+import 'motion.dart';
 
 class EnvelopeCard extends StatelessWidget {
   final CategoryModel category;
   final VoidCallback? onEditBudget;
+  final VoidCallback? onHistory;
 
   const EnvelopeCard({
     super.key,
     required this.category,
     this.onEditBudget,
+    this.onHistory,
   });
 
   @override
@@ -20,10 +23,12 @@ class EnvelopeCard extends StatelessWidget {
     final isOver = category.isOverBudget;
     final progress = category.progressRatio;
 
-    return InkWell(
+    return PressScale(
+      child: InkWell(
       onTap: onEditBudget,
       borderRadius: BorderRadius.circular(14),
-      child: Container(
+      child: AnimatedContainer(
+        duration: Motion.medium,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppColors.surface,
@@ -59,6 +64,8 @@ class EnvelopeCard extends StatelessWidget {
                     Text(
                       category.name,
                       style: AppTypography.heading3.copyWith(fontSize: 15),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     Text(
                       category.groupName,
@@ -69,6 +76,13 @@ class EnvelopeCard extends StatelessWidget {
                   ],
                 ),
               ),
+              if (onHistory != null)
+                IconButton(
+                  tooltip: 'History',
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.history_rounded, size: 18, color: AppColors.textMuted),
+                  onPressed: onHistory,
+                ),
               InkWell(
                 onTap: onEditBudget,
                 borderRadius: BorderRadius.circular(8),
@@ -87,8 +101,8 @@ class EnvelopeCard extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          Text(
-                            Formatters.currency(category.remaining.abs()),
+                          AnimatedAmount(
+                            category.remaining.abs(),
                             style: AppTypography.currencySmall.copyWith(
                               fontSize: 14,
                               color: isOver ? AppColors.coral : AppColors.textPrimary,
@@ -105,17 +119,7 @@ class EnvelopeCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 8,
-              backgroundColor: AppColors.surfaceSecondary,
-              valueColor: AlwaysStoppedAnimation<Color>(
-                isOver ? AppColors.coral : catColor,
-              ),
-            ),
-          ),
+          AnimatedBar(value: progress, color: isOver ? AppColors.coral : catColor),
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -133,6 +137,7 @@ class EnvelopeCard extends StatelessWidget {
         ],
       ),
     ),
+  ),
   );
 }
 }

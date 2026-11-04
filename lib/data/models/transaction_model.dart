@@ -21,7 +21,7 @@ class TransactionModel {
     this.isIncome = false,
     this.isCleared = true,
     DateTime? updatedAt,
-  }) : updatedAt = updatedAt ?? date;
+  }) : updatedAt = updatedAt ?? DateTime.now();
 
   Map<String, dynamic> toMap() {
     return {
@@ -49,9 +49,10 @@ class TransactionModel {
       notes: map['notes'] as String?,
       isIncome: (map['isIncome'] as int) == 1,
       isCleared: (map['isCleared'] as int?) == 1 || map['isCleared'] == null,
-      updatedAt: map['updatedAt'] != null 
-          ? DateTime.tryParse(map['updatedAt'] as String) 
-          : null,
+      updatedAt: (map['updatedAt'] != null
+              ? DateTime.tryParse(map['updatedAt'] as String)
+              : null) ??
+          DateTime.parse(map['date'] as String),
     );
   }
 

@@ -286,7 +286,7 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
             ),
             decoration: InputDecoration(
               labelText: 'Amount',
-              prefixText: '₹ ',
+              prefixText: '${Formatters.symbol} ',
               prefixStyle: AppTypography.currencyMedium.copyWith(color: AppColors.emerald),
               filled: true,
               fillColor: AppColors.surfaceSecondary,

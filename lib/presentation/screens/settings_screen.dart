@@ -293,7 +293,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 2),
               Text(
-                'AI keys, voice & local database settings',
+                'Preferences, envelopes & local data',
                 style: AppTypography.caption.copyWith(color: AppColors.textMuted),
               ),
             ] else ...[
@@ -338,6 +338,69 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
             const SizedBox(height: 20),
 
+            // Section 0: Customisation
+            _buildSectionCard(
+              title: 'Preferences',
+              subtitle: 'Customise how Actual Track works for you. Changing these never deletes any data.',
+              icon: Icons.tune_rounded,
+              iconColor: AppColors.cobalt,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.payments_outlined, size: 20, color: AppColors.textSecondary),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text('Currency symbol', style: AppTypography.bodyBold.copyWith(fontSize: 13))),
+                    DropdownButton<String>(
+                      value: provider.currencySymbol,
+                      underline: const SizedBox.shrink(),
+                      items: const ['₹', '\$', '€', '£', '¥', 'AED ', 'Rs ']
+                          .map((c) => DropdownMenuItem(value: c, child: Text(c.trim())))
+                          .toList(),
+                      onChanged: (v) {
+                        if (v != null) provider.setCurrencySymbol(v);
+                      },
+                    ),
+                  ],
+                ),
+                const Divider(height: 24, color: AppColors.border),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: provider.autoMonthlyReset,
+                  onChanged: provider.setAutoMonthlyReset,
+                  activeThumbColor: AppColors.emerald,
+                  title: Text('Auto-reset envelopes every month', style: AppTypography.bodyBold.copyWith(fontSize: 13)),
+                  subtitle: Text(
+                    'On: each envelope starts fresh on the 1st. Off: spending carries over until you reset manually.',
+                    style: AppTypography.caption.copyWith(color: AppColors.textSecondary),
+                  ),
+                ),
+                const Divider(height: 24, color: AppColors.border),
+                Row(
+                  children: [
+                    const Icon(Icons.restart_alt_rounded, size: 20, color: AppColors.textSecondary),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text('Reset all envelopes now', style: AppTypography.bodyBold.copyWith(fontSize: 13)),
+                    ),
+                    OutlinedButton(
+                      onPressed: provider.categories.isEmpty
+                          ? null
+                          : () async {
+                              await provider.resetAllEnvelopes();
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('All envelopes reset. Transactions kept.')),
+                                );
+                              }
+                            },
+                      child: const Text('Reset'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+
             // Section 1: Budgeting & Investment Logic
             _buildSectionCard(
               title: 'Budgeting & Ledger Logic',
@@ -345,15 +408,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               icon: Icons.account_balance_wallet_outlined,
               iconColor: AppColors.emerald,
               children: [
-                _buildInfoRow(
-                  icon: Icons.currency_rupee,
-                  title: 'Default Currency',
-                  value: 'Indian Rupee (₹ INR)',
-                  description: 'All ledger entries, envelope balances, and analytics are computed in Indian Rupees.',
-                ),
-                const SizedBox(height: 14),
-                const Divider(height: 1, color: AppColors.border),
-                const SizedBox(height: 14),
                 _buildInfoRow(
                   icon: Icons.pie_chart_outline_rounded,
                   title: 'Investment Separation (Off-Budget)',
@@ -415,7 +469,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Row(
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
                   children: [
                     ElevatedButton.icon(
                       onPressed: _exportBackup,
@@ -441,7 +497,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: const Icon(Icons.upload_file_outlined, size: 18),
                       label: const Text('Import Backup'),
                     ),
-                    const Spacer(),
                     TextButton.icon(
                       onPressed: _confirmClearData,
                       style: TextButton.styleFrom(foregroundColor: AppColors.coral),
@@ -459,7 +514,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Column(
                 children: [
                   Text(
-                    'Actual Track v1.2.0 • Local-First Zero-Based Ledger',
+                    'Actual Track v1.3.0 • Local-First Zero-Based Ledger',
                     style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                   ),
                   const SizedBox(height: 4),
@@ -541,8 +596,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 8,
                 children: [
                   Text(title, style: AppTypography.bodyBold.copyWith(fontSize: 13)),
                   Text(value, style: AppTypography.caption.copyWith(color: AppColors.emerald, fontWeight: FontWeight.w700)),

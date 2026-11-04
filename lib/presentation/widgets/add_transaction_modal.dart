@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/utils/formatters.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../providers/app_provider.dart';
@@ -264,7 +265,7 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
               autofocus: true,
               decoration: InputDecoration(
                 labelText: 'Amount',
-                prefixText: '₹ ',
+                prefixText: '${Formatters.symbol} ',
                 filled: true,
                 fillColor: AppColors.surfaceSecondary,
                 border: OutlineInputBorder(

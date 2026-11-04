@@ -144,7 +144,7 @@ class ReconcileAccountModal {
                     onChanged: (_) => setState(() {}),
                     autofocus: true,
                     decoration: InputDecoration(
-                      prefixText: '₹ ',
+                      prefixText: '${Formatters.symbol} ',
                       hintText: 'Enter updated value',
                       filled: true,
                       fillColor: AppColors.surfaceSecondary,

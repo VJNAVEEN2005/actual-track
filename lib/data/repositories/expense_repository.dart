@@ -62,7 +62,7 @@ class ExpenseRepository {
     final db = await _dbHelper.database;
     await db.update(
       'accounts',
-      account.toMap(),
+      account.copyWith(updatedAt: DateTime.now()).toMap(),
       where: 'id = ?',
       whereArgs: [account.id],
     );
@@ -99,7 +99,7 @@ class ExpenseRepository {
     final db = await _dbHelper.database;
     await db.update(
       'categories',
-      category.toMap(),
+      category.copyWith(updatedAt: DateTime.now()).toMap(),
       where: 'id = ?',
       whereArgs: [category.id],
     );
@@ -270,7 +270,7 @@ class ExpenseRepository {
   Future<void> deleteSchedule(String id) async {
     final db = await _dbHelper.database;
     await db.transaction((txn) async {
-      await db.delete('schedules', where: 'id = ?', whereArgs: [id]);
+      await txn.delete('schedules', where: 'id = ?', whereArgs: [id]);
       await txn.insert('sync_tombstones', {
         'id': id,
         'entityType': 'schedule',
@@ -281,7 +281,7 @@ class ExpenseRepository {
 
   Future<void> updateSchedule(ScheduleModel schedule) async {
     final db = await _dbHelper.database;
-    await db.update('schedules', schedule.toMap(),
+    await db.update('schedules', schedule.copyWith(updatedAt: DateTime.now()).toMap(),
         where: 'id = ?', whereArgs: [schedule.id]);
   }
 

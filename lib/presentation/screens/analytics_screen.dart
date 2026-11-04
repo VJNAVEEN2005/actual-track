@@ -5,6 +5,8 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/formatters.dart';
 import '../../providers/app_provider.dart';
+import '../widgets/month_selector_bar.dart';
+import '../widgets/motion.dart';
 
 class AnalyticsScreen extends StatefulWidget {
   const AnalyticsScreen({super.key});
@@ -21,10 +23,9 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
     final provider = context.watch<AppProvider>();
     final isDesktop = MediaQuery.of(context).size.width >= 800;
 
-    final categoriesWithSpend = provider.categories
-        .where((c) => c.spent > 0)
-        .toList()
-      ..sort((a, b) => b.spent.compareTo(a.spent));
+    final categoriesWithSpend =
+        provider.categories.where((c) => c.spent > 0).toList()
+          ..sort((a, b) => b.spent.compareTo(a.spent));
 
     final totalSpent = provider.monthlyOutflow > 0
         ? provider.monthlyOutflow
@@ -33,7 +34,10 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+        padding: EdgeInsets.symmetric(
+          horizontal: isDesktop ? 24 : 16,
+          vertical: 20,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -48,7 +52,9 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 12),
+            const MonthSelectorBar(),
+            const SizedBox(height: 16),
 
             if (isDesktop)
               Row(
@@ -56,12 +62,18 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 children: [
                   Expanded(
                     flex: 5,
-                    child: _buildDonutChartCard(categoriesWithSpend, totalSpent),
+                    child: _buildDonutChartCard(
+                      categoriesWithSpend,
+                      totalSpent,
+                    ),
                   ),
                   const SizedBox(width: 24),
                   Expanded(
                     flex: 6,
-                    child: _buildCategoryBreakdownCard(categoriesWithSpend, totalSpent),
+                    child: _buildCategoryBreakdownCard(
+                      categoriesWithSpend,
+                      totalSpent,
+                    ),
                   ),
                 ],
               )
@@ -89,64 +101,82 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Outflow Breakdown', style: AppTypography.heading2.copyWith(fontSize: 18)),
+          Text(
+            'Outflow Breakdown',
+            style: AppTypography.heading2.copyWith(fontSize: 18),
+          ),
           const SizedBox(height: 4),
-          Text('Proportional distribution by category',
-              style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+          Text(
+            'Proportional distribution by category',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+          ),
           const SizedBox(height: 24),
           SizedBox(
             height: 220,
             child: Stack(
               alignment: Alignment.center,
               children: [
-                PieChart(
-                  PieChartData(
-                    pieTouchData: PieTouchData(
-                      touchCallback: (event, pieTouchResponse) {
-                        setState(() {
-                          if (!event.isInterestedForInteractions ||
-                              pieTouchResponse == null ||
-                              pieTouchResponse.touchedSection == null) {
-                            _touchedIndex = -1;
-                            return;
-                          }
-                          _touchedIndex = pieTouchResponse
-                              .touchedSection!.touchedSectionIndex;
-                        });
-                      },
-                    ),
-                    borderData: FlBorderData(show: false),
-                    sectionsSpace: 3,
-                    centerSpaceRadius: 65,
-                    sections: categories.isEmpty
-                        ? [
-                            PieChartSectionData(
-                              color: AppColors.surfaceSecondary,
-                              value: 1,
-                              title: '',
-                              radius: 24,
-                            ),
-                          ]
-                        : categories.asMap().entries.map((entry) {
-                            final i = entry.key;
-                            final cat = entry.value;
-                            final isTouched = i == _touchedIndex;
-                            final radius = isTouched ? 34.0 : 26.0;
-                            final color = Color(cat.colorValue);
+                TweenAnimationBuilder<double>(
+                  key: ValueKey(categories.length),
+                  tween: Tween(begin: 0, end: 1),
+                  duration: Motion.slow,
+                  curve: Motion.out,
+                  builder: (context, sweep, _) => PieChart(
+                    duration: Motion.medium,
+                    curve: Motion.out,
+                    PieChartData(
+                      startDegreeOffset: -90 - (1 - sweep) * 120,
+                      pieTouchData: PieTouchData(
+                        touchCallback: (event, pieTouchResponse) {
+                          setState(() {
+                            if (!event.isInterestedForInteractions ||
+                                pieTouchResponse == null ||
+                                pieTouchResponse.touchedSection == null) {
+                              _touchedIndex = -1;
+                              return;
+                            }
+                            _touchedIndex = pieTouchResponse
+                                .touchedSection!
+                                .touchedSectionIndex;
+                          });
+                        },
+                      ),
+                      borderData: FlBorderData(show: false),
+                      sectionsSpace: 3,
+                      centerSpaceRadius: 62,
+                      sections: categories.isEmpty
+                          ? [
+                              PieChartSectionData(
+                                color: AppColors.surfaceSecondary,
+                                value: 1,
+                                title: '',
+                                radius: 24,
+                              ),
+                            ]
+                          : categories.asMap().entries.map((entry) {
+                              final i = entry.key;
+                              final cat = entry.value;
+                              final isTouched = i == _touchedIndex;
+                              final radius = (isTouched ? 34.0 : 26.0) * sweep;
+                              final color = Color(cat.colorValue);
 
-                            return PieChartSectionData(
-                              color: color,
-                              value: cat.spent,
-                              title: '',
-                              radius: radius,
-                            );
-                          }).toList(),
+                              return PieChartSectionData(
+                                color: color,
+                                value: cat.spent,
+                                title: '',
+                                radius: radius,
+                              );
+                            }).toList(),
+                    ),
                   ),
                 ),
                 Builder(
                   builder: (context) {
-                    final isSliceTouched = _touchedIndex >= 0 && _touchedIndex < categories.length;
-                    final touchedCat = isSliceTouched ? categories[_touchedIndex] : null;
+                    final isSliceTouched =
+                        _touchedIndex >= 0 && _touchedIndex < categories.length;
+                    final touchedCat = isSliceTouched
+                        ? categories[_touchedIndex]
+                        : null;
                     final pct = (isSliceTouched && totalSpent > 0)
                         ? (touchedCat!.spent / totalSpent * 100)
                         : 0.0;
@@ -168,7 +198,9 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                           const SizedBox(height: 2),
                           Text(
                             Formatters.currency(touchedCat.spent),
-                            style: AppTypography.heading2.copyWith(fontSize: 18),
+                            style: AppTypography.heading2.copyWith(
+                              fontSize: 18,
+                            ),
                           ),
                           Text(
                             '${pct.toStringAsFixed(1)}% of total',
@@ -179,15 +211,23 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                             ),
                           ),
                         ] else ...[
-                          Text('Total Spent', style: AppTypography.caption.copyWith(fontSize: 11)),
+                          Text(
+                            'Total Spent',
+                            style: AppTypography.caption.copyWith(fontSize: 11),
+                          ),
                           const SizedBox(height: 2),
                           Text(
                             Formatters.compactCurrency(totalSpent),
-                            style: AppTypography.heading2.copyWith(fontSize: 20),
+                            style: AppTypography.heading2.copyWith(
+                              fontSize: 20,
+                            ),
                           ),
                           Text(
                             'Touch slice for %',
-                            style: AppTypography.caption.copyWith(fontSize: 9, color: AppColors.textMuted),
+                            style: AppTypography.caption.copyWith(
+                              fontSize: 9,
+                              color: AppColors.textMuted,
+                            ),
                           ),
                         ],
                       ],
@@ -202,7 +242,10 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
     );
   }
 
-  Widget _buildCategoryBreakdownCard(List<dynamic> categories, double totalSpent) {
+  Widget _buildCategoryBreakdownCard(
+    List<dynamic> categories,
+    double totalSpent,
+  ) {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -214,10 +257,15 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Ranked Outflow', style: AppTypography.heading2.copyWith(fontSize: 18)),
+          Text(
+            'Ranked Outflow',
+            style: AppTypography.heading2.copyWith(fontSize: 18),
+          ),
           const SizedBox(height: 4),
-          Text('Highest spending category envelopes',
-              style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+          Text(
+            'Highest spending category envelopes',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+          ),
           const SizedBox(height: 16),
           if (categories.isEmpty)
             Padding(
@@ -225,69 +273,92 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
               child: Center(
                 child: Column(
                   children: [
-                    const Icon(Icons.pie_chart_outline_rounded, size: 36, color: AppColors.textMuted),
+                    const Icon(
+                      Icons.pie_chart_outline_rounded,
+                      size: 36,
+                      color: AppColors.textMuted,
+                    ),
                     const SizedBox(height: 10),
-                    Text('No expenses recorded this month', style: AppTypography.heading3.copyWith(fontSize: 14)),
+                    Text(
+                      'No expenses recorded this month',
+                      style: AppTypography.heading3.copyWith(fontSize: 14),
+                    ),
                     const SizedBox(height: 4),
-                    Text('Category breakdown will appear here once you record spending.', style: AppTypography.caption),
+                    Text(
+                      'Category breakdown will appear here once you record spending.',
+                      style: AppTypography.caption,
+                    ),
                   ],
                 ),
               ),
             )
           else
-          ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: categories.length,
-            separatorBuilder: (context, index) => const SizedBox(height: 14),
-            itemBuilder: (context, index) {
-              final cat = categories[index];
-              final catColor = Color(cat.colorValue);
-              final percentage = totalSpent > 0 ? (cat.spent / totalSpent * 100) : 0.0;
+            ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: categories.length,
+              separatorBuilder: (context, index) => const SizedBox(height: 14),
+              itemBuilder: (context, index) {
+                final cat = categories[index];
+                final catColor = Color(cat.colorValue);
+                final percentage = totalSpent > 0
+                    ? (cat.spent / totalSpent * 100)
+                    : 0.0;
 
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 10,
-                            height: 10,
-                            decoration: BoxDecoration(
-                              color: catColor,
-                              shape: BoxShape.circle,
-                            ),
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 10,
+                                height: 10,
+                                decoration: BoxDecoration(
+                                  color: catColor,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(
+                                  cat.name,
+                                  style: AppTypography.body.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(width: 8),
-                          Text(cat.name, style: AppTypography.body.copyWith(fontWeight: FontWeight.w600)),
-                        ],
-                      ),
-                      Text(
-                        '${Formatters.currency(cat.spent)} (${percentage.toStringAsFixed(1)}%)',
-                        style: AppTypography.caption.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: LinearProgressIndicator(
-                      value: (percentage / 100).clamp(0.0, 1.0),
-                      minHeight: 6,
-                      backgroundColor: AppColors.surfaceSecondary,
-                      valueColor: AlwaysStoppedAnimation<Color>(catColor),
+                        Text(
+                          '${Formatters.currency(cat.spent)} (${percentage.toStringAsFixed(1)}%)',
+                          style: AppTypography.caption.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              );
-            },
-          ),
+                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: (percentage / 100).clamp(0.0, 1.0),
+                        minHeight: 6,
+                        backgroundColor: AppColors.surfaceSecondary,
+                        valueColor: AlwaysStoppedAnimation<Color>(catColor),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
         ],
       ),
     );

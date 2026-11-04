@@ -226,7 +226,7 @@ class _AddScheduleModalState extends State<AddScheduleModal> {
               style: AppTypography.currencyMedium,
               decoration: InputDecoration(
                 labelText: 'Amount',
-                prefixText: '₹ ',
+                prefixText: '${Formatters.symbol} ',
                 filled: true,
                 fillColor: AppColors.surfaceSecondary,
                 border: OutlineInputBorder(
