@@ -1,0 +1,8 @@
+<en-IN>
+New in 1.4.1
+• Automatic daily backups, plus Back up now to save a copy to Drive or anywhere you like.
+• Restore from a backup file, with an undo copy kept for safety.
+• Monthly report: share any month as CSV (Excel, Sheets) or PDF.
+• Home-screen widget: see this month's spending and add a spend in one tap.
+• Fixes: splash screen centred, AI chat switches to a working Gemini model when one is busy.
+</en-IN>

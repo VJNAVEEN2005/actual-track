@@ -1,13 +1,17 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import '../../core/services/voice_service.dart';
+import '../../core/services/backup_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/utils/share_file.dart';
 import '../../providers/app_provider.dart';
+import '../widgets/notification_settings_card.dart';
+import '../widgets/report_sheet.dart';
+import 'ai_settings_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -17,199 +21,98 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  late TextEditingController _apiKeyController;
-  bool _obscureApiKey = true;
-  bool _isTestingVoice = false;
-
-  final List<Map<String, String>> _availableModels = [
-    {
-      'id': 'gemini-3.8-flash',
-      'name': '⚡ Gemini 3.8 Flash (Newest)',
-      'desc': 'Next-gen preview: Ultra-fast reasoning & in-chat OpenUI generative widgets',
-    },
-    {
-      'id': 'gemini-2.5-flash',
-      'name': 'Gemini 2.5 Flash',
-      'desc': 'Stable production: Fast multimodal & native tool calling',
-    },
-    {
-      'id': 'gemini-2.5-pro',
-      'name': 'Gemini 2.5 Pro',
-      'desc': 'Deep reasoning for complex multi-envelope and financial portfolio planning',
-    },
-    {
-      'id': 'gemini-2.0-flash',
-      'name': 'Gemini 2.0 Flash',
-      'desc': 'Next-gen low-latency multimodal Gemini 2.0 release',
-    },
-    {
-      'id': 'gemini-1.5-flash',
-      'name': 'Gemini 1.5 Flash',
-      'desc': 'Lightweight and ultra-low latency model',
-    },
-    {
-      'id': 'gemini-1.5-pro',
-      'name': 'Gemini 1.5 Pro',
-      'desc': 'Long context window and complex ledger data analysis',
-    },
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    final provider = context.read<AppProvider>();
-    _apiKeyController = TextEditingController(text: provider.geminiApiKey);
-  }
-
-  @override
-  void dispose() {
-    _apiKeyController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _saveApiKey() async {
-    final key = _apiKeyController.text.trim();
-    await context.read<AppProvider>().setGeminiApiKey(key.isEmpty ? null : key);
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(key.isEmpty ? 'Gemini API Key removed.' : 'Gemini API Key saved successfully!'),
-          backgroundColor: AppColors.emerald,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
-  }
-
-  Future<void> _testVoice() async {
-    setState(() => _isTestingVoice = true);
-    final voice = VoiceService();
-    await voice.init();
-    await voice.speak(
-      'Namaste! Gemini AI Voice is active. Your liquid net balance is in Indian Rupees, and OpenUI dashboard tools are ready.',
+  void _snack(String msg, {bool error = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(msg), backgroundColor: error ? AppColors.coral : AppColors.emerald),
     );
-    if (mounted) {
-      setState(() => _isTestingVoice = false);
-    }
   }
 
+  /// Phones: share the file (save to Drive, Files, WhatsApp...). Desktop: save to Documents.
   Future<void> _exportBackup() async {
     try {
-      final jsonStr = await context.read<AppProvider>().exportBackup();
-      final docsDir = await getApplicationDocumentsDirectory();
-      final now = DateTime.now();
-      final fileName = 'ActualTrack_Backup_${now.year}_${now.month.toString().padLeft(2, '0')}_${now.day.toString().padLeft(2, '0')}_${now.hour}${now.minute}.json';
-      final file = File(p.join(docsDir.path, fileName));
-      await file.writeAsString(jsonStr);
-
-      if (mounted) {
-        showDialog(
-          context: context,
-          builder: (ctx) => AlertDialog(
-            backgroundColor: AppColors.surface,
-            title: const Row(
-              children: [
-                Icon(Icons.check_circle_rounded, color: AppColors.emerald, size: 24),
-                SizedBox(width: 10),
-                Text('Backup Exported'),
-              ],
-            ),
-            content: Text(
-              'Your entire database has been safely saved to:\n\n${file.path}\n\nYou can keep this offline backup file safely.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: const Text('OK'),
-              ),
-            ],
-          ),
-        );
-      }
+      final app = context.read<AppProvider>();
+      final saved = await shareOrSaveFile(await BackupService.exportNow(app), subject: 'Actual Track backup');
+      if (saved != null) _snack('Backup saved to $saved');
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Backup failed: $e'), backgroundColor: AppColors.coral),
-        );
-      }
+      _snack('Backup failed: $e', error: true);
     }
   }
 
-  void _showImportBackupDialog() {
-    final jsonController = TextEditingController();
+  Future<void> _restoreFromFile() async {
+    try {
+      final res = await FilePicker.pickFiles(type: FileType.any, withData: true);
+      final bytes = res?.files.single.bytes;
+      if (bytes == null) return;
+      await _confirmRestore(utf8.decode(bytes), res!.files.single.name);
+    } catch (e) {
+      _snack('$e'.replaceFirst('FormatException: ', ''), error: true);
+    }
+  }
 
-    showDialog(
+  Future<void> _showAutoBackups() async {
+    final backups = await BackupService.list();
+    if (!mounted) return;
+    final picked = await showModalBottomSheet<BackupFile>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text('Saved backups', style: AppTypography.heading3),
+            const SizedBox(height: 4),
+            Text('Made automatically once a day (last ${BackupService.keepDaily} days), and before every restore.',
+                style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+            const SizedBox(height: 8),
+            if (backups.isEmpty)
+              const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: Text('No backups yet. One is made each day you open the app.')),
+            for (final b in backups)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(b.isSafetyCopy ? Icons.restore_rounded : Icons.event_available_rounded, color: AppColors.purple),
+                title: Text(DateFormat(b.isSafetyCopy ? 'd MMM yyyy, h:mm a' : 'd MMM yyyy').format(b.date)),
+                subtitle: Text(b.isSafetyCopy ? 'Taken before a restore' : 'Daily backup'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.pop(ctx, b),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null) return;
+    try {
+      await _confirmRestore(await picked.file.readAsString(), DateFormat(picked.isSafetyCopy ? 'd MMM yyyy, h:mm a' : 'd MMM yyyy').format(picked.date));
+    } catch (e) {
+      _snack('$e'.replaceFirst('FormatException: ', ''), error: true);
+    }
+  }
+
+  /// Shows what will change before replacing anything.
+  Future<void> _confirmRestore(String raw, String source) async {
+    final app = context.read<AppProvider>();
+    final s = BackupService.inspect(raw);
+    final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surface,
-        title: const Text('Import Backup JSON'),
-        content: SizedBox(
-          width: 500,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Paste the contents of your exported JSON backup file below to restore your ledger.',
-                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: jsonController,
-                maxLines: 8,
-                decoration: InputDecoration(
-                  hintText: '{"version": 1, "accounts": [...], "categories": [...]}',
-                  hintStyle: const TextStyle(fontSize: 11, color: AppColors.textMuted),
-                  filled: true,
-                  fillColor: AppColors.surfaceSecondary,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
-              ),
-            ],
-          ),
+        title: const Text('Restore this backup?'),
+        content: Text(
+          'From: $source\n\n'
+          'Backup: ${s.transactions} transactions, ${s.accounts} accounts, ${s.categories} envelopes.\n'
+          'Now: ${app.transactions.length} transactions, ${app.accounts.length} accounts, ${app.categories.length} envelopes.\n\n'
+          'Your current data will be replaced. A copy of it is saved first, so you can undo this from "Saved backups".',
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              final raw = jsonController.text.trim();
-              if (raw.isEmpty) return;
-              try {
-                // Validate json
-                jsonDecode(raw);
-                await context.read<AppProvider>().importBackup(raw);
-                if (ctx.mounted) {
-                  Navigator.of(ctx).pop();
-                  ScaffoldMessenger.of(ctx).showSnackBar(
-                    const SnackBar(
-                      content: Text('Backup restored successfully!'),
-                      backgroundColor: AppColors.emerald,
-                    ),
-                  );
-                }
-              } catch (e) {
-                if (ctx.mounted) {
-                  ScaffoldMessenger.of(ctx).showSnackBar(
-                    SnackBar(content: Text('Invalid JSON format: $e'), backgroundColor: AppColors.coral),
-                  );
-                }
-              }
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.emerald,
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('Restore Data'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Restore')),
         ],
       ),
     );
+    if (ok != true) return;
+    await BackupService.restore(app, raw);
+    _snack('Backup restored. ${s.transactions} transactions loaded.');
   }
 
   void _confirmClearData() {
@@ -247,7 +150,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AppProvider>();
-    final hasKey = provider.hasGeminiKey;
     final isDesktop = MediaQuery.of(context).size.width >= 800;
 
     return Scaffold(
@@ -337,6 +239,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ],
             const SizedBox(height: 20),
+
+            // AI assistant entry
+            Material(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(14),
+              child: ListTile(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: const BorderSide(color: AppColors.border),
+                ),
+                leading: const Icon(Icons.auto_awesome, color: AppColors.emerald),
+                title: Text('AI Assistant', style: AppTypography.bodyBold.copyWith(fontSize: 14)),
+                subtitle: const Text('Sign in with ChatGPT, or add a Gemini / OpenRouter key. Pick the model.'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => AiSettingsScreen.open(context),
+              ),
+            ),
+            const SizedBox(height: 20),
+            const NotificationSettingsCard(),
 
             // Section 0: Customisation
             _buildSectionCard(
@@ -459,7 +380,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Safe upon updates: Installing new versions of Actual Track will NEVER overwrite or delete your database.',
+                              'Safe upon updates, and backed up automatically every day. Use "Back up now" to keep a copy off the phone (Drive, email, WhatsApp).',
                               style: AppTypography.caption.copyWith(color: AppColors.emerald, fontWeight: FontWeight.w600, fontSize: 11),
                             ),
                           ],
@@ -483,11 +404,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         elevation: 0,
                       ),
                       icon: const Icon(Icons.cloud_download_outlined, size: 18),
-                      label: const Text('Export Backup (JSON)'),
+                      label: const Text('Back up now'),
                     ),
-                    const SizedBox(width: 12),
                     OutlinedButton.icon(
-                      onPressed: _showImportBackupDialog,
+                      onPressed: _restoreFromFile,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.textPrimary,
                         side: const BorderSide(color: AppColors.border),
@@ -495,7 +415,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
                       icon: const Icon(Icons.upload_file_outlined, size: 18),
-                      label: const Text('Import Backup'),
+                      label: const Text('Restore from file'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: _showAutoBackups,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.textPrimary,
+                        side: const BorderSide(color: AppColors.border),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      ),
+                      icon: const Icon(Icons.history_rounded, size: 18),
+                      label: const Text('Saved backups'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => ReportSheet.show(context),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.textPrimary,
+                        side: const BorderSide(color: AppColors.border),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      ),
+                      icon: const Icon(Icons.summarize_outlined, size: 18),
+                      label: const Text('Monthly report (CSV / PDF)'),
                     ),
                     TextButton.icon(
                       onPressed: _confirmClearData,
@@ -514,7 +456,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Column(
                 children: [
                   Text(
-                    'Actual Track v1.3.0 • Local-First Zero-Based Ledger',
+                    'Actual Track v1.4.1 • Local-First Zero-Based Ledger',
                     style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                   ),
                   const SizedBox(height: 4),

@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Outfit", sans-serif; color: #0f172a; background: #064e3b; }
+    #en-cam { position: absolute; inset: 0; }
+    .en-mask { position: absolute; overflow: hidden; white-space: nowrap; }
+    .en-mask > span { display: inline-block; }
+    #en-lbl { left: 78px; top: 214px; height: 48px; font-size: 36px; font-weight: 600; letter-spacing: 0.14em; color: #6ee7b7; }
+    #en-job { left: 78px; top: 214px; height: 48px; font-size: 36px; font-weight: 600; letter-spacing: 0.14em; color: #ffffff; }
+    #en-job span { margin-right: 14px; }
+    #en-num { position: absolute; left: 60px; top: 262px; font-size: 236px; font-weight: 800; line-height: 1; letter-spacing: -0.05em;
+      color: #ffffff; transform-origin: 0% 60%; font-variant-numeric: tabular-nums; }
+    #en-sheet { position: absolute; left: 0; top: 600px; width: 1080px; height: 1500px; background: #f8fafc; border-radius: 64px 64px 0 0; }
+    #en-head { position: absolute; left: 72px; top: 60px; }
+    #en-head b { display: block; font-size: 62px; font-weight: 700; letter-spacing: -0.02em; }
+    #en-head span { font-size: 34px; color: #94a3b8; }
+    .en-card { position: absolute; left: 56px; width: 968px; height: 256px; background: #ffffff; border-radius: 40px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.07); padding: 34px 40px; }
+    .en-row { display: flex; align-items: center; }
+    .en-ico { width: 100px; height: 100px; border-radius: 28px; display: flex; align-items: center; justify-content: center; }
+    .en-ico svg { width: 54px; height: 54px; }
+    .en-name { margin-left: 30px; flex: 1; }
+    .en-name b { display: block; font-size: 48px; font-weight: 600; letter-spacing: -0.01em; }
+    .en-name span { font-size: 32px; color: #94a3b8; }
+    .en-rem { text-align: right; }
+    .en-rem span { display: block; font-size: 30px; color: #059669; }
+    .en-rem b { font-size: 46px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .en-bar { margin-top: 34px; height: 22px; border-radius: 11px; background: #eef2f6; overflow: hidden; }
+    .en-fill { height: 100%; width: 100%; border-radius: 11px; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="envelopes" data-width="1080" data-height="1920">
+    <div id="en-cam">
+      <div class="en-mask" id="en-lbl"><span>FREE TO ASSIGN</span></div>
+      <div class="en-mask" id="en-job"><span>EVERY</span><span>RUPEE</span><span>HAS</span><span>A</span><span>JOB.</span></div>
+      <div id="en-num">₹15,000</div>
+      <div id="en-sheet">
+        <div id="en-head"><b>Budget Envelopes</b><span>Zero-based allocation</span></div>
+        <div class="en-card" id="en-c1" style="top:230px">
+          <div class="en-row">
+            <div class="en-ico" style="background:#fef3c7"><svg viewBox="0 0 24 24" fill="#d97706"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.1 1.7 3.8 3.8 4V22h2.5v-9c2.1-.2 3.7-1.9 3.7-4V2h-2v7zm5-3v8h2.5v8H21V2c-2.8 0-5 2.2-5 4z"/></svg></div>
+            <div class="en-name"><b>Dining &amp; Food</b><span>Essentials</span></div>
+            <div class="en-rem"><span>Remaining</span><b id="en-r1">₹0</b></div>
+          </div>
+          <div class="en-bar"><div class="en-fill" id="en-f1" style="background:#d97706"></div></div>
+        </div>
+        <div class="en-card" id="en-c2" style="top:512px">
+          <div class="en-row">
+            <div class="en-ico" style="background:#d1fae5"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.3" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></div>
+            <div class="en-name"><b>PG Rent</b><span>Essentials</span></div>
+            <div class="en-rem"><span>Remaining</span><b id="en-r2">₹0</b></div>
+          </div>
+          <div class="en-bar"><div class="en-fill" id="en-f2" style="background:#059669"></div></div>
+        </div>
+        <div class="en-card" id="en-c3" style="top:794px">
+          <div class="en-row">
+            <div class="en-ico" style="background:#ffe4e6"><svg viewBox="0 0 24 24" fill="#f43f5e"><path d="M2.5 19h19v2h-19zM22 9.6c-.2-.8-1-1.3-1.8-1.1L14.8 10 7.9 3.6l-1.9.5 4.1 7.2-5 1.3-2-1.5-1.5.4 1.8 3.2.8 1.3 1.6-.4 5.3-1.4 4.4-1.2 5.3-1.4c.8-.3 1.3-1.1 1.2-1.9z"/></svg></div>
+            <div class="en-name"><b>Travel</b><span>Essentials</span></div>
+            <div class="en-rem"><span>Remaining</span><b id="en-r3">₹0</b></div>
+          </div>
+          <div class="en-bar"><div class="en-fill" id="en-f3" style="background:#f43f5e"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function spring(z, w) {
+      const wd = w * Math.sqrt(1 - z * z);
+      return (t) => (t >= 1 ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t)));
+    }
+    const tl = gsap.timeline({ paused: true });
+    const budgets = [3500, 10000, 1500];
+    const v = { a: 0, b: 0, c: 0 };
+    const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    function refresh() {
+      const vals = [v.a, v.b, v.c];
+      vals.forEach((x, i) => (document.querySelector("#en-r" + (i + 1)).textContent = inr(x)));
+      document.querySelector("#en-num").textContent = inr(15000 - vals[0] - vals[1] - vals[2]);
+    }
+
+    // Arrive: the number lands, the sheet springs up carrying the envelopes.
+    tl.fromTo("#en-num", { yPercent: 40, opacity: 0, filter: "blur(10px)" },
+      { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: spring(0.75, 13) }, 0);
+    tl.fromTo("#en-lbl span", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: spring(0.8, 14) }, 0.08);
+    tl.fromTo("#en-sheet", { y: 1300 }, { y: 0, duration: 0.75, ease: spring(0.8, 11) }, 0.02);
+    tl.fromTo(".en-card", { y: 260 }, { y: 0, duration: 0.7, stagger: 0.07, ease: spring(0.75, 12) }, 0.12);
+
+    // Fill each envelope; the big number drains, with a punch on each landing.
+    [["#en-f1", "#en-c1", "a", 0.72], ["#en-f2", "#en-c2", "b", 1.14], ["#en-f3", "#en-c3", "c", 1.56]].forEach(([fill, card, key, at], i) => {
+      tl.fromTo(card + " .en-ico", { scale: 0.6, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.6, ease: spring(0.4, 18) }, at);
+      tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: 0.46, ease: "power2.inOut" }, at);
+      tl.fromTo(v, { [key]: 0 }, { [key]: budgets[i], duration: 0.46, ease: "power2.inOut" }, at);
+      tl.fromTo("#en-num", { scale: 1.07 }, { scale: 1, duration: 0.45, ease: spring(0.4, 18) }, at + 0.46);
+    });
+
+    // Payoff: ₹0 — label rolls over to the claim.
+    tl.to("#en-num", { color: "#6ee7b7", duration: 0.2, ease: "power2.out" }, 2.02);
+    tl.to("#en-lbl span", { yPercent: -110, duration: 0.22, ease: "power3.in" }, 2.02);
+    tl.fromTo("#en-job span", { yPercent: 110 }, { yPercent: 0, duration: 0.5, stagger: 0.06, ease: spring(0.7, 15) }, 2.12);
+
+    // Exit: vertical whip into the next world.
+    tl.to("#en-cam", { y: -1500, filter: "blur(18px)", duration: 0.28, ease: "power3.in" }, 2.72);
+    tl.eventCallback("onUpdate", refresh);
+    refresh();
+    window.__timelines["envelopes"] = tl;
+  </script>
+</template>

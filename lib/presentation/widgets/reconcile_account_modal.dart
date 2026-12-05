@@ -17,7 +17,7 @@ class ReconcileAccountModal {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) {
-          final currentVal = double.tryParse(balanceController.text.trim()) ?? account.balance;
+          final currentVal = double.tryParse(balanceController.text.trim().replaceAll(',', '')) ?? account.balance;
           final diff = currentVal - account.balance;
           final isGain = diff >= 0;
 
@@ -181,7 +181,7 @@ class ReconcileAccountModal {
                       const SizedBox(width: 10),
                       ElevatedButton(
                         onPressed: () {
-                          final newVal = double.tryParse(balanceController.text.trim()) ?? account.balance;
+                          final newVal = double.tryParse(balanceController.text.trim().replaceAll(',', '')) ?? account.balance;
                           final notes = notesController.text.trim().isEmpty ? null : notesController.text.trim();
                           context.read<AppProvider>().updateAccountBalance(account.id, newVal, notes: notes);
                           Navigator.of(context).pop();

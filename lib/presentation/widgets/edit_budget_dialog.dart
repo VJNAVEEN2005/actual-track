@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/utils/category_style.dart';
 import '../../core/utils/formatters.dart';
 import '../../data/models/category_model.dart';
 import '../../providers/app_provider.dart';
@@ -29,36 +30,6 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
   late int _selectedColor;
   late int _selectedIcon;
 
-  static const List<String> _groupOptions = [
-    'Essentials',
-    'Lifestyle',
-    'Savings & Goals',
-    'Debt & Bills',
-    'Other',
-  ];
-
-  static const List<Color> _colorOptions = [
-    Color(0xFF10B981), // Emerald
-    Color(0xFF2563EB), // Blue
-    Color(0xFF8B5CF6), // Purple
-    Color(0xFFF43F5E), // Coral
-    Color(0xFFF59E0B), // Amber
-    Color(0xFF06B6D4), // Cyan
-    Color(0xFFEC4899), // Pink
-    Color(0xFF64748B), // Slate
-  ];
-
-  static const List<IconData> _iconOptions = [
-    Icons.home_outlined,
-    Icons.restaurant_outlined,
-    Icons.directions_car_outlined,
-    Icons.shopping_bag_outlined,
-    Icons.medical_services_outlined,
-    Icons.devices_outlined,
-    Icons.savings_outlined,
-    Icons.movie_outlined,
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -66,11 +37,40 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
     _budgetController = TextEditingController(
       text: widget.category.budgeted.toStringAsFixed(2),
     );
-    _selectedGroup = _groupOptions.contains(widget.category.groupName)
-        ? widget.category.groupName
-        : _groupOptions.first;
+    // Keep the envelope's own group, even if it's a custom one.
+    _selectedGroup = widget.category.groupName;
     _selectedColor = widget.category.colorValue;
     _selectedIcon = widget.category.iconCode;
+  }
+
+  /// Existing groups + defaults + the current one, so editing never changes
+  /// the group unless the user picks a different one.
+  List<String> _groupOptions(BuildContext context) {
+    final groups = <String>{
+      _selectedGroup,
+      ...context.read<AppProvider>().categories.map((c) => c.groupName),
+      ...CategoryStyle.defaultGroups,
+    }.toList();
+    return [...groups, '__custom__'];
+  }
+
+  Future<void> _askCustomGroup() async {
+    final ctrl = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('New group'),
+        content: TextField(controller: ctrl, autofocus: true, decoration: const InputDecoration(hintText: 'Group name')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx, ctrl.text.trim()), child: const Text('Add')),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    setState(() {
+      if (name != null && name.isNotEmpty) _selectedGroup = name;
+    });
   }
 
   @override
@@ -256,10 +256,18 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
 
               // Group Dropdown
               DropdownButtonFormField<String>(
+                isExpanded: true,
+                key: ValueKey(_selectedGroup),
                 initialValue: _selectedGroup,
-                items: _groupOptions.map((g) => DropdownMenuItem(value: g, child: Text(g))).toList(),
+                items: _groupOptions(context)
+                    .map((g) => DropdownMenuItem(value: g, child: Text(g == '__custom__' ? '+ New group...' : g)))
+                    .toList(),
                 onChanged: (val) {
-                  if (val != null) setState(() => _selectedGroup = val);
+                  if (val == '__custom__') {
+                    _askCustomGroup();
+                  } else if (val != null) {
+                    setState(() => _selectedGroup = val);
+                  }
                 },
                 decoration: InputDecoration(
                   labelText: 'Category Group',
@@ -297,7 +305,7 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: _colorOptions.map((color) {
+                children: CategoryStyle.colorsIncluding(widget.category.colorValue).map((color) {
                   final isSelected = _selectedColor == color.toARGB32();
                   return GestureDetector(
                     onTap: () => setState(() => _selectedColor = color.toARGB32()),
@@ -324,7 +332,7 @@ class _EditBudgetDialogState extends State<EditBudgetDialog> {
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: _iconOptions.map((icon) {
+                children: CategoryStyle.iconsIncluding(widget.category.iconCode).map((icon) {
                   final isSelected = _selectedIcon == icon.codePoint;
                   return GestureDetector(
                     onTap: () => setState(() => _selectedIcon = icon.codePoint),

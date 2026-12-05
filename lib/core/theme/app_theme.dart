@@ -1,10 +1,98 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_typography.dart';
 
 class AppTheme {
+  /// Chunky 3D buttons: a darker lip along the bottom edge that the button
+  /// "presses into" (lip hides, content drops 3px). Applied to every
+  /// Elevated/Filled button through the theme, whatever colour it is.
+  static const double lip = 4;
+
+  static Widget chunky(BuildContext context, Set<WidgetState> states, Widget? child) {
+    final disabled = states.contains(WidgetState.disabled);
+    final pressed = states.contains(WidgetState.pressed) && !disabled;
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        AnimatedPadding(
+          duration: const Duration(milliseconds: 70),
+          padding: EdgeInsets.only(top: pressed ? lip - 1 : 0, bottom: pressed ? 1 : lip),
+          child: child,
+        ),
+        if (!disabled)
+          // .icon buttons don't clip to their shape, so clip the lip here. A
+          // 14px rounding sits inside every button shape used (6-14px).
+          Positioned.fill(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 70),
+                  height: pressed ? 1 : lip,
+                  color: Colors.black.withValues(alpha: 0.18),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
   static ThemeData get lightTheme {
+    final base = ThemeData(useMaterial3: true, brightness: Brightness.light);
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
+    final label = WidgetStatePropertyAll(GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 15));
     return ThemeData(
+      textTheme: GoogleFonts.nunitoTextTheme(base.textTheme).apply(
+        bodyColor: AppColors.textPrimary,
+        displayColor: AppColors.textPrimary,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ButtonStyle(
+          elevation: const WidgetStatePropertyAll(0),
+          shape: WidgetStatePropertyAll(shape),
+          textStyle: label,
+          backgroundBuilder: chunky,
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(
+          shape: WidgetStatePropertyAll(shape),
+          textStyle: label,
+          backgroundBuilder: chunky,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: ButtonStyle(
+          shape: WidgetStatePropertyAll(shape),
+          textStyle: label,
+          side: const WidgetStatePropertyAll(BorderSide(color: AppColors.border, width: 2)),
+          backgroundBuilder: chunky,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(style: ButtonStyle(textStyle: label)),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        elevation: 0,
+        highlightElevation: 0,
+        shape: CircleBorder(side: BorderSide(color: Color(0x2E000000), width: 0)),
+      ),
+      chipTheme: ChipThemeData(
+        labelStyle: GoogleFonts.nunito(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.border, width: 2),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.cobalt, width: 2),
+        ),
+      ),
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.background,
@@ -31,8 +119,8 @@ class AppTheme {
         color: AppColors.surface,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.border, width: 1),
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: AppColors.border, width: 2),
         ),
         margin: EdgeInsets.zero,
       ),

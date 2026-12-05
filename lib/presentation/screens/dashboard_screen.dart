@@ -1,4 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
+import '../widgets/mascot/mascot_pop_in.dart';
+import '../widgets/mascot/coin_mascot.dart';
 import '../widgets/motion.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +14,7 @@ import '../widgets/add_category_modal.dart';
 import '../widgets/add_transaction_modal.dart';
 import '../widgets/edit_budget_dialog.dart';
 import '../widgets/envelope_card.dart';
+import '../widgets/mascot/mascot_greeting_card.dart';
 import '../widgets/metric_card.dart';
 import '../widgets/transaction_tile.dart';
 
@@ -39,6 +42,9 @@ class DashboardScreen extends StatelessWidget {
           children: [
             // Top Header Bar
             _buildHeader(context),
+            SizedBox(height: isDesktop ? 24 : 16),
+
+            const MascotGreetingCard(),
             SizedBox(height: isDesktop ? 24 : 16),
 
             // Top Metric Cards Row (4 cards)
@@ -829,11 +835,7 @@ class DashboardScreen extends StatelessWidget {
             ),
             child: Column(
               children: [
-                const Icon(
-                  Icons.all_inbox_outlined,
-                  size: 32,
-                  color: AppColors.textMuted,
-                ),
+                const MascotPopIn(size: 84),
                 const SizedBox(height: 10),
                 Text(
                   'No Budget Envelopes Yet',
@@ -917,11 +919,7 @@ class DashboardScreen extends StatelessWidget {
             ),
             child: Column(
               children: [
-                const Icon(
-                  Icons.receipt_long_outlined,
-                  size: 32,
-                  color: AppColors.textMuted,
-                ),
+                const MascotPopIn(mood: MascotMood.sleepy, size: 84),
                 const SizedBox(height: 10),
                 Text(
                   'No Transactions Yet',

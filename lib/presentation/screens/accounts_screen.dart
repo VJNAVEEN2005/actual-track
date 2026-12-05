@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/mascot/mascot_pop_in.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
@@ -49,6 +50,7 @@ class AccountsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: selectedType,
                   items: const [
                     DropdownMenuItem(value: 'checking', child: Text('Checking')),
@@ -97,7 +99,7 @@ class AccountsScreen extends StatelessWidget {
                     ElevatedButton(
                       onPressed: () async {
                         final name = nameController.text.trim();
-                        final bal = double.tryParse(balanceController.text.trim()) ?? 0.0;
+                        final bal = double.tryParse(balanceController.text.trim().replaceAll(',', '')) ?? 0.0;
                         if (name.isNotEmpty) {
                           await context.read<AppProvider>().addAccount(
                                 name: name,
@@ -326,14 +328,7 @@ class AccountsScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: AppColors.cobaltLight,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(Icons.account_balance_rounded, size: 40, color: AppColors.cobalt),
-                    ),
+                    const MascotPopIn(size: 110),
                     const SizedBox(height: 16),
                     Text('No Accounts Added', style: AppTypography.heading2),
                     const SizedBox(height: 8),

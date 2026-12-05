@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Outfit", sans-serif; color: #0f172a; background: #0f172a; }
+    #sy-cam { position: absolute; inset: 0; }
+    .sy-mask { position: absolute; left: 64px; height: 132px; overflow: hidden; font-size: 132px; font-weight: 800; line-height: 132px;
+      letter-spacing: -0.045em; white-space: nowrap; color: #ffffff; }
+    .sy-mask span { display: inline-block; }
+    .sy-mask .acc { color: #6ee7b7; }
+
+    #sy-laptop { position: absolute; left: 72px; top: 520px; width: 936px; height: 530px; }
+    #sy-win { position: absolute; left: 0; top: 0; width: 936px; height: 500px; background: #ffffff; border-radius: 28px; overflow: hidden; }
+    #sy-base { position: absolute; left: -40px; top: 500px; width: 1016px; height: 30px; border-radius: 0 0 30px 30px; background: #334155; }
+    .sy-bar { height: 60px; background: #f1f5f9; display: flex; align-items: center; padding: 0 24px; gap: 12px; }
+    .sy-bar i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+    .sy-bar span { margin-left: 14px; font-size: 26px; color: #64748b; }
+    #sy-chip { margin-left: auto; padding: 4px 18px; border-radius: 20px; background: #059669; color: #ffffff; font-size: 26px; font-weight: 700; }
+    #sy-side { position: absolute; left: 0; top: 60px; width: 220px; height: 440px; background: #f8fafc; padding: 20px 0 0 26px; }
+    #sy-side div { font-size: 26px; color: #64748b; height: 54px; line-height: 54px; }
+    #sy-side .on { color: #047857; font-weight: 700; }
+    #sy-main { position: absolute; left: 220px; top: 60px; width: 716px; height: 440px; padding: 22px 26px; }
+    .sy-kpis { display: flex; gap: 18px; }
+    .sy-kpi { flex: 1; background: #f8fafc; border-radius: 20px; padding: 14px 20px; }
+    .sy-kpi span { display: block; font-size: 26px; color: #64748b; }
+    .sy-kpi b { font-size: 42px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sy-tx { display: flex; justify-content: space-between; align-items: center; height: 66px; font-size: 30px; padding: 0 16px; }
+    .sy-tx b { font-weight: 700; }
+    .neg { color: #f43f5e; }
+    .pos { color: #059669; }
+    #sy-slot { margin-top: 18px; height: 66px; border-radius: 16px; background: #ecfdf5; }
+    #sy-lap-new { clip-path: inset(0 100% 0 0); }
+
+    #sy-arc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+
+    #sy-phone { position: absolute; left: 90px; top: 1150px; width: 370px; height: 620px; border-radius: 56px; background: #1e293b; padding: 14px; }
+    #sy-screen { width: 342px; height: 592px; border-radius: 44px; background: #f8fafc; overflow: hidden; padding: 52px 22px 0; }
+    .sy-ph-head { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 600; }
+    .sy-ph-head img { width: 46px; height: 46px; border-radius: 12px; }
+    .sy-ph-card { margin-top: 24px; background: #ffffff; border-radius: 22px; padding: 16px 20px; }
+    .sy-ph-card span { display: block; font-size: 26px; color: #64748b; }
+    .sy-ph-card b { font-size: 42px; font-weight: 700; }
+
+    #sy-fly { position: absolute; left: 126px; top: 1440px; width: 298px; height: 120px; background: #ffffff; border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); padding: 16px 20px; font-size: 28px; }
+    #sy-fly b { display: block; font-size: 36px; color: #f43f5e; font-weight: 700; }
+
+    #sy-pin-l { position: absolute; left: 520px; top: 1170px; font-size: 30px; font-weight: 600; letter-spacing: 0.14em; color: #6ee7b7; }
+    #sy-pin { position: absolute; left: 520px; top: 1220px; display: flex; gap: 10px; }
+    .sy-d { width: 72px; height: 100px; border-radius: 18px; background: #1e293b; overflow: hidden; }
+    .sy-d div { font-family: "JetBrains Mono", monospace; font-size: 60px; font-weight: 700; color: #ffffff; text-align: center; }
+    .sy-d div span { display: block; height: 100px; line-height: 100px; }
+    #sy-ok { position: absolute; left: 520px; top: 1350px; display: flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 700; color: #ffffff; }
+    #sy-note { position: absolute; left: 520px; top: 1420px; width: 480px; font-size: 32px; line-height: 1.35; color: #94a3b8; }
+
+    #sy-wipe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #059669; }
+  </style>
+  <div id="root" data-composition-id="sync" data-width="1080" data-height="1920">
+    <div id="sy-cam">
+      <div class="sy-mask" style="top:180px"><span>Phone</span> <span>⇄</span> <span>laptop.</span></div>
+      <div class="sy-mask" style="top:320px"><span class="acc">No</span> <span class="acc">cloud.</span></div>
+
+      <div id="sy-laptop">
+        <div id="sy-win">
+          <div class="sy-bar"><i style="background:#f43f5e"></i><i style="background:#d97706"></i><i style="background:#10b981"></i>
+            <span>Actual Track — Desktop</span><b id="sy-chip">✓ Synced</b></div>
+          <div id="sy-side"><div>Dashboard</div><div>Budgets</div><div class="on">Ledger</div><div>Accounts</div><div>Calendar</div><div>Wi-Fi Sync</div></div>
+          <div id="sy-main">
+            <div class="sy-kpis">
+              <div class="sy-kpi"><span>Spendable</span><b>₹7,644.06</b></div>
+              <div class="sy-kpi" id="sy-kpi-out"><span>Monthly outflow</span><b id="sy-lap-out">₹0.00</b></div>
+            </div>
+            <div id="sy-slot"><div class="sy-tx" id="sy-lap-new"><span>Dining &amp; Food</span><b class="neg">−₹199.05</b></div></div>
+            <div class="sy-tx"><span>Salary · SBI</span><b class="pos">+₹25,000.00</b></div>
+            <div class="sy-tx"><span>PG Rent · SBI</span><b class="neg">−₹10,000.00</b></div>
+            <div class="sy-tx"><span>Metro card</span><b class="neg">−₹450.00</b></div>
+          </div>
+        </div>
+        <div id="sy-base"></div>
+      </div>
+
+      <svg id="sy-arc" viewBox="0 0 1080 1920">
+        <defs><mask id="sy-arc-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+          <path id="sy-arc-m" d="M275 1440 Q 150 820 560 760" fill="none" stroke="#ffffff" stroke-width="30" pathLength="1000"
+            stroke-dasharray="1000 1000" stroke-dashoffset="1000" /></mask></defs>
+        <path id="sy-arc-p" d="M275 1440 Q 150 820 560 760" fill="none" stroke="#6ee7b7" stroke-width="6" stroke-linecap="round"
+          stroke-dasharray="2 20" mask="url(#sy-arc-mask)" />
+      </svg>
+
+      <div id="sy-phone"><div id="sy-screen">
+        <div class="sy-ph-head"><img src="assets/app_icon.jpg" alt="" />Actual Track</div>
+        <div class="sy-ph-card"><span>Monthly outflow</span><b>₹199.05</b></div>
+      </div></div>
+
+      <div id="sy-pin-l">PAIRING PIN</div>
+      <div id="sy-pin">
+        <div class="sy-d"><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+        <div class="sy-d"><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div>
+        <div class="sy-d"><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span></div></div>
+        <div class="sy-d"><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
+        <div class="sy-d"><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span></div></div>
+        <div class="sy-d"><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span></div></div>
+      </div>
+      <div id="sy-ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path id="sy-tick" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" /></svg><span>Verified</span></div>
+      <div id="sy-note">Same Wi-Fi.<br />Zero servers.</div>
+
+      <div id="sy-fly">Dining &amp; Food<b>−₹199.05</b></div>
+    </div>
+    <div id="sy-wipe"></div>
+  </div>
+  <script>
+    function spring(z, w) {
+      const wd = w * Math.sqrt(1 - z * z);
+      return (t) => (t >= 1 ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t)));
+    }
+    const tl = gsap.timeline({ paused: true });
+    const out = { n: 0 };
+    function refresh() {
+      document.querySelector("#sy-lap-out").textContent = "₹" + out.n.toFixed(2);
+    }
+
+    tl.fromTo(".sy-mask span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, stagger: 0.06, ease: spring(0.72, 14) }, 0.02);
+    tl.fromTo("#sy-laptop", { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: spring(0.75, 12) }, 0.05);
+    tl.fromTo("#sy-phone", { y: 560 }, { y: 0, duration: 0.7, ease: spring(0.75, 12) }, 0.12);
+    tl.fromTo("#sy-fly", { y: 560 }, { y: 0, duration: 0.7, ease: spring(0.75, 12) }, 0.12);
+    tl.fromTo("#sy-fly", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: spring(0.45, 16) }, 0.5);
+
+    // PIN digits roll like a slot machine and land on 4 8 2 9 1 3.
+    tl.fromTo("#sy-pin-l", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.3);
+    gsap.utils.toArray(".sy-d div").forEach((col, i) => {
+      const stops = col.children.length - 1;
+      tl.fromTo(col, { y: 0 }, { y: -stops * 100, duration: 0.62, ease: "power3.out" }, 0.36 + i * 0.07);
+    });
+    tl.fromTo("#sy-tick", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.22, ease: "power2.out" }, 1.02);
+    tl.fromTo("#sy-ok span", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 1.06);
+    tl.fromTo("#sy-note", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 1.1);
+
+    // The transaction leaves the phone and lands in the desktop ledger.
+    tl.fromTo("#sy-arc-m", { attr: { "stroke-dashoffset": 1000 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.4, ease: "power2.out" }, 1.08);
+    tl.to("#sy-fly", { y: -745, duration: 0.6, ease: "power3.inOut" }, 1.18);
+    tl.to("#sy-fly", { x: 220, scale: 0.86, duration: 0.6, ease: "power2.in" }, 1.18);
+    tl.to("#sy-fly", { opacity: 0, duration: 0.06, ease: "none" }, 1.76);
+    tl.to("#sy-arc-p", { opacity: 0, duration: 0.2, ease: "power2.out" }, 1.78);
+    tl.fromTo("#sy-lap-new", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.24, ease: "power3.out" }, 1.76);
+    tl.fromTo(out, { n: 0 }, { n: 199.05, duration: 0.35, ease: "power2.out" }, 1.78);
+    tl.fromTo("#sy-kpi-out", { scale: 1.08 }, { scale: 1, duration: 0.5, ease: spring(0.4, 18) }, 1.8);
+    tl.fromTo("#sy-chip", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: spring(0.45, 16) }, 1.95);
+
+    // Exit: emerald wipe rises over the scene.
+    tl.fromTo("#sy-wipe", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "power3.inOut" }, 2.56);
+    tl.to("#sy-cam", { y: -260, duration: 0.42, ease: "power3.in" }, 2.56);
+    tl.eventCallback("onUpdate", refresh);
+    refresh();
+    window.__timelines["sync"] = tl;
+  </script>
+</template>

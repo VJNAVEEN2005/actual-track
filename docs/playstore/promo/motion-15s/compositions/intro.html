@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Outfit", sans-serif; color: #0f172a; background: #f8fafc; }
+    #in-cam { position: absolute; inset: 0; }
+    .in-ln { position: absolute; left: 64px; height: 226px; overflow: hidden; font-size: 204px; font-weight: 800;
+      line-height: 196px; letter-spacing: -0.045em; white-space: nowrap; }
+    .in-ln span { display: block; }
+    .in-ln.acc { color: #059669; }
+    #in-icon { position: absolute; left: 72px; top: 500px; width: 300px; height: 300px; border-radius: 72px; overflow: hidden;
+      box-shadow: 0 30px 60px rgba(6, 78, 59, 0.28); }
+    #in-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    #in-fill { position: absolute; left: 72px; top: 500px; width: 300px; height: 300px; border-radius: 72px; background: #064e3b; opacity: 0; }
+    .in-wm { position: absolute; left: 64px; height: 200px; overflow: hidden; font-size: 210px; font-weight: 800; line-height: 200px;
+      letter-spacing: -0.05em; white-space: nowrap; }
+    .in-wm span { display: inline-block; }
+    #in-wm2 { color: #059669; }
+    #in-sub { position: absolute; left: 76px; top: 1290px; font-size: 40px; font-weight: 500; color: #475569; }
+    #in-sub span { display: inline-block; margin-right: 12px; }
+    #in-sub i { font-style: normal; color: #10b981; margin-right: 12px; display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="in-cam">
+      <div class="in-ln" style="top:250px"><span>Where</span></div>
+      <div class="in-ln" style="top:436px"><span>did my</span></div>
+      <div class="in-ln acc" style="top:622px"><span>money</span></div>
+      <div class="in-ln" style="top:808px"><span>go?</span></div>
+
+      <div id="in-icon"><img src="assets/app_icon.jpg" alt="Actual Track icon" /></div>
+      <div class="in-wm" id="in-wm1" style="top:880px"><span>A</span><span>c</span><span>t</span><span>u</span><span>a</span><span>l</span></div>
+      <div class="in-wm" id="in-wm2" style="top:1070px"><span>T</span><span>r</span><span>a</span><span>c</span><span>k</span></div>
+      <div id="in-sub"><span>Envelopes</span><i>/</i><span>Offline</span><i>/</i><span>Private</span></div>
+    </div>
+    <div id="in-fill"></div>
+  </div>
+  <script>
+    // Closed-form damped spring: any frame renders on its own.
+    function spring(z, w) {
+      const wd = w * Math.sqrt(1 - z * z);
+      return (t) => (t >= 1 ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t)));
+    }
+    const tl = gsap.timeline({ paused: true });
+
+    // Hook: four lines slam up through masks. Line 1 is already mostly in on frame 0 (thumbnail).
+    const lines = gsap.utils.toArray(".in-ln span");
+    tl.fromTo(lines[0], { yPercent: 9 }, { yPercent: 0, duration: 0.45, ease: spring(0.72, 13) }, 0);
+    tl.fromTo(lines.slice(1), { yPercent: 108 }, { yPercent: 0, duration: 0.6, stagger: 0.11, ease: spring(0.72, 13) }, 0.08);
+    tl.fromTo(".in-ln.acc span", { color: "#0f172a" }, { color: "#059669", duration: 0.2, ease: "power2.out" }, 0.45);
+    tl.to(lines, { yPercent: -125, duration: 0.26, stagger: 0.04, ease: "power3.in" }, 0.98);
+
+    // Logo: icon springs in, wordmark rises letter by letter.
+    tl.fromTo("#in-icon", { scale: 0, rotation: -28 }, { scale: 1, rotation: 0, duration: 0.85, ease: spring(0.48, 15) }, 1.05);
+    tl.fromTo("#in-wm1 span", { yPercent: 110 }, { yPercent: 0, duration: 0.6, stagger: 0.025, ease: spring(0.7, 14) }, 1.22);
+    tl.fromTo("#in-wm2 span", { yPercent: 110 }, { yPercent: 0, duration: 0.6, stagger: 0.025, ease: spring(0.7, 14) }, 1.32);
+    tl.fromTo("#in-sub span, #in-sub i", { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.06, ease: "power4.out" }, 1.42);
+
+    // Exit: the icon becomes the world (deep emerald square grows past the frame).
+    tl.to("#in-cam", { scale: 1.6, filter: "blur(10px)", duration: 0.34, ease: "power3.in", transformOrigin: "222px 650px" }, 2.16);
+    tl.fromTo("#in-fill", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 2.16);
+    tl.fromTo("#in-fill", { scale: 1 }, { scale: 20, duration: 0.3, ease: "power2.in", transformOrigin: "50% 50%" }, 2.16);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

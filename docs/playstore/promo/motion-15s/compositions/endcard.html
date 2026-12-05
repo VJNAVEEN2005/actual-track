@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Outfit", sans-serif; color: #ffffff; background: #059669; }
+    #ec-icon { position: absolute; left: 72px; top: 290px; width: 200px; height: 200px; border-radius: 50px; overflow: hidden;
+      box-shadow: 0 24px 50px rgba(2, 44, 34, 0.35); }
+    #ec-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    #ec-wm { position: absolute; left: 304px; top: 300px; height: 124px; overflow: hidden; font-size: 116px; font-weight: 800;
+      line-height: 124px; letter-spacing: -0.045em; white-space: nowrap; }
+    #ec-wm span { display: inline-block; }
+    #ec-sub { position: absolute; left: 310px; top: 430px; font-size: 36px; font-weight: 500; color: #d1fae5; }
+    .ec-ln { position: absolute; left: 60px; height: 212px; overflow: hidden; font-size: 236px; font-weight: 800; line-height: 212px;
+      letter-spacing: -0.05em; white-space: nowrap; }
+    .ec-ln span { display: inline-block; }
+    #ec-l3 { color: #022c22; }
+    #ec-bar { position: absolute; left: 72px; top: 1318px; width: 660px; height: 18px; border-radius: 9px; background: #a7f3d0; transform-origin: 0 50%; }
+    #ec-feat { position: absolute; left: 76px; top: 1420px; font-size: 38px; font-weight: 600; color: #ecfdf5; white-space: nowrap; }
+    #ec-feat span { display: inline-block; margin-right: 14px; }
+    #ec-feat i { display: inline-block; font-style: normal; color: #6ee7b7; margin-right: 14px; }
+    #ec-cta { position: absolute; left: 72px; top: 1510px; height: 100px; padding: 0 40px; border-radius: 50px; background: #ffffff; color: #047857;
+      font-size: 40px; font-weight: 700; display: flex; align-items: center; transform-origin: 0% 50%; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-icon"><img src="assets/app_icon.jpg" alt="Actual Track icon" /></div>
+    <div id="ec-wm"><span>A</span><span>c</span><span>t</span><span>u</span><span>a</span><span>l</span><span>T</span><span>r</span><span>a</span><span>c</span><span>k</span></div>
+    <div id="ec-sub">Expense &amp; budget tracker</div>
+    <div class="ec-ln" id="ec-l1" style="top:700px"><span>Track</span></div>
+    <div class="ec-ln" id="ec-l2" style="top:900px"><span>every</span></div>
+    <div class="ec-ln" id="ec-l3" style="top:1100px"><span>rupee.</span></div>
+    <div id="ec-bar"></div>
+    <div id="ec-feat"><span>Envelopes</span><i>·</i><span>Analytics</span><i>·</i><span>Wi-Fi sync</span><i>·</i><span>Offline</span></div>
+    <div id="ec-cta">Free on Android &amp; Windows</div>
+  </div>
+  <script>
+    function spring(z, w) {
+      const wd = w * Math.sqrt(1 - z * z);
+      return (t) => (t >= 1 ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t)));
+    }
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-icon", { scale: 0, rotation: -35 }, { scale: 1, rotation: 0, duration: 0.85, ease: spring(0.45, 15) }, 0.02);
+    tl.fromTo("#ec-wm span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, stagger: 0.022, ease: spring(0.72, 14) }, 0.14);
+    tl.fromTo("#ec-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.45);
+    tl.fromTo(".ec-ln span", { yPercent: 105 }, { yPercent: 0, duration: 0.65, stagger: 0.13, ease: spring(0.7, 13) }, 0.36);
+    tl.fromTo("#ec-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.95);
+    tl.fromTo("#ec-feat span, #ec-feat i", { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.06, ease: "power4.out" }, 1.12);
+    tl.fromTo("#ec-cta", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: spring(0.5, 15) }, 1.45);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

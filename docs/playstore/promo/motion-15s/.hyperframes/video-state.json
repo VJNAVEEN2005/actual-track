@@ -1,0 +1,1139 @@
+{
+  "version": 1,
+  "historyId": "a4508f0a-7d5c-49dd-89f7-266aba2f5099",
+  "currentRevision": "b636a01d-6565-4444-9a22-4ff6ae0ff042",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "3bb22af1d0093dfb5a59d3cc884ee63d4e3b8b535d413a0e22139358339c01a6",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\3b\\3bb22af1d0093dfb5a59d3cc884ee63d4e3b8b535d413a0e22139358339c01a6"
+    },
+    "CLAUDE.md": {
+      "hash": "3bb22af1d0093dfb5a59d3cc884ee63d4e3b8b535d413a0e22139358339c01a6",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\3b\\3bb22af1d0093dfb5a59d3cc884ee63d4e3b8b535d413a0e22139358339c01a6"
+    },
+    "assets/app_icon.jpg": {
+      "hash": "2e6c5a2cbc9933b2a84534e6cc283cc2f45925b9dbe693425bf0f0bd5c0cd239",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\2e\\2e6c5a2cbc9933b2a84534e6cc283cc2f45925b9dbe693425bf0f0bd5c0cd239"
+    },
+    "compositions/analytics.html": {
+      "hash": "795e3c6c9e221c7954fcffd4e1a11a82db10e94949a290774750a7e202808c7b",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\79\\795e3c6c9e221c7954fcffd4e1a11a82db10e94949a290774750a7e202808c7b"
+    },
+    "compositions/endcard.html": {
+      "hash": "1839b0183102974654a71b470d1c0f85cabcafe58e2ddfd29be64ebee34479f4",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\18\\1839b0183102974654a71b470d1c0f85cabcafe58e2ddfd29be64ebee34479f4"
+    },
+    "compositions/envelopes.html": {
+      "hash": "06d6d48b1e407a17f593d20a534a76df10df849020e98d69819254cc82d07cd0",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\06\\06d6d48b1e407a17f593d20a534a76df10df849020e98d69819254cc82d07cd0"
+    },
+    "compositions/intro.html": {
+      "hash": "27caddad78fdd76c63a79559e063a98dc653e51b2db85b9932e30e7036571671",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\27\\27caddad78fdd76c63a79559e063a98dc653e51b2db85b9932e30e7036571671"
+    },
+    "compositions/sync.html": {
+      "hash": "08f89b048e957aa8a030af196e937cdab82a7f7365f27f74f409463f92e257ca",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\08\\08f89b048e957aa8a030af196e937cdab82a7f7365f27f74f409463f92e257ca"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "6f0503149be2668c85ca7754549330e8d049a1e3eae398ad4c773ce049ebb618",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\6f\\6f0503149be2668c85ca7754549330e8d049a1e3eae398ad4c773ce049ebb618"
+    },
+    "meta.json": {
+      "hash": "a981ddbe06cb508a9da63a32989b48d898f76194f962061a9d19508b1bb37ed6",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\a9\\a981ddbe06cb508a9da63a32989b48d898f76194f962061a9d19508b1bb37ed6"
+    },
+    "package.json": {
+      "hash": "f59b0f8d344d8c9c6dfac4a8ebdf1da3c942a4f5e41f6997e690df2385874885",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\f5\\f59b0f8d344d8c9c6dfac4a8ebdf1da3c942a4f5e41f6997e690df2385874885"
+    },
+    "tools/score.py": {
+      "hash": "9a234c7d26de6a653d723abb27f11bfa3a2145f681f2e54936830ea0ad7e33f0",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\9a\\9a234c7d26de6a653d723abb27f11bfa3a2145f681f2e54936830ea0ad7e33f0"
+    },
+    "assets/audio/score.wav": {
+      "hash": "67ad1e61a54b80728ddc51f18cac4ddb8cb31bf1b2e908268d45a5d953399745",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\67\\67ad1e61a54b80728ddc51f18cac4ddb8cb31bf1b2e908268d45a5d953399745"
+    },
+    "qc/s1/contact-sheet-1.jpg": {
+      "hash": "0e74da7b51a4755aeddfa1035afd6ed6de220f13e44b1d98730034fd5f65d85d",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\0e\\0e74da7b51a4755aeddfa1035afd6ed6de220f13e44b1d98730034fd5f65d85d"
+    },
+    "qc/s1/contact-sheet-2.jpg": {
+      "hash": "b9f1acbbb7a6dd78526fb9a6a40c3b37db949496ee53a2a3bb47eb859b194835",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\b9\\b9f1acbbb7a6dd78526fb9a6a40c3b37db949496ee53a2a3bb47eb859b194835"
+    },
+    "qc/s1/contact-sheet-3.jpg": {
+      "hash": "48f1640b28e695f94aecdee4d5dd254a9a5d1cd63c14fbb7dc921f4e2b023905",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\48\\48f1640b28e695f94aecdee4d5dd254a9a5d1cd63c14fbb7dc921f4e2b023905"
+    },
+    "qc/s1/frame-00-at-0s.png": {
+      "hash": "399430de007a41535eaf4de7fc03d6d3cea6be5e40654db5e3464058eb4ed6d5",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\39\\399430de007a41535eaf4de7fc03d6d3cea6be5e40654db5e3464058eb4ed6d5"
+    },
+    "qc/s1/frame-01-at-0.5s.png": {
+      "hash": "8d7515408f4655e80dfe5be38a85609135159459d2a5f02ffb37b88173d0eba5",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\8d\\8d7515408f4655e80dfe5be38a85609135159459d2a5f02ffb37b88173d0eba5"
+    },
+    "qc/s1/frame-02-at-1.4s.png": {
+      "hash": "dbf809676c43a1584f6aa23dab879204724bd8eda0952c67d58964b2d7f7f088",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\db\\dbf809676c43a1584f6aa23dab879204724bd8eda0952c67d58964b2d7f7f088"
+    },
+    "qc/s1/frame-03-at-2s.png": {
+      "hash": "1c5dd0f3cdabf915409bdd51dbd004c9510f7c305cfadc7deb01481fc09e0a90",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\1c\\1c5dd0f3cdabf915409bdd51dbd004c9510f7c305cfadc7deb01481fc09e0a90"
+    },
+    "qc/s1/frame-04-at-2.4s.png": {
+      "hash": "8adaa5aba780f09af89ffcce95f425b463a54ca8cdbc00e0d089586d005e6c8d",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\8a\\8adaa5aba780f09af89ffcce95f425b463a54ca8cdbc00e0d089586d005e6c8d"
+    },
+    "qc/s1/frame-05-at-3s.png": {
+      "hash": "ec439758f6d25de4bf4fd3fd61862dafdf2a1284a50bae4cb7198c4fbe1dccb0",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\ec\\ec439758f6d25de4bf4fd3fd61862dafdf2a1284a50bae4cb7198c4fbe1dccb0"
+    },
+    "qc/s1/frame-06-at-3.9s.png": {
+      "hash": "022d7981f7fb7677d529060189d8a827cd77bbfbf3193c37b1ef8356e3cb02c3",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\02\\022d7981f7fb7677d529060189d8a827cd77bbfbf3193c37b1ef8356e3cb02c3"
+    },
+    "qc/s1/frame-07-at-4.9s.png": {
+      "hash": "2467a67c677fa548b737b2ac76939d9f2e3c22e271027042c6548da86e82c5af",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\24\\2467a67c677fa548b737b2ac76939d9f2e3c22e271027042c6548da86e82c5af"
+    },
+    "qc/s1/frame-08-at-5.8s.png": {
+      "hash": "04d62a9a86b0a9ff094610e2de52fae76242aaf8c79865789d84be4a2a6fa36d",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\04\\04d62a9a86b0a9ff094610e2de52fae76242aaf8c79865789d84be4a2a6fa36d"
+    },
+    "qc/s1/frame-09-at-6.6s.png": {
+      "hash": "61ab40a959dd1fd113e795f3de15ed20df89f90410a45d4f5e53c4530c2e6172",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\61\\61ab40a959dd1fd113e795f3de15ed20df89f90410a45d4f5e53c4530c2e6172"
+    },
+    "qc/s1/frame-10-at-7.6s.png": {
+      "hash": "175e83b856e6fae71991278c68612d2b557490b11894b5ea1e0cd1858d31d91d",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\17\\175e83b856e6fae71991278c68612d2b557490b11894b5ea1e0cd1858d31d91d"
+    },
+    "qc/s1/frame-11-at-8.3s.png": {
+      "hash": "a290a43f776b38482fe7e46408795d1ad7f40d27fa1a4a8f084a047e1788e109",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\a2\\a290a43f776b38482fe7e46408795d1ad7f40d27fa1a4a8f084a047e1788e109"
+    },
+    "qc/s1/frame-12-at-8.9s.png": {
+      "hash": "bcd91b725a7daf4251e9b129d38b0125bb1c32609e27893d05d39e1fd84059e1",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\bc\\bcd91b725a7daf4251e9b129d38b0125bb1c32609e27893d05d39e1fd84059e1"
+    },
+    "qc/s1/frame-13-at-9.6s.png": {
+      "hash": "30006916f94661d8be0b66a41bd2a33e80394e276bfcffd91a3a6808a5b840e5",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\30\\30006916f94661d8be0b66a41bd2a33e80394e276bfcffd91a3a6808a5b840e5"
+    },
+    "qc/s1/frame-14-at-10s.png": {
+      "hash": "04d9cb515a9837cbd7157971a063c32419e3b305995994a7c3d3cd4ed231bdaa",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\04\\04d9cb515a9837cbd7157971a063c32419e3b305995994a7c3d3cd4ed231bdaa"
+    },
+    "qc/s1/frame-15-at-10.6s.png": {
+      "hash": "a670f6e09aed8a2db4a06d19f0ebf29df1d48e47e0a8bf29bb3aa536539e2565",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\a6\\a670f6e09aed8a2db4a06d19f0ebf29df1d48e47e0a8bf29bb3aa536539e2565"
+    },
+    "qc/s1/frame-16-at-11.2s.png": {
+      "hash": "9a447b0e1e5cf2dd9a571252b702cd0a0b5aabbda5c9e60a53b944cea80d9165",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\9a\\9a447b0e1e5cf2dd9a571252b702cd0a0b5aabbda5c9e60a53b944cea80d9165"
+    },
+    "qc/s1/frame-17-at-11.9s.png": {
+      "hash": "5efa8792312f93d79ac43d39f18fa954d3b9993169be27a01407f03804c2d748",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\5e\\5efa8792312f93d79ac43d39f18fa954d3b9993169be27a01407f03804c2d748"
+    },
+    "qc/s1/frame-18-at-12.6s.png": {
+      "hash": "bdc35a1d0c763692172b7aa89837576f101003ac58609be74821b83b68739880",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\bd\\bdc35a1d0c763692172b7aa89837576f101003ac58609be74821b83b68739880"
+    },
+    "qc/s1/frame-19-at-14.5s.png": {
+      "hash": "e15baacbc475afe7494cb4ca28bc87f89c7b39aa94b3ff2bf5e2712bdb037515",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\e1\\e15baacbc475afe7494cb4ca28bc87f89c7b39aa94b3ff2bf5e2712bdb037515"
+    },
+    "qc/s2/contact-sheet.jpg": {
+      "hash": "21cd6f0d73c0e0b57a5e2d211f0ed9ba9a4359efd85fddd6ab400cb74917743a",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\21\\21cd6f0d73c0e0b57a5e2d211f0ed9ba9a4359efd85fddd6ab400cb74917743a"
+    },
+    "qc/s2/frame-00-at-0s.png": {
+      "hash": "af702969527931663b74c570c27f9cc2ece5728db56b31ec05c89944c234a9b2",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\af\\af702969527931663b74c570c27f9cc2ece5728db56b31ec05c89944c234a9b2"
+    },
+    "qc/s2/frame-01-at-1.6s.png": {
+      "hash": "5e68d561f7c3fd32607efa2eedd0fab30c2f19133ca24f89b3cf392a73f86bb0",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\5e\\5e68d561f7c3fd32607efa2eedd0fab30c2f19133ca24f89b3cf392a73f86bb0"
+    },
+    "qc/s2/frame-02-at-2.1s.png": {
+      "hash": "923d0e167cbe490c026234b81f14896398290ef6e104de22691aee9a27ff490c",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\92\\923d0e167cbe490c026234b81f14896398290ef6e104de22691aee9a27ff490c"
+    },
+    "qc/s2/frame-03-at-2.42s.png": {
+      "hash": "262f0de629820326e49d5417143706c2a56523d083c271394ecc203bf77fa115",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\26\\262f0de629820326e49d5417143706c2a56523d083c271394ecc203bf77fa115"
+    },
+    "qc/s2/frame-04-at-7.6s.png": {
+      "hash": "f0d985bcdf96704b31f6e5eda81ce830a4a3719c80b11dd8ff6f91e2dfc2e039",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\f0\\f0d985bcdf96704b31f6e5eda81ce830a4a3719c80b11dd8ff6f91e2dfc2e039"
+    },
+    "qc/s2/frame-05-at-8.6s.png": {
+      "hash": "0873e08e9896e8c6fa62b2e4da1a4fea9192e62f64272cd4ffacb3b96c64d894",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\08\\0873e08e9896e8c6fa62b2e4da1a4fea9192e62f64272cd4ffacb3b96c64d894"
+    },
+    "qc/s2/frame-06-at-10.3s.png": {
+      "hash": "b8f32a36f2f6f9e7d31bb83c875eecab5c54582762f2b811c069fd3dc1cf7141",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\b8\\b8f32a36f2f6f9e7d31bb83c875eecab5c54582762f2b811c069fd3dc1cf7141"
+    },
+    "qc/s3/frame-00-at-7.8s.png": {
+      "hash": "bd9fa9f4bd88b6afb745b90d4073863a2a56428a2987bae77f9055e435020a98",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\bd\\bd9fa9f4bd88b6afb745b90d4073863a2a56428a2987bae77f9055e435020a98"
+    },
+    "qc/s3/frame-01-at-8.62s.png": {
+      "hash": "9605cc7c1a64cbd16c5955a5a6ab7f084b957fd41eea7cabf5d20a974ccc944b",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\96\\9605cc7c1a64cbd16c5955a5a6ab7f084b957fd41eea7cabf5d20a974ccc944b"
+    },
+    "qc/s3/frame-02-at-9.8s.png": {
+      "hash": "de0e66fe6d084ba86178c821511fc131d652d382633e50529b244ea587534522",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\de\\de0e66fe6d084ba86178c821511fc131d652d382633e50529b244ea587534522"
+    },
+    "qc/s3/frame-03-at-10.35s.png": {
+      "hash": "efcb5eb59fbe1241ef80cbea9e397dac70fabd485646012adb8201b369cf15ec",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\ef\\efcb5eb59fbe1241ef80cbea9e397dac70fabd485646012adb8201b369cf15ec"
+    },
+    "qc/s3/contact-sheet.jpg": {
+      "hash": "b4e8b7696bd1d4850aefbb3b4c4cdc55cb6f9af547c6538f9ec3d39169beef3d",
+      "content": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\b4\\b4e8b7696bd1d4850aefbb3b4c4cdc55cb6f9af547c6538f9ec3d39169beef3d"
+    }
+  },
+  "revisions": {
+    "2f4ee86f-3d19-4f2c-919d-7c4eae50978a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1793793794406,
+      "endedAt": 1793793794680,
+      "files": {
+        "compositions/analytics.html": {
+          "before": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\24\\249b47cf64062503a3fe449754c087b378ed279619a5a870055f8afd73d9f65f",
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\52\\5226047ef6449bb183e9f44a30f1232c4d7093d8cdd2463d2122438b9da5e57a"
+        },
+        "compositions/intro.html": {
+          "before": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\b9\\b90be84501e539327ad111aaea62194ec04049c3160c7e8b561ddf680a4c602c",
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\27\\27caddad78fdd76c63a79559e063a98dc653e51b2db85b9932e30e7036571671"
+        },
+        "compositions/sync.html": {
+          "before": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\85\\85e1dbf36ce9fbcc2ab97dce624b441d22520b929ed9fb8bb7cc372f52e236d0",
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\41\\41675f4a842c0df5fd4b39a2e80683445badd1b8f23258d0497a028b0c68a761"
+        },
+        "qc/s1/contact-sheet-1.jpg": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\0e\\0e74da7b51a4755aeddfa1035afd6ed6de220f13e44b1d98730034fd5f65d85d"
+        },
+        "qc/s1/contact-sheet-2.jpg": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\b9\\b9f1acbbb7a6dd78526fb9a6a40c3b37db949496ee53a2a3bb47eb859b194835"
+        },
+        "qc/s1/contact-sheet-3.jpg": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\48\\48f1640b28e695f94aecdee4d5dd254a9a5d1cd63c14fbb7dc921f4e2b023905"
+        },
+        "qc/s1/frame-00-at-0s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\39\\399430de007a41535eaf4de7fc03d6d3cea6be5e40654db5e3464058eb4ed6d5"
+        },
+        "qc/s1/frame-01-at-0.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\8d\\8d7515408f4655e80dfe5be38a85609135159459d2a5f02ffb37b88173d0eba5"
+        },
+        "qc/s1/frame-02-at-1.4s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\db\\dbf809676c43a1584f6aa23dab879204724bd8eda0952c67d58964b2d7f7f088"
+        },
+        "qc/s1/frame-03-at-2s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\1c\\1c5dd0f3cdabf915409bdd51dbd004c9510f7c305cfadc7deb01481fc09e0a90"
+        },
+        "qc/s1/frame-04-at-2.4s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\8a\\8adaa5aba780f09af89ffcce95f425b463a54ca8cdbc00e0d089586d005e6c8d"
+        },
+        "qc/s1/frame-05-at-3s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\ec\\ec439758f6d25de4bf4fd3fd61862dafdf2a1284a50bae4cb7198c4fbe1dccb0"
+        },
+        "qc/s1/frame-06-at-3.9s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\02\\022d7981f7fb7677d529060189d8a827cd77bbfbf3193c37b1ef8356e3cb02c3"
+        },
+        "qc/s1/frame-07-at-4.9s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\24\\2467a67c677fa548b737b2ac76939d9f2e3c22e271027042c6548da86e82c5af"
+        },
+        "qc/s1/frame-08-at-5.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\04\\04d62a9a86b0a9ff094610e2de52fae76242aaf8c79865789d84be4a2a6fa36d"
+        },
+        "qc/s1/frame-09-at-6.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\61\\61ab40a959dd1fd113e795f3de15ed20df89f90410a45d4f5e53c4530c2e6172"
+        },
+        "qc/s1/frame-10-at-7.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\17\\175e83b856e6fae71991278c68612d2b557490b11894b5ea1e0cd1858d31d91d"
+        },
+        "qc/s1/frame-11-at-8.3s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\a2\\a290a43f776b38482fe7e46408795d1ad7f40d27fa1a4a8f084a047e1788e109"
+        },
+        "qc/s1/frame-12-at-8.9s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\bc\\bcd91b725a7daf4251e9b129d38b0125bb1c32609e27893d05d39e1fd84059e1"
+        },
+        "qc/s1/frame-13-at-9.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\30\\30006916f94661d8be0b66a41bd2a33e80394e276bfcffd91a3a6808a5b840e5"
+        },
+        "qc/s1/frame-14-at-10s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\04\\04d9cb515a9837cbd7157971a063c32419e3b305995994a7c3d3cd4ed231bdaa"
+        },
+        "qc/s1/frame-15-at-10.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\a6\\a670f6e09aed8a2db4a06d19f0ebf29df1d48e47e0a8bf29bb3aa536539e2565"
+        },
+        "qc/s1/frame-16-at-11.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\9a\\9a447b0e1e5cf2dd9a571252b702cd0a0b5aabbda5c9e60a53b944cea80d9165"
+        },
+        "qc/s1/frame-17-at-11.9s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\5e\\5efa8792312f93d79ac43d39f18fa954d3b9993169be27a01407f03804c2d748"
+        },
+        "qc/s1/frame-18-at-12.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\bd\\bdc35a1d0c763692172b7aa89837576f101003ac58609be74821b83b68739880"
+        },
+        "qc/s1/frame-19-at-14.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\e1\\e15baacbc475afe7494cb4ca28bc87f89c7b39aa94b3ff2bf5e2712bdb037515"
+        }
+      }
+    },
+    "d9ea5c14-d96a-4b1d-a9bb-21eed70df0eb": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1793793828374,
+      "endedAt": 1793793828493,
+      "files": {
+        "compositions/analytics.html": {
+          "before": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\52\\5226047ef6449bb183e9f44a30f1232c4d7093d8cdd2463d2122438b9da5e57a",
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\79\\795e3c6c9e221c7954fcffd4e1a11a82db10e94949a290774750a7e202808c7b"
+        },
+        "compositions/sync.html": {
+          "before": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\41\\41675f4a842c0df5fd4b39a2e80683445badd1b8f23258d0497a028b0c68a761",
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\08\\08f89b048e957aa8a030af196e937cdab82a7f7365f27f74f409463f92e257ca"
+        },
+        "qc/s2/contact-sheet.jpg": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\21\\21cd6f0d73c0e0b57a5e2d211f0ed9ba9a4359efd85fddd6ab400cb74917743a"
+        },
+        "qc/s2/frame-00-at-0s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\af\\af702969527931663b74c570c27f9cc2ece5728db56b31ec05c89944c234a9b2"
+        },
+        "qc/s2/frame-01-at-1.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\5e\\5e68d561f7c3fd32607efa2eedd0fab30c2f19133ca24f89b3cf392a73f86bb0"
+        },
+        "qc/s2/frame-02-at-2.1s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\92\\923d0e167cbe490c026234b81f14896398290ef6e104de22691aee9a27ff490c"
+        },
+        "qc/s2/frame-03-at-2.42s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\26\\262f0de629820326e49d5417143706c2a56523d083c271394ecc203bf77fa115"
+        },
+        "qc/s2/frame-04-at-7.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\f0\\f0d985bcdf96704b31f6e5eda81ce830a4a3719c80b11dd8ff6f91e2dfc2e039"
+        },
+        "qc/s2/frame-05-at-8.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\08\\0873e08e9896e8c6fa62b2e4da1a4fea9192e62f64272cd4ffacb3b96c64d894"
+        },
+        "qc/s2/frame-06-at-10.3s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\b8\\b8f32a36f2f6f9e7d31bb83c875eecab5c54582762f2b811c069fd3dc1cf7141"
+        }
+      }
+    },
+    "b636a01d-6565-4444-9a22-4ff6ae0ff042": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1793793849629,
+      "endedAt": 1793793849679,
+      "files": {
+        "qc/s3/contact-sheet.jpg": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\b4\\b4e8b7696bd1d4850aefbb3b4c4cdc55cb6f9af547c6538f9ec3d39169beef3d"
+        },
+        "qc/s3/frame-00-at-7.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\bd\\bd9fa9f4bd88b6afb745b90d4073863a2a56428a2987bae77f9055e435020a98"
+        },
+        "qc/s3/frame-01-at-8.62s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\96\\9605cc7c1a64cbd16c5955a5a6ab7f084b957fd41eea7cabf5d20a974ccc944b"
+        },
+        "qc/s3/frame-02-at-9.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\de\\de0e66fe6d084ba86178c821511fc131d652d382633e50529b244ea587534522"
+        },
+        "qc/s3/frame-03-at-10.35s.png": {
+          "before": null,
+          "after": "C:\\Users\\vjnav\\.cache\\hyperframes\\history\\a4508f0a-7d5c-49dd-89f7-266aba2f5099\\blobs\\ef\\efcb5eb59fbe1241ef80cbea9e397dac70fabd485646012adb8201b369cf15ec"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "7ad9bd88-d126-4244-bd68-cbd4a138ed20"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "f2474241-6801-465c-ace0-c6bfd6f1ed4b",
+        "scope": "project",
+        "report": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\.hyperframes\\artifacts\\checks\\f2474241-6801-465c-ace0-c6bfd6f1ed4b.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1793793668858,
+        "contentHash": "3ac8cb1fd17afff07558684d9ef96edf87167b25c287859df22f772d86251abb",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "aa91e814-6ff3-4f9d-984c-352398a2dd6e",
+        "scope": "project",
+        "report": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\.hyperframes\\artifacts\\checks\\aa91e814-6ff3-4f9d-984c-352398a2dd6e.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1793793693735,
+        "contentHash": "3ac8cb1fd17afff07558684d9ef96edf87167b25c287859df22f772d86251abb",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "7ad9bd88-d126-4244-bd68-cbd4a138ed20",
+        "scope": "project",
+        "report": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\.hyperframes\\artifacts\\checks\\7ad9bd88-d126-4244-bd68-cbd4a138ed20.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1793793718202,
+        "contentHash": "3ac8cb1fd17afff07558684d9ef96edf87167b25c287859df22f772d86251abb",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "bb144bcb-a59e-4eb3-8f14-9fe1b0708434-3"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-0",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-00-at-0s.png",
+        "time": 0,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742820,
+        "contentHash": "399430de007a41535eaf4de7fc03d6d3cea6be5e40654db5e3464058eb4ed6d5",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-1",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-01-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742820,
+        "contentHash": "8d7515408f4655e80dfe5be38a85609135159459d2a5f02ffb37b88173d0eba5",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-2",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-02-at-1.4s.png",
+        "time": 1.4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742821,
+        "contentHash": "dbf809676c43a1584f6aa23dab879204724bd8eda0952c67d58964b2d7f7f088",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-3",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-03-at-2s.png",
+        "time": 2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742821,
+        "contentHash": "1c5dd0f3cdabf915409bdd51dbd004c9510f7c305cfadc7deb01481fc09e0a90",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-4",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-04-at-2.4s.png",
+        "time": 2.4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742821,
+        "contentHash": "8adaa5aba780f09af89ffcce95f425b463a54ca8cdbc00e0d089586d005e6c8d",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-5",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-05-at-3s.png",
+        "time": 3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742821,
+        "contentHash": "ec439758f6d25de4bf4fd3fd61862dafdf2a1284a50bae4cb7198c4fbe1dccb0",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-6",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-06-at-3.9s.png",
+        "time": 3.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742821,
+        "contentHash": "022d7981f7fb7677d529060189d8a827cd77bbfbf3193c37b1ef8356e3cb02c3",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-7",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-07-at-4.9s.png",
+        "time": 4.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742821,
+        "contentHash": "2467a67c677fa548b737b2ac76939d9f2e3c22e271027042c6548da86e82c5af",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-8",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-08-at-5.8s.png",
+        "time": 5.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742821,
+        "contentHash": "04d62a9a86b0a9ff094610e2de52fae76242aaf8c79865789d84be4a2a6fa36d",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-9",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-09-at-6.6s.png",
+        "time": 6.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742822,
+        "contentHash": "61ab40a959dd1fd113e795f3de15ed20df89f90410a45d4f5e53c4530c2e6172",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-10",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-10-at-7.6s.png",
+        "time": 7.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742822,
+        "contentHash": "175e83b856e6fae71991278c68612d2b557490b11894b5ea1e0cd1858d31d91d",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-11",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-11-at-8.3s.png",
+        "time": 8.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742822,
+        "contentHash": "a290a43f776b38482fe7e46408795d1ad7f40d27fa1a4a8f084a047e1788e109",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-12",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-12-at-8.9s.png",
+        "time": 8.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742823,
+        "contentHash": "bcd91b725a7daf4251e9b129d38b0125bb1c32609e27893d05d39e1fd84059e1",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-13",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-13-at-9.6s.png",
+        "time": 9.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742823,
+        "contentHash": "30006916f94661d8be0b66a41bd2a33e80394e276bfcffd91a3a6808a5b840e5",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-14",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-14-at-10s.png",
+        "time": 10,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742823,
+        "contentHash": "04d9cb515a9837cbd7157971a063c32419e3b305995994a7c3d3cd4ed231bdaa",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-15",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-15-at-10.6s.png",
+        "time": 10.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742824,
+        "contentHash": "a670f6e09aed8a2db4a06d19f0ebf29df1d48e47e0a8bf29bb3aa536539e2565",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-16",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-16-at-11.2s.png",
+        "time": 11.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742824,
+        "contentHash": "9a447b0e1e5cf2dd9a571252b702cd0a0b5aabbda5c9e60a53b944cea80d9165",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-17",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-17-at-11.9s.png",
+        "time": 11.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742825,
+        "contentHash": "5efa8792312f93d79ac43d39f18fa954d3b9993169be27a01407f03804c2d748",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-18",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-18-at-12.6s.png",
+        "time": 12.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742825,
+        "contentHash": "bdc35a1d0c763692172b7aa89837576f101003ac58609be74821b83b68739880",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "e22c75cb-4543-4826-8f7b-8358ccdb5b7f-19",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s1\\frame-19-at-14.5s.png",
+        "time": 14.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793742826,
+        "contentHash": "e15baacbc475afe7494cb4ca28bc87f89c7b39aa94b3ff2bf5e2712bdb037515",
+        "revision": null,
+        "inputFingerprint": "4730e4896409d1d8341c7143693714cf0a0176add402b2698b45194adafd7db4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "c51b597c-fd06-4a22-86f8-fc82dad144c1-0",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s2\\frame-00-at-0s.png",
+        "time": 0,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793799506,
+        "contentHash": "af702969527931663b74c570c27f9cc2ece5728db56b31ec05c89944c234a9b2",
+        "revision": null,
+        "inputFingerprint": "ea8802039f77142f1f1f9a34c51a7b5d6b17a197447391cb06d06547d2c4e445",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "c51b597c-fd06-4a22-86f8-fc82dad144c1-1",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s2\\frame-01-at-1.6s.png",
+        "time": 1.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793799506,
+        "contentHash": "5e68d561f7c3fd32607efa2eedd0fab30c2f19133ca24f89b3cf392a73f86bb0",
+        "revision": null,
+        "inputFingerprint": "ea8802039f77142f1f1f9a34c51a7b5d6b17a197447391cb06d06547d2c4e445",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "c51b597c-fd06-4a22-86f8-fc82dad144c1-2",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s2\\frame-02-at-2.1s.png",
+        "time": 2.1,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793799507,
+        "contentHash": "923d0e167cbe490c026234b81f14896398290ef6e104de22691aee9a27ff490c",
+        "revision": null,
+        "inputFingerprint": "ea8802039f77142f1f1f9a34c51a7b5d6b17a197447391cb06d06547d2c4e445",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "c51b597c-fd06-4a22-86f8-fc82dad144c1-3",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s2\\frame-03-at-2.42s.png",
+        "time": 2.42,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793799508,
+        "contentHash": "262f0de629820326e49d5417143706c2a56523d083c271394ecc203bf77fa115",
+        "revision": null,
+        "inputFingerprint": "ea8802039f77142f1f1f9a34c51a7b5d6b17a197447391cb06d06547d2c4e445",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "c51b597c-fd06-4a22-86f8-fc82dad144c1-4",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s2\\frame-04-at-7.6s.png",
+        "time": 7.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793799509,
+        "contentHash": "f0d985bcdf96704b31f6e5eda81ce830a4a3719c80b11dd8ff6f91e2dfc2e039",
+        "revision": null,
+        "inputFingerprint": "ea8802039f77142f1f1f9a34c51a7b5d6b17a197447391cb06d06547d2c4e445",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "c51b597c-fd06-4a22-86f8-fc82dad144c1-5",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s2\\frame-05-at-8.6s.png",
+        "time": 8.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793799509,
+        "contentHash": "0873e08e9896e8c6fa62b2e4da1a4fea9192e62f64272cd4ffacb3b96c64d894",
+        "revision": null,
+        "inputFingerprint": "ea8802039f77142f1f1f9a34c51a7b5d6b17a197447391cb06d06547d2c4e445",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "c51b597c-fd06-4a22-86f8-fc82dad144c1-6",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s2\\frame-06-at-10.3s.png",
+        "time": 10.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793799510,
+        "contentHash": "b8f32a36f2f6f9e7d31bb83c875eecab5c54582762f2b811c069fd3dc1cf7141",
+        "revision": null,
+        "inputFingerprint": "ea8802039f77142f1f1f9a34c51a7b5d6b17a197447391cb06d06547d2c4e445",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "bb144bcb-a59e-4eb3-8f14-9fe1b0708434-0",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s3\\frame-00-at-7.8s.png",
+        "time": 7.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793832756,
+        "contentHash": "bd9fa9f4bd88b6afb745b90d4073863a2a56428a2987bae77f9055e435020a98",
+        "revision": null,
+        "inputFingerprint": "20973d914db87c0cfc1e91b5e7f7813d0e23d824b69b681e4761f75df6740976",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "bb144bcb-a59e-4eb3-8f14-9fe1b0708434-1",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s3\\frame-01-at-8.62s.png",
+        "time": 8.62,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793832757,
+        "contentHash": "9605cc7c1a64cbd16c5955a5a6ab7f084b957fd41eea7cabf5d20a974ccc944b",
+        "revision": null,
+        "inputFingerprint": "20973d914db87c0cfc1e91b5e7f7813d0e23d824b69b681e4761f75df6740976",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "bb144bcb-a59e-4eb3-8f14-9fe1b0708434-2",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s3\\frame-02-at-9.8s.png",
+        "time": 9.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793832758,
+        "contentHash": "de0e66fe6d084ba86178c821511fc131d652d382633e50529b244ea587534522",
+        "revision": null,
+        "inputFingerprint": "20973d914db87c0cfc1e91b5e7f7813d0e23d824b69b681e4761f75df6740976",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "bb144bcb-a59e-4eb3-8f14-9fe1b0708434-3",
+        "image": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\qc\\s3\\frame-03-at-10.35s.png",
+        "time": 10.35,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793793832759,
+        "contentHash": "efcb5eb59fbe1241ef80cbea9e397dac70fabd485646012adb8201b369cf15ec",
+        "revision": null,
+        "inputFingerprint": "20973d914db87c0cfc1e91b5e7f7813d0e23d824b69b681e4761f75df6740976",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "cabdab3c-3781-42fe-bf71-f32a477f968c",
+      "completedAt": 1793793898814,
+      "output": "D:\\project\\Expence Tracker\\docs\\playstore\\promo\\motion-15s\\out\\final.mp4",
+      "status": "completed",
+      "revision": "b636a01d-6565-4444-9a22-4ff6ae0ff042"
+    },
+    "retainedRevisions": [
+      "b636a01d-6565-4444-9a22-4ff6ae0ff042"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

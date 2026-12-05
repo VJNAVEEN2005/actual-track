@@ -1,0 +1,9 @@
+<en-IN>
+New in 1.4.0
+• AI assistant: chat to add, edit or analyse spending. Sign in with ChatGPT, or use a Gemini / OpenRouter key, and pick your model.
+• Upload a bank statement (photo, PDF, Excel). Review every row before anything is saved.
+• Meet Sikka, your coin buddy, plus logging streaks and celebrations.
+• Daily and weekly spending summaries and budget alerts.
+• Fresh, bolder look.
+• Fixes: account balance updates, envelope icons and colours, small-screen layouts.
+</en-IN>

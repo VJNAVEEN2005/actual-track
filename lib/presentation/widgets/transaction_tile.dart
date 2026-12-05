@@ -28,6 +28,7 @@ class TransactionTile extends StatelessWidget {
     final isIncome = transaction.isIncome;
     final catColor = category != null ? Color(category!.colorValue) : AppColors.cobalt;
 
+    final narrow = MediaQuery.sizeOf(context).width < 500;
     return InkWell(
       onTap: onEdit ?? () => EditTransactionModal.show(context, transaction),
       borderRadius: BorderRadius.circular(12),
@@ -127,14 +128,18 @@ class TransactionTile extends StatelessWidget {
               child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
-                  '${isIncome ? '+' : '-'}${Formatters.currency(transaction.amount)}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.currencySmall.copyWith(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: isIncome ? AppColors.emerald : AppColors.textPrimary,
+                // Shrinks to fit rather than cutting the amount off.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    '${isIncome ? '+' : '-'}${Formatters.currency(transaction.amount)}',
+                    maxLines: 1,
+                    style: AppTypography.currencySmall.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: isIncome ? AppColors.emerald : AppColors.textPrimary,
+                    ),
                   ),
                 ),
                 if (transaction.notes != null && transaction.notes!.isNotEmpty)
@@ -150,15 +155,18 @@ class TransactionTile extends StatelessWidget {
               ],
             ),
             ),
-            const SizedBox(width: 10),
-            IconButton(
-              icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.textMuted),
-              tooltip: 'Edit Transaction',
-              onPressed: onEdit ?? () => EditTransactionModal.show(context, transaction),
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
-              splashRadius: 16,
-            ),
+            // On phones the whole row opens the editor; skip the pencil to make room.
+            if (!narrow) ...[
+              const SizedBox(width: 10),
+              IconButton(
+                icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.textMuted),
+                tooltip: 'Edit Transaction',
+                onPressed: onEdit ?? () => EditTransactionModal.show(context, transaction),
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                splashRadius: 16,
+              ),
+            ],
             if (onDelete != null) ...[
               const SizedBox(width: 8),
               IconButton(

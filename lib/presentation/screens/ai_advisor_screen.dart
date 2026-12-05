@@ -1,16 +1,21 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import '../../core/ai/ai_models.dart';
+import '../../core/ai/finance_tools.dart';
+import '../../core/ai/statement_import.dart';
 import '../../core/openui/openui_models.dart';
-import '../../core/openui/openui_parser.dart';
 import '../../core/openui/openui_renderer.dart';
-import '../../core/services/gemini_ai_service.dart';
 import '../../core/services/voice_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/formatters.dart';
+import '../../providers/ai_chat_provider.dart';
 import '../../providers/app_provider.dart';
-import '../../providers/navigation_provider.dart';
+import 'ai_settings_screen.dart';
+import 'statement_review_screen.dart';
 
 class AiAdvisorScreen extends StatefulWidget {
   const AiAdvisorScreen({super.key});
@@ -20,419 +25,307 @@ class AiAdvisorScreen extends StatefulWidget {
 }
 
 class _AiAdvisorScreenState extends State<AiAdvisorScreen> {
-  final TextEditingController _promptController = TextEditingController();
-  final ScrollController _scrollController = ScrollController();
-  final List<ChatMessage> _messages = [];
+  final _input = TextEditingController();
+  final _scroll = ScrollController();
+  final List<AiAttachment> _pending = [];
+  bool _listening = false;
+  String? _speakingId;
+  int _lastCount = 0;
+  bool _wasBusy = false;
 
-  bool _isLoading = false;
-  bool _isListening = false;
-  String? _currentlySpeakingId;
-
-  static const List<Map<String, String>> _modelOptions = [
-    {
-      'id': 'gemini-3.8-flash',
-      'label': '⚡ Gemini 3.8 Flash (Newest)',
-    },
-    {
-      'id': 'gemini-2.5-flash',
-      'label': 'Gemini 2.5 Flash',
-    },
-    {
-      'id': 'gemini-2.5-pro',
-      'label': 'Gemini 2.5 Pro',
-    },
-    {
-      'id': 'gemini-2.0-flash',
-      'label': 'Gemini 2.0 Flash',
-    },
-    {
-      'id': 'gemini-1.5-flash',
-      'label': 'Gemini 1.5 Flash',
-    },
-    {
-      'id': 'gemini-1.5-pro',
-      'label': 'Gemini 1.5 Pro',
-    },
+  static const _suggestions = [
+    'How much did I spend this month?',
+    'Show my spending breakdown',
+    'I spent ₹450 on lunch with cash',
+    'Which envelopes are over budget?',
+    'Move ₹5,000 from checking to savings',
   ];
-
-  static const List<String> _suggestedPrompts = [
-    '📊 Show 30-day cash flow chart',
-    '🍩 Show category spending breakdown',
-    '✉️ Check budget envelopes',
-    '📈 Show investment portfolio',
-    '⚡ I spent ₹450 on lunch via Cash',
-    '🔄 Transfer ₹5,000 from Checking to Savings',
-    '🎯 How is my financial health score?',
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    const welcomeText = '''
-Namaste! I am **Actual AI**, powered by **Gemini 3.8 Flash** and **OpenUI**.
-
-I can generate real-time interactive financial charts, check your envelope budgets, and propose transactions for your approval.
-
-Try asking:
-• *"Show my 30-day cash flow graph"*
-• *"Show spending breakdown donut chart"*
-• *"I spent ₹350 at Starbucks from Main Checking"*
-• *"Transfer ₹10,000 from Checking to Zerodha"*
-
-```openui
-kpi = Metric(label: "Spendable Liquid Cash", value: "₹24,850.00", badge: "Spendable", icon: "wallet")
-```
-''';
-    _messages.add(
-      ChatMessage(
-        id: 'welcome',
-        role: 'model',
-        text: welcomeText,
-        timestamp: DateTime.now(),
-        segments: OpenUiParser.parseMessage(welcomeText),
-      ),
-    );
-  }
 
   @override
   void dispose() {
-    _promptController.dispose();
-    _scrollController.dispose();
+    _input.dispose();
+    _scroll.dispose();
     VoiceService.instance.stopSpeaking();
     super.dispose();
   }
 
-  void _scrollToBottom() {
+  void _toBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
+      if (_scroll.hasClients) {
+        _scroll.jumpTo(_scroll.position.maxScrollExtent);
       }
     });
   }
 
-  Future<void> _sendMessage([String? textToSend]) async {
-    final text = textToSend ?? _promptController.text.trim();
-    if (text.isEmpty || _isLoading) return;
-
-    _promptController.clear();
-    final userMsg = ChatMessage(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      role: 'user',
-      text: text,
-      timestamp: DateTime.now(),
-      segments: [OpenUiSegment.markdown(text)],
-    );
-
-    setState(() {
-      _messages.add(userMsg);
-      _isLoading = true;
-    });
-    _scrollToBottom();
-
-    final provider = context.read<AppProvider>();
-    final reply = await GeminiAiService.instance.sendMessage(
-      prompt: text,
-      history: _messages,
-      provider: provider,
-    );
-
-    if (mounted) {
-      setState(() {
-        _messages.add(reply);
-        _isLoading = false;
-      });
-      _scrollToBottom();
-
-      // Auto-play voice if voice is enabled
-      if (provider.aiVoiceEnabled && reply.text.isNotEmpty) {
-        _playSpeech(reply.id, reply.text);
-      }
-    }
+  Future<void> _send([String? text]) async {
+    final ai = context.read<AiChatProvider>();
+    final msg = (text ?? _input.text).trim();
+    if ((msg.isEmpty && _pending.isEmpty) || ai.busy) return;
+    final files = List<AiAttachment>.from(_pending);
+    _input.clear();
+    setState(_pending.clear);
+    FocusScope.of(context).unfocus();
+    await ai.send(msg, attachments: files);
   }
 
-  void _toggleVoiceInput() {
-    if (_isListening) {
-      VoiceService.instance.stopListening();
-      setState(() => _isListening = false);
-    } else {
-      VoiceService.instance.startListening(
-        onResult: (text) {
-          setState(() {
-            _promptController.text = text;
-          });
-        },
-        onDone: () {
-          setState(() => _isListening = false);
-        },
-      );
-      setState(() => _isListening = true);
-    }
-  }
-
-  void _playSpeech(String msgId, String rawText) {
-    if (_currentlySpeakingId == msgId) {
-      VoiceService.instance.stopSpeaking();
-      setState(() => _currentlySpeakingId = null);
-    } else {
-      // Strip openui code fences before reading aloud so speech sounds natural
-      final cleanText = rawText.replaceAll(RegExp(r'```(?:openui|OpenUI)[\s\S]*?```'), '').trim();
-      VoiceService.instance.speak(cleanText);
-      setState(() => _currentlySpeakingId = msgId);
-    }
-  }
-
-  Future<void> _handleActionConfirmed(OpenUiActionFormNode form) async {
-    final provider = context.read<AppProvider>();
-    final success = await GeminiAiService.instance.executeActionFormNode(form, provider);
-    if (mounted) {
-      setState(() {});
-      if (success) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('✔ ${form.title} confirmed and saved to ledger!'),
-            backgroundColor: AppColors.emerald,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Failed to apply action. Please check parameters.'),
-            backgroundColor: AppColors.coral,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
-    }
-  }
-
-  void _handleActionCancelled(OpenUiActionFormNode form) {
-    setState(() {
-      form.status = OpenUiActionStatus.cancelled;
-    });
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Action cancelled. Database unchanged.'),
-        behavior: SnackBarBehavior.floating,
+  Future<void> _attach() async {
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('Add a statement or receipt', style: TextStyle(fontWeight: FontWeight.w700)),
+            ),
+            ListTile(leading: const Icon(Icons.photo_camera_outlined), title: const Text('Take a photo'), onTap: () => Navigator.pop(ctx, 'camera')),
+            ListTile(leading: const Icon(Icons.photo_library_outlined), title: const Text('Photo from gallery'), onTap: () => Navigator.pop(ctx, 'gallery')),
+            ListTile(
+              leading: const Icon(Icons.description_outlined),
+              title: const Text('File (PDF, Excel, CSV)'),
+              onTap: () => Navigator.pop(ctx, 'file'),
+            ),
+          ],
+        ),
       ),
     );
+    if (choice == null) return;
+    try {
+      if (choice == 'file') {
+        final res = await FilePicker.pickFiles(
+          type: FileType.custom,
+          allowedExtensions: ['pdf', 'xlsx', 'xls', 'csv', 'txt', 'jpg', 'jpeg', 'png', 'webp'],
+          allowMultiple: true,
+          withData: true,
+        );
+        for (final f in res?.files ?? const <PlatformFile>[]) {
+          if (f.bytes == null) continue;
+          if (f.size > 20 * 1024 * 1024) throw AiException('${f.name} is larger than 20 MB.');
+          final a = attachmentFromFile(f.name, f.bytes!);
+          setState(() => _pending.add(a));
+        }
+      } else {
+        final img = await ImagePicker().pickImage(
+          source: choice == 'camera' ? ImageSource.camera : ImageSource.gallery,
+          maxWidth: 2200,
+          imageQuality: 85,
+        );
+        if (img == null) return;
+        final bytes = await img.readAsBytes();
+        final name = img.name.contains('.') ? img.name : '${img.name}.jpg';
+        setState(() => _pending.add(attachmentFromFile(name, bytes)));
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e'), backgroundColor: AppColors.coral));
+    }
+  }
+
+  void _toggleMic() {
+    if (_listening) {
+      VoiceService.instance.stopListening();
+      setState(() => _listening = false);
+      return;
+    }
+    VoiceService.instance.startListening(
+      onResult: (t) => setState(() => _input.text = t),
+      onDone: () {
+        if (mounted) setState(() => _listening = false);
+      },
+    );
+    setState(() => _listening = true);
+  }
+
+  void _speak(ChatEntry e) {
+    if (_speakingId == e.id) {
+      VoiceService.instance.stopSpeaking();
+      setState(() => _speakingId = null);
+    } else {
+      VoiceService.instance.speak(e.text.replaceAll(RegExp(r'[*_#`>]'), ''));
+      setState(() => _speakingId = e.id);
+    }
+  }
+
+  Future<void> _confirm(Proposal pr) async {
+    final ai = context.read<AiChatProvider>();
+    try {
+      final note = await ai.confirmProposal(pr);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('✔ $note'), backgroundColor: AppColors.emerald, behavior: SnackBarBehavior.floating));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not save: $e'), backgroundColor: AppColors.coral));
+    }
+  }
+
+  Future<void> _review(ChatEntry e) async {
+    final result = e.statement;
+    if (result == null) return;
+    final summary = await StatementReviewScreen.open(context, result);
+    if (summary != null && mounted) await context.read<AiChatProvider>().markStatementImported(e, summary);
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AppProvider>();
+    final ai = context.watch<AiChatProvider>();
+    final app = context.read<AppProvider>();
+
+    // Auto-scroll while a reply streams in, and speak it when it finishes.
+    if (ai.entries.length != _lastCount || ai.busy) {
+      _lastCount = ai.entries.length;
+      _toBottom();
+    }
+    if (_wasBusy && !ai.busy && ai.entries.isNotEmpty) {
+      final last = ai.entries.last;
+      if (app.aiVoiceEnabled && last.role == 'assistant' && !last.isError && last.text.isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _speak(last));
+      }
+    }
+    _wasBusy = ai.busy;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
+        top: MediaQuery.of(context).size.width >= 800,
         child: Column(
           children: [
-            // Top App Bar Header
-            _buildTopBar(provider),
+            _topBar(ai),
             const Divider(height: 1, color: AppColors.border),
-
-            // Main Chat Stream (Full width)
             Expanded(
-              child: _buildMessagesList(),
+              child: !ai.ready
+                  ? const Center(child: CircularProgressIndicator())
+                  : ai.entries.isEmpty
+                      ? _emptyState(ai)
+                      : ListView.builder(
+                          controller: _scroll,
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                          itemCount: ai.entries.length,
+                          itemBuilder: (_, i) => _bubble(ai, ai.entries[i]),
+                        ),
             ),
-
-            if (_isLoading) _buildLoadingIndicator(),
-
-            // Suggested Chips
-            _buildSuggestedChips(),
-
-            // Composer Area
-            _buildInputArea(provider),
+            _composer(ai),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildTopBar(AppProvider provider) {
-    final currentModel = provider.geminiModel;
-
+  Widget _topBar(AiChatProvider ai) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       color: AppColors.surface,
+      padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            children: [
-              Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(9),
-                  border: Border.all(color: AppColors.borderSubtle),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(
-                    'assets/app_icon.jpg',
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(
-                      Icons.auto_awesome,
-                      color: AppColors.emerald,
-                      size: 20,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Column(
+          const Icon(Icons.auto_awesome, color: AppColors.emerald, size: 20),
+          const SizedBox(width: 8),
+          Expanded(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => AiSettingsScreen.open(context),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Text('Actual AI Advisor', style: AppTypography.heading3.copyWith(fontSize: 15)),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: AppColors.cobaltLight,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: const Text(
-                          'OpenUI',
-                          style: TextStyle(
-                            color: AppColors.cobalt,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
+                  Text('Actual AI', style: AppTypography.heading3.copyWith(fontSize: 15)),
+                  Row(children: [
+                    Flexible(
+                      child: Text(
+                        ai.isConnected(ai.provider) ? '${ai.provider.label} · ${ai.model}' : 'Not connected · tap to set up',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.caption.copyWith(fontSize: 11, color: AppColors.textMuted),
                       ),
-                    ],
-                  ),
-                  Text(
-                    'Zero-based financial intelligence • Generative UI',
-                    style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11),
-                  ),
+                    ),
+                    const Icon(Icons.expand_more, size: 14, color: AppColors.textMuted),
+                  ]),
                 ],
               ),
-            ],
+            ),
           ),
-
-          // Right Controls: Model Selector Dropdown & Actions
-          Row(
-            children: [
-              // Model Quick Selector Pill
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceSecondary,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: _modelOptions.any((m) => m['id'] == currentModel)
-                        ? currentModel
-                        : _modelOptions.first['id'],
-                    icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: AppColors.emerald),
-                    items: _modelOptions.map((m) {
-                      return DropdownMenuItem<String>(
-                        value: m['id'],
-                        child: Text(
-                          m['label']!,
-                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (val) {
-                      if (val != null) {
-                        provider.setGeminiModel(val);
-                      }
-                    },
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-
-              // Clear chat button
-              IconButton(
-                tooltip: 'Clear Conversation',
-                icon: const Icon(Icons.refresh_rounded, size: 20, color: AppColors.textSecondary),
-                onPressed: () {
-                  setState(() {
-                    _messages.clear();
-                    _messages.add(
-                      ChatMessage(
-                        id: 'welcome_reset',
-                        role: 'model',
-                        text: 'Conversation reset. What would you like to analyze or log?',
-                        timestamp: DateTime.now(),
-                        segments: OpenUiParser.parseMessage('Conversation reset. What would you like to analyze or log?'),
+          IconButton(
+            tooltip: 'New chat',
+            icon: const Icon(Icons.edit_note_rounded, color: AppColors.textSecondary),
+            onPressed: ai.busy || ai.entries.isEmpty
+                ? null
+                : () async {
+                    final ok = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: const Text('Start a new chat?'),
+                        content: const Text('This clears the conversation only. Your transactions are not affected.'),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+                          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('New chat')),
+                        ],
                       ),
                     );
-                  });
-                },
-              ),
-
-              // Settings button
-              IconButton(
-                tooltip: 'AI & API Settings',
-                icon: const Icon(Icons.settings_outlined, size: 20, color: AppColors.textSecondary),
-                onPressed: () => context.read<NavigationProvider>().setIndex(7),
-              ),
-            ],
+                    if (ok == true) ai.clearChat();
+                  },
+          ),
+          IconButton(
+            tooltip: 'AI settings',
+            icon: const Icon(Icons.tune_rounded, color: AppColors.textSecondary),
+            onPressed: () => AiSettingsScreen.open(context),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSuggestedChips() {
-    return Container(
-      height: 42,
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: _suggestedPrompts.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
-        itemBuilder: (context, index) {
-          final prompt = _suggestedPrompts[index];
-          return ActionChip(
-            label: Text(
-              prompt,
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textPrimary),
+  Widget _emptyState(AiChatProvider ai) {
+    final app = context.watch<AppProvider>();
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        const SizedBox(height: 12),
+        const Icon(Icons.auto_awesome, size: 40, color: AppColors.emerald),
+        const SizedBox(height: 12),
+        Text('Ask, add, or upload', textAlign: TextAlign.center, style: AppTypography.heading2.copyWith(fontSize: 20)),
+        const SizedBox(height: 6),
+        Text(
+          'Spendable cash: ${Formatters.currency(app.liquidNetWorth)}\n'
+          'Chat to add or edit anything, ask about your spending, or upload a bank statement (photo, PDF, Excel). '
+          'I always show you what I\'ll change first. Nothing is saved until you confirm.',
+          textAlign: TextAlign.center,
+          style: AppTypography.caption.copyWith(color: AppColors.textSecondary, height: 1.5),
+        ),
+        const SizedBox(height: 20),
+        if (!ai.hasAnyConnection)
+          Center(
+            child: ElevatedButton.icon(
+              onPressed: () => AiSettingsScreen.open(context),
+              icon: const Icon(Icons.link),
+              label: const Text('Connect an AI'),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.emerald, foregroundColor: Colors.white),
             ),
-            backgroundColor: AppColors.surface,
-            side: const BorderSide(color: AppColors.border),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            onPressed: () => _sendMessage(prompt),
-          );
-        },
-      ),
+          )
+        else
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final s in _suggestions)
+                ActionChip(
+                  label: Text(s.replaceAll('₹', Formatters.symbol), style: const TextStyle(fontSize: 12)),
+                  backgroundColor: AppColors.surface,
+                  side: const BorderSide(color: AppColors.border),
+                  onPressed: () => _send(s.replaceAll('₹', Formatters.symbol)),
+                ),
+            ],
+          ),
+      ],
     );
   }
 
-  Widget _buildMessagesList() {
-    return ListView.builder(
-      controller: _scrollController,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      itemCount: _messages.length,
-      itemBuilder: (context, index) {
-        final msg = _messages[index];
-        final isUser = msg.role == 'user';
-        return _buildMessageRow(msg, isUser);
-      },
-    );
-  }
-
-  Widget _buildMessageRow(ChatMessage msg, bool isUser) {
-    if (isUser) {
+  Widget _bubble(AiChatProvider ai, ChatEntry e) {
+    if (e.role == 'user') {
       return Align(
         alignment: Alignment.centerRight,
         child: Container(
-          margin: const EdgeInsets.only(bottom: 16, left: 60),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          margin: const EdgeInsets.only(bottom: 10, left: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
             color: AppColors.emerald,
             borderRadius: const BorderRadius.only(
@@ -441,247 +334,252 @@ kpi = Metric(label: "Spendable Liquid Cash", value: "₹24,850.00", badge: "Spen
               bottomLeft: Radius.circular(16),
               bottomRight: Radius.circular(4),
             ),
-            boxShadow: AppColors.softShadow,
           ),
-          child: Text(
-            msg.text,
-            style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w500),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (final f in e.files)
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.attach_file, size: 14, color: Colors.white70),
+                  Flexible(child: Text(f, style: const TextStyle(color: Colors.white70, fontSize: 12), overflow: TextOverflow.ellipsis)),
+                ]),
+              if (e.text.isNotEmpty) Text(e.text, style: const TextStyle(color: Colors.white, fontSize: 14)),
+            ],
           ),
         ),
       );
     }
 
-    // Model Message (Card with Markdown & OpenUI Components)
-    final isSpeaking = _currentlySpeakingId == msg.id;
-
     return Container(
-      margin: const EdgeInsets.only(bottom: 20, right: 40),
+      margin: const EdgeInsets.only(bottom: 12, right: 12),
+      padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: e.isError ? AppColors.coralLight : AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
-        boxShadow: AppColors.softShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header Bar of Assistant Message
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: const BoxDecoration(
-              color: AppColors.surfaceSecondary,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(15),
-                topRight: Radius.circular(15),
+          if (e.text.isNotEmpty)
+            MarkdownBody(
+              data: e.text,
+              selectable: !e.streaming,
+              styleSheet: MarkdownStyleSheet(
+                p: AppTypography.body.copyWith(height: 1.45, fontSize: 14),
+                strong: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                listBullet: const TextStyle(color: AppColors.emerald),
+                tableBorder: TableBorder.all(color: AppColors.border),
               ),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    const Icon(Icons.auto_awesome, size: 16, color: AppColors.emerald),
-                    const SizedBox(width: 8),
-                    Text('Actual AI', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700)),
-                    const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: AppColors.emeraldLight,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        context.read<AppProvider>().geminiModel,
-                        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.emerald),
-                      ),
-                    ),
-                  ],
+          if (e.streaming)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Row(children: [
+                const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.emerald)),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(ai.status ?? 'Writing...',
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontStyle: FontStyle.italic)),
                 ),
-                Row(
-                  children: [
-                    IconButton(
-                      tooltip: isSpeaking ? 'Stop Voice' : 'Listen via Voice',
-                      icon: Icon(
-                        isSpeaking ? Icons.volume_up_rounded : Icons.volume_mute_outlined,
-                        size: 18,
-                        color: isSpeaking ? AppColors.emerald : AppColors.textMuted,
-                      ),
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
-                      onPressed: () => _playSpeech(msg.id, msg.text),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      Formatters.shortTime(msg.timestamp),
-                      style: const TextStyle(fontSize: 10, color: AppColors.textMuted),
-                    ),
-                  ],
+              ]),
+            ),
+          for (final kind in e.charts) Padding(padding: const EdgeInsets.only(top: 8), child: OpenUiRenderer(node: _chartNode(kind, e.id))),
+          for (final pr in e.proposals) _ProposalCard(proposal: pr, onConfirm: () => _confirm(pr), onCancel: () => ai.cancelProposal(pr)),
+          if (e.statement != null && !e.statementImported)
+            Padding(
+              padding: const EdgeInsets.only(top: 10, right: 6),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () => _review(e),
+                  icon: const Icon(Icons.fact_check_outlined, size: 18),
+                  label: const Text('Review & import'),
+                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.emerald, foregroundColor: Colors.white),
+                ),
+              ),
+            ),
+          if (!e.streaming && !e.isError && e.text.isNotEmpty)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(Formatters.shortTime(e.time), style: const TextStyle(fontSize: 10, color: AppColors.textMuted)),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  iconSize: 16,
+                  tooltip: _speakingId == e.id ? 'Stop' : 'Read aloud',
+                  icon: Icon(_speakingId == e.id ? Icons.stop_circle_outlined : Icons.volume_up_outlined, color: AppColors.textMuted),
+                  onPressed: () => _speak(e),
                 ),
               ],
             ),
-          ),
+        ],
+      ),
+    );
+  }
 
-          // Message Content: Renders Markdown & OpenUI Segments
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: msg.segments.map((segment) {
-                if (!segment.isOpenUi && segment.markdownText != null) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: MarkdownBody(
-                      data: segment.markdownText!,
-                      selectable: true,
-                      styleSheet: MarkdownStyleSheet(
-                        p: AppTypography.body.copyWith(height: 1.5, fontSize: 13.5),
-                        h1: AppTypography.heading1.copyWith(fontSize: 20),
-                        h2: AppTypography.heading2.copyWith(fontSize: 17),
-                        h3: AppTypography.heading3.copyWith(fontSize: 15),
-                        strong: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
-                        em: const TextStyle(fontStyle: FontStyle.italic),
-                        blockquote: const TextStyle(color: AppColors.textSecondary, fontStyle: FontStyle.italic),
-                        blockquoteDecoration: BoxDecoration(
-                          color: AppColors.surfaceSecondary,
-                          border: const Border(left: BorderSide(color: AppColors.emerald, width: 3)),
-                          borderRadius: BorderRadius.circular(4),
+  OpenUiNode _chartNode(String kind, String id) => switch (kind) {
+        'spending' => OpenUiDonutChartNode(id: '${id}_s', title: 'Spending by envelope'),
+        'envelopes' => OpenUiEnvelopeGridNode(id: '${id}_e', title: 'Envelopes'),
+        'investments' => OpenUiInvestmentCardNode(id: '${id}_i', title: 'Investments'),
+        _ => OpenUiLineChartNode(id: '${id}_c', title: 'Cash flow this month', type: 'cashflow'),
+      };
+
+  Widget _composer(AiChatProvider ai) {
+    final canSend = !ai.busy && ai.hasAnyConnection;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(6, 6, 8, 8),
+      decoration: const BoxDecoration(color: AppColors.surface, border: Border(top: BorderSide(color: AppColors.border))),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_pending.isNotEmpty)
+              SizedBox(
+                height: 40,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  children: [
+                    for (final a in _pending)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: InputChip(
+                          avatar: Icon(a.isImage ? Icons.image_outlined : a.isPdf ? Icons.picture_as_pdf_outlined : Icons.table_chart_outlined, size: 16),
+                          label: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 140), child: Text(a.name, overflow: TextOverflow.ellipsis)),
+                          onDeleted: () => setState(() => _pending.remove(a)),
                         ),
-                        code: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 12,
-                          backgroundColor: AppColors.surfaceSecondary,
-                          color: AppColors.cobalt,
-                        ),
-                        codeblockDecoration: BoxDecoration(
-                          color: AppColors.surfaceSecondary,
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.border),
-                        ),
-                        listBullet: const TextStyle(color: AppColors.emerald, fontWeight: FontWeight.bold),
-                        tableBorder: TableBorder.all(color: AppColors.border, width: 1),
-                        tableHead: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                       ),
+                  ],
+                ),
+              ),
+            if (_listening)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 4),
+                child: Text('Listening... tap the mic to stop', style: TextStyle(color: AppColors.coral, fontSize: 11, fontWeight: FontWeight.w700)),
+              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                IconButton(
+                  tooltip: 'Upload statement or receipt',
+                  icon: const Icon(Icons.add_circle_outline, color: AppColors.emerald),
+                  onPressed: canSend ? _attach : null,
+                ),
+                Expanded(
+                  child: TextField(
+                    controller: _input,
+                    minLines: 1,
+                    maxLines: 5,
+                    textInputAction: TextInputAction.newline,
+                    decoration: InputDecoration(
+                      hintText: _pending.isNotEmpty ? 'Add a note (optional)' : 'Ask or add a spend…',
+                      hintMaxLines: 1,
+                      isDense: true,
+                      filled: true,
+                      fillColor: AppColors.surfaceSecondary,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide.none),
                     ),
-                  );
-                } else if (segment.isOpenUi) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: segment.nodes.map((node) {
-                      return OpenUiRenderer(
-                        node: node,
-                        onActionConfirmed: _handleActionConfirmed,
-                        onActionCancelled: _handleActionCancelled,
-                      );
-                    }).toList(),
-                  );
-                }
-                return const SizedBox.shrink();
-              }).toList(),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Voice',
+                  icon: Icon(_listening ? Icons.mic : Icons.mic_none_rounded, color: _listening ? AppColors.coral : AppColors.textSecondary),
+                  onPressed: _toggleMic,
+                ),
+                IconButton.filled(
+                  tooltip: 'Send',
+                  style: IconButton.styleFrom(backgroundColor: AppColors.emerald),
+                  icon: ai.busy
+                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                      : const Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 20),
+                  onPressed: canSend ? () => _send() : null,
+                ),
+              ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
 
-  Widget _buildLoadingIndicator() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      margin: const EdgeInsets.only(left: 20, bottom: 10),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(
-            width: 16,
-            height: 16,
-            child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.emerald),
-          ),
-          const SizedBox(width: 12),
-          Text(
-            'Actual AI is analyzing and generating OpenUI components...',
-            style: AppTypography.caption.copyWith(color: AppColors.textSecondary, fontStyle: FontStyle.italic),
-          ),
-        ],
-      ),
-    );
-  }
+class _ProposalCard extends StatefulWidget {
+  final Proposal proposal;
+  final Future<void> Function() onConfirm;
+  final VoidCallback onCancel;
+  const _ProposalCard({required this.proposal, required this.onConfirm, required this.onCancel});
 
-  Widget _buildInputArea(AppProvider provider) {
+  @override
+  State<_ProposalCard> createState() => _ProposalCardState();
+}
+
+class _ProposalCardState extends State<_ProposalCard> {
+  bool _saving = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final pr = widget.proposal;
+    final app = context.watch<AppProvider>();
+    final lines = pr.status == ProposalStatus.pending ? describeProposal(app, pr) : const <String>[];
+    final (statusText, statusColor) = switch (pr.status) {
+      ProposalStatus.confirmed => ('✔ ${pr.resultNote ?? 'Saved'}', AppColors.emerald),
+      ProposalStatus.cancelled => ('Cancelled. Nothing changed.', AppColors.textMuted),
+      ProposalStatus.failed => (pr.resultNote ?? 'Failed', AppColors.coral),
+      ProposalStatus.pending => ('', AppColors.textMuted),
+    };
+    final destructive = pr.type == 'delete_transaction';
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.border)),
+      margin: const EdgeInsets.only(top: 10, right: 6),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceSecondary,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: pr.status == ProposalStatus.pending ? (destructive ? AppColors.coral : AppColors.emerald) : AppColors.border),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (_isListening)
-            Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: AppColors.coralLight,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.mic, size: 14, color: AppColors.coral),
-                  SizedBox(width: 6),
-                  Text(
-                    'Listening... Speak in Hindi or English (tap mic to stop)',
-                    style: TextStyle(color: AppColors.coral, fontSize: 11, fontWeight: FontWeight.w700),
-                  ),
-                ],
-              ),
+          Text(pr.title, style: AppTypography.bodyBold.copyWith(fontSize: 14)),
+          for (final l in lines)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(l,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    color: l.contains('⚠') ? const Color(0xFFD97706) : l.startsWith('➕') ? AppColors.cobalt : AppColors.textPrimary,
+                  )),
             ),
-          Row(
-            children: [
-              // Push to Talk Mic Button
-              IconButton(
-                tooltip: _isListening ? 'Stop Listening' : 'Push-to-Talk Voice',
-                icon: Icon(
-                  _isListening ? Icons.mic : Icons.mic_none_rounded,
-                  color: _isListening ? AppColors.coral : AppColors.emerald,
-                  size: 22,
-                ),
-                onPressed: _toggleVoiceInput,
-              ),
-              const SizedBox(width: 8),
-
-              // Text Field
-              Expanded(
-                child: TextField(
-                  controller: _promptController,
-                  maxLines: 4,
-                  minLines: 1,
-                  style: const TextStyle(fontSize: 14),
-                  decoration: const InputDecoration(
-                    hintText: 'Ask anything or type e.g. "Add ₹450 for coffee"...',
-                    hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 13),
-                    border: InputBorder.none,
-                    isDense: true,
-                    contentPadding: EdgeInsets.symmetric(vertical: 8),
+          const SizedBox(height: 8),
+          if (pr.status == ProposalStatus.pending)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(onPressed: _saving ? null : widget.onCancel, child: const Text('Cancel')),
+                const SizedBox(width: 6),
+                ElevatedButton(
+                  onPressed: _saving
+                      ? null
+                      : () async {
+                          setState(() => _saving = true);
+                          await widget.onConfirm();
+                          if (mounted) setState(() => _saving = false);
+                        },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: destructive ? AppColors.coral : AppColors.emerald,
+                    foregroundColor: Colors.white,
                   ),
-                  onSubmitted: (val) => _sendMessage(),
+                  child: _saving
+                      ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                      : Text(destructive ? 'Delete' : 'Confirm'),
                 ),
-              ),
-
-              const SizedBox(width: 8),
-
-              // Send Button
-              IconButton(
-                tooltip: 'Send Prompt',
-                icon: const Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 18),
-                style: IconButton.styleFrom(
-                  backgroundColor: AppColors.emerald,
-                  padding: const EdgeInsets.all(10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-                onPressed: _isLoading ? null : () => _sendMessage(),
-              ),
-            ],
-          ),
+              ],
+            )
+          else
+            Text(statusText, style: TextStyle(fontSize: 12, color: statusColor, fontWeight: FontWeight.w600)),
         ],
       ),
     );

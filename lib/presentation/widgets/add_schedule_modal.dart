@@ -239,6 +239,7 @@ class _AddScheduleModalState extends State<AddScheduleModal> {
 
             // Frequency Dropdown
             DropdownButtonFormField<String>(
+              isExpanded: true,
               initialValue: _selectedFrequency,
               items: const [
                 DropdownMenuItem(value: 'monthly', child: Text('Monthly')),
@@ -263,6 +264,7 @@ class _AddScheduleModalState extends State<AddScheduleModal> {
 
             // Account
             DropdownButtonFormField<String>(
+              isExpanded: true,
               initialValue: _selectedAccountId,
               items: provider.accounts.map((acc) {
                 return DropdownMenuItem(value: acc.id, child: Text(acc.name));
@@ -281,6 +283,7 @@ class _AddScheduleModalState extends State<AddScheduleModal> {
             if (!_isIncome) ...[
               const SizedBox(height: 14),
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _selectedCategoryId,
                 items: provider.categories.map((cat) {
                   return DropdownMenuItem(

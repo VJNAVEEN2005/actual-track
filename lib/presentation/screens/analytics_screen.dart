@@ -1,4 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
+import '../widgets/mascot/mascot_pop_in.dart';
+import '../widgets/mascot/coin_mascot.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
@@ -273,11 +275,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
               child: Center(
                 child: Column(
                   children: [
-                    const Icon(
-                      Icons.pie_chart_outline_rounded,
-                      size: 36,
-                      color: AppColors.textMuted,
-                    ),
+                    const MascotPopIn(mood: MascotMood.sleepy, size: 90),
                     const SizedBox(height: 10),
                     Text(
                       'No expenses recorded this month',

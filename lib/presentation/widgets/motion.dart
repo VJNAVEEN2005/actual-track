@@ -232,7 +232,10 @@ class _SplashGateState extends State<SplashGate> with TickerProviderStateMixin {
           final cover = (size.longestSide * 1.5) / 84;
           final fill = Curves.easeInOutCubic.transform(_fill.value);
 
-          return Stack(
+          // SizedBox.expand: a Stack with loose constraints shrinks to its content
+          // and the body puts it top-left; fill the screen so it centres.
+          return SizedBox.expand(
+            child: Stack(
             alignment: Alignment.center,
             children: [
               Column(
@@ -310,6 +313,7 @@ class _SplashGateState extends State<SplashGate> with TickerProviderStateMixin {
                   ),
                 ),
             ],
+            ),
           );
         },
       ),

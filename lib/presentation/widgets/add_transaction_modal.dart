@@ -1,10 +1,13 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/services/spending_insights.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../providers/app_provider.dart';
 import '../../providers/navigation_provider.dart';
+import 'mascot/coin_mascot.dart';
 
 enum TransactionFormType { expense, income, transfer }
 
@@ -43,7 +46,10 @@ class AddTransactionModal extends StatefulWidget {
   State<AddTransactionModal> createState() => _AddTransactionModalState();
 }
 
-class _AddTransactionModalState extends State<AddTransactionModal> {
+class _AddTransactionModalState extends State<AddTransactionModal> with SingleTickerProviderStateMixin {
+  // Shakes the sheet on a mistake; Sikka cheers for a moment after saving.
+  late final AnimationController _shake = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+  bool _saved = false;
   TransactionFormType _formType = TransactionFormType.expense;
   final _payeeController = TextEditingController();
   final _amountController = TextEditingController();
@@ -74,23 +80,47 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
     _payeeController.dispose();
     _amountController.dispose();
     _notesController.dispose();
+    _shake.dispose();
     super.dispose();
   }
 
+  void _fail(String message) {
+    _shake.forward(from: 0);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  /// Let Sikka cheer briefly, then close (the app-wide celebration follows).
+  void _finish() {
+    setState(() => _saved = true);
+    Future.delayed(const Duration(milliseconds: 650), () {
+      if (mounted) Navigator.of(context).pop();
+    });
+  }
+
+  double? get _amount => double.tryParse(_amountController.text.trim().replaceAll(',', ''));
+
+  /// Envelope that this expense would push over budget, if any.
+  String? _wouldOverspend(AppProvider p) {
+    final amount = _amount;
+    if (_formType != TransactionFormType.expense || amount == null || amount <= 0) return null;
+    final cat = p.getCategoryById(_selectedCategoryId);
+    if (cat == null || cat.budgeted <= 0) return null;
+    final ratio = SpendingInsights.envelopeRatios(p, DateTime.now())[cat.id] ?? 0;
+    final left = cat.budgeted * (1 - ratio);
+    return amount > left ? cat.name : null;
+  }
+
   void _save() {
-    final amount = double.tryParse(_amountController.text.trim());
+    if (_saved) return;
+    final amount = _amount;
 
     if (amount == null || amount <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a valid amount')),
-      );
+      _fail('Please enter a valid amount');
       return;
     }
 
     if (_selectedAccountId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select an account')),
-      );
+      _fail('Please select an account');
       return;
     }
 
@@ -98,16 +128,12 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
 
     if (_formType == TransactionFormType.transfer) {
       if (_selectedToAccountId == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please select a destination account')),
-        );
+        _fail('Please select a destination account');
         return;
       }
 
       if (_selectedAccountId == _selectedToAccountId) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Source and destination accounts must be different')),
-        );
+        _fail('Source and destination accounts must be different');
         return;
       }
 
@@ -119,16 +145,14 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
         date: _selectedDate,
       );
 
-      Navigator.of(context).pop();
+      _finish();
       return;
     }
 
     // Expense or Income
     final payee = _payeeController.text.trim();
     if (payee.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter payee / description')),
-      );
+      _fail('Please enter payee / description');
       return;
     }
 
@@ -142,7 +166,7 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
       date: _selectedDate,
     );
 
-    Navigator.of(context).pop();
+    _finish();
   }
 
   @override
@@ -199,7 +223,18 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
       );
     }
 
-    return Container(
+    final over = _wouldOverspend(provider);
+    final mood = _saved
+        ? MascotMood.cheering
+        : (over != null ? MascotMood.worried : (isIncome ? MascotMood.proud : MascotMood.happy));
+
+    return AnimatedBuilder(
+      animation: _shake,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(math.sin(_shake.value * math.pi * 6) * 10 * (1 - _shake.value), 0),
+        child: child,
+      ),
+      child: Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -213,11 +248,22 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  isTransfer ? 'Self Account Transfer' : 'Add Transaction',
-                  style: AppTypography.heading2,
+                // Sikka hops a little with every digit typed.
+                TweenAnimationBuilder<double>(
+                  key: ValueKey(_amountController.text),
+                  tween: Tween(begin: _amountController.text.isEmpty ? 1 : 1.18, end: 1),
+                  duration: const Duration(milliseconds: 420),
+                  curve: Curves.elasticOut,
+                  builder: (_, v, child) => Transform.scale(scale: v, child: child),
+                  child: CoinMascot(mood: mood, size: 52),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    _saved ? 'Saved!' : (isTransfer ? 'Self Account Transfer' : 'Add Transaction'),
+                    style: AppTypography.heading2,
+                  ),
                 ),
                 IconButton(
                   icon: const Icon(Icons.close, color: AppColors.textMuted),
@@ -263,6 +309,7 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               style: AppTypography.currencyMedium,
               autofocus: true,
+              onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
                 labelText: 'Amount',
                 prefixText: '${Formatters.symbol} ',
@@ -274,11 +321,25 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
                 ),
               ),
             ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOut,
+              child: over == null
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 8, left: 4),
+                      child: Text(
+                        'Heads up: this takes $over over budget.',
+                        style: AppTypography.caption.copyWith(color: AppColors.amber, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+            ),
             const SizedBox(height: 16),
 
             // If Transfer, show Source and Destination Dropdowns
             if (isTransfer) ...[
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _selectedAccountId,
                 items: provider.accounts.map((acc) {
                   return DropdownMenuItem(
@@ -299,6 +360,7 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
               ),
               const SizedBox(height: 14),
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _selectedToAccountId,
                 items: provider.accounts.map((acc) {
                   return DropdownMenuItem(
@@ -336,6 +398,7 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
               const SizedBox(height: 16),
               // Account Dropdown
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _selectedAccountId,
                 items: provider.accounts.map((acc) {
                   return DropdownMenuItem(
@@ -358,6 +421,7 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
                 const SizedBox(height: 16),
                 // Category Dropdown
                 DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _selectedCategoryId,
                   items: provider.categories.map((cat) {
                     return DropdownMenuItem(
@@ -413,19 +477,27 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
                   ),
                   elevation: 0,
                 ),
-                child: Text(
-                  isTransfer
-                      ? 'Execute Transfer'
-                      : (isIncome ? 'Save Income' : 'Save Expense'),
-                  style: AppTypography.heading3.copyWith(
-                    fontSize: 15,
-                    color: Colors.white,
-                  ),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 250),
+                  transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
+                  child: _saved
+                      ? const Icon(Icons.check_rounded, key: ValueKey('done'), color: Colors.white, size: 28)
+                      : Text(
+                          isTransfer
+                              ? 'Execute Transfer'
+                              : (isIncome ? 'Save Income' : 'Save Expense'),
+                          key: const ValueKey('label'),
+                          style: AppTypography.heading3.copyWith(
+                            fontSize: 15,
+                            color: Colors.white,
+                          ),
+                        ),
                 ),
               ),
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -441,7 +513,9 @@ class _AddTransactionModalState extends State<AddTransactionModal> {
     return Expanded(
       child: GestureDetector(
         onTap: () => setState(() => _formType = type),
-        child: Container(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
           padding: const EdgeInsets.symmetric(vertical: 9),
           decoration: BoxDecoration(
             color: isSelected ? AppColors.surface : Colors.transparent,

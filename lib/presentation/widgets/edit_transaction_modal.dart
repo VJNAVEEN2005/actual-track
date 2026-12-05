@@ -67,8 +67,11 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
     _amountController = TextEditingController(text: tx.amount.toStringAsFixed(2));
     _notesController = TextEditingController(text: tx.notes ?? '');
     _selectedDate = tx.date;
-    _selectedAccountId = tx.accountId;
-    _selectedCategoryId = tx.categoryId;
+    // A deleted envelope/account would leave a dangling id, which makes the
+    // dropdown throw. Fall back to "Uncategorized" / no account instead.
+    final provider = context.read<AppProvider>();
+    _selectedAccountId = provider.getAccountById(tx.accountId) != null ? tx.accountId : null;
+    _selectedCategoryId = provider.getCategoryById(tx.categoryId) != null ? tx.categoryId : null;
   }
 
   @override
@@ -320,6 +323,7 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
               // Account Dropdown
               Expanded(
                 child: DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _selectedAccountId,
                   items: provider.accounts.map((acc) {
                     return DropdownMenuItem<String>(
@@ -346,6 +350,7 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _selectedCategoryId,
                     items: [
                       const DropdownMenuItem<String>(

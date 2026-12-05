@@ -17,43 +17,31 @@ class AppColors {
   static const Color textMuted = Color(0xFF94A3B8);
 
   // Brand Accents
-  static const Color emerald = Color(0xFF059669);
-  static const Color emeraldLight = Color(0xFFD1FAE5);
-  static const Color emeraldAccent = Color(0xFF10B981);
+  static const Color emerald = Color(0xFF1FAA59);
+  static const Color emeraldLight = Color(0xFFDDF7E6);
+  static const Color emeraldAccent = Color(0xFF2ECC71);
 
-  static const Color cobalt = Color(0xFF2563EB);
-  static const Color cobaltLight = Color(0xFFDBEAFE);
+  static const Color cobalt = Color(0xFF2F80FF);
+  static const Color cobaltLight = Color(0xFFDDEBFF);
 
-  static const Color violet = Color(0xFF7C3AED);
-  static const Color violetLight = Color(0xFFEDE9FE);
-  static const Color purple = Color(0xFF7C3AED);
-  static const Color purpleLight = Color(0xFFEDE9FE);
+  static const Color violet = Color(0xFF8A4DFF);
+  static const Color violetLight = Color(0xFFF0E8FF);
+  static const Color purple = Color(0xFF8A4DFF);
+  static const Color purpleLight = Color(0xFFF0E8FF);
 
-  static const Color coral = Color(0xFFF43F5E);
+  static const Color coral = Color(0xFFFF4B5C);
   static const Color coralLight = Color(0xFFFFE4E6);
 
-  static const Color amber = Color(0xFFD97706);
-  static const Color amberLight = Color(0xFFFEF3C7);
+  static const Color amber = Color(0xFFE88A00);
+  static const Color amberLight = Color(0xFFFFF1CC);
 
-  // Shadows
-  static List<BoxShadow> softShadow = [
-    BoxShadow(
-      color: const Color(0xFF0F172A).withValues(alpha: 0.04),
-      blurRadius: 16,
-      offset: const Offset(0, 4),
-    ),
-    BoxShadow(
-      color: const Color(0xFF0F172A).withValues(alpha: 0.02),
-      blurRadius: 4,
-      offset: const Offset(0, 1),
-    ),
+  // Flat "lip" under cards instead of blurry shadows: a solid 3px edge.
+  static const Color lip = Color(0xFFE2E8F0);
+  static List<BoxShadow> softShadow = const [
+    BoxShadow(color: lip, offset: Offset(0, 3)),
   ];
 
-  static List<BoxShadow> hoverShadow = [
-    BoxShadow(
-      color: const Color(0xFF0F172A).withValues(alpha: 0.08),
-      blurRadius: 24,
-      offset: const Offset(0, 8),
-    ),
+  static List<BoxShadow> hoverShadow = const [
+    BoxShadow(color: Color(0xFFD3DAE3), offset: Offset(0, 5)),
   ];
 }

@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../core/services/backup_service.dart';
 import '../core/utils/formatters.dart';
 import 'package:uuid/uuid.dart';
 import '../data/local/db_helper.dart';
@@ -36,13 +38,8 @@ class AppProvider extends ChangeNotifier {
   String get searchQuery => _searchQuery;
   String? get selectedCategoryFilter => _selectedCategoryFilter;
 
-  String _geminiApiKey = '';
-  String _geminiModel = 'gemini-3.8-flash';
   bool _aiVoiceEnabled = true;
 
-  String get geminiApiKey => _geminiApiKey;
-  bool get hasGeminiKey => _geminiApiKey.trim().isNotEmpty;
-  String get geminiModel => _geminiModel;
   bool get aiVoiceEnabled => _aiVoiceEnabled;
 
   // --- ENVELOPE PREFERENCES ---
@@ -251,8 +248,6 @@ class AppProvider extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    _geminiApiKey = (await DbHelper.instance.getSetting('gemini_api_key')) ?? '';
-    _geminiModel = (await DbHelper.instance.getSetting('gemini_model')) ?? 'gemini-3.8-flash';
     final voiceVal = await DbHelper.instance.getSetting('ai_voice_enabled');
     _aiVoiceEnabled = voiceVal == null ? true : voiceVal == 'true';
 
@@ -274,18 +269,7 @@ class AppProvider extends ChangeNotifier {
 
     _isLoading = false;
     notifyListeners();
-  }
-
-  Future<void> setGeminiApiKey(String? key) async {
-    _geminiApiKey = (key ?? '').trim();
-    await DbHelper.instance.setSetting('gemini_api_key', _geminiApiKey);
-    notifyListeners();
-  }
-
-  Future<void> setGeminiModel(String model) async {
-    _geminiModel = model;
-    await DbHelper.instance.setSetting('gemini_model', model);
-    notifyListeners();
+    unawaited(BackupService.autoBackupIfDue(this));
   }
 
   Future<void> setAiVoiceEnabled(bool enabled) async {
@@ -381,6 +365,14 @@ class AppProvider extends ChangeNotifier {
     await refreshData();
   }
 
+  /// Inserts many transactions and refreshes once (used by statement import).
+  Future<void> addTransactionsBatch(List<TransactionModel> drafts) async {
+    for (final d in drafts) {
+      await _repository.insertTransaction(d.copyWith(id: _uuid.v4()));
+    }
+    await refreshData();
+  }
+
   Future<void> updateTransaction({
     required TransactionModel oldTx,
     required String payee,
@@ -417,7 +409,7 @@ class AppProvider extends ChangeNotifier {
     await refreshData();
   }
 
-  Future<void> addAccount({
+  Future<String> addAccount({
     required String name,
     required String type,
     required double balance,
@@ -435,6 +427,7 @@ class AppProvider extends ChangeNotifier {
 
     await _repository.insertAccount(newAcc);
     await refreshData();
+    return newAcc.id;
   }
 
   Future<void> updateAccountBalance(String accountId, double newBalance, {String? notes}) async {
@@ -442,9 +435,10 @@ class AppProvider extends ChangeNotifier {
     if (index != -1) {
       final oldAcc = _accounts[index];
       final diff = newBalance - oldAcc.balance;
-      final updated = oldAcc.copyWith(balance: newBalance);
-      await _repository.updateAccount(updated);
 
+      // The adjustment transaction below moves the balance by `diff` itself.
+      // Previously the balance was also set to newBalance first, so the
+      // difference was applied twice (1000 -> 1500 ended up as 2000).
       if (diff.abs() > 0.01) {
         final isGain = diff > 0;
         await _repository.insertTransaction(
@@ -507,7 +501,7 @@ class AppProvider extends ChangeNotifier {
     await refreshData();
   }
 
-  Future<void> addCategory({
+  Future<String> addCategory({
     required String groupName,
     required String name,
     required double budgeted,
@@ -526,6 +520,7 @@ class AppProvider extends ChangeNotifier {
 
     await _repository.insertCategory(newCat);
     await refreshData();
+    return newCat.id;
   }
 
   Future<void> updateCategoryBudget(String categoryId, double newBudget) async {

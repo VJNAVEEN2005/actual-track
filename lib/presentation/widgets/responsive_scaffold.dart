@@ -17,6 +17,7 @@ import '../screens/settings_screen.dart';
 import '../screens/sync_screen.dart';
 import '../screens/transactions_screen.dart';
 import 'add_transaction_modal.dart';
+import 'chunky_fab.dart';
 import 'motion.dart';
 
 class ResponsiveScaffold extends StatelessWidget {
@@ -101,6 +102,15 @@ class ResponsiveScaffold extends StatelessWidget {
           ),
           actions: [
             IconButton(
+              tooltip: 'AI Assistant',
+              icon: Icon(
+                nav.currentIndex == 6 ? Icons.auto_awesome : Icons.auto_awesome_outlined,
+                color: AppColors.emerald,
+                size: 22,
+              ),
+              onPressed: () => nav.setIndex(6),
+            ),
+            IconButton(
               tooltip: 'Analytics',
               icon: Icon(
                 nav.currentIndex == 5 ? Icons.pie_chart_rounded : Icons.pie_chart_outline_rounded,
@@ -153,12 +163,9 @@ class ResponsiveScaffold extends StatelessWidget {
                 child: KeyedSubtree(key: ValueKey(nav.currentIndex), child: _screens[nav.currentIndex]),
               ),
         bottomNavigationBar: _buildMobileBottomBar(context, nav),
-        floatingActionButton: FloatingActionButton(
+        // The AI screen has its own composer at the bottom; the FAB would cover it.
+        floatingActionButton: nav.currentIndex == 6 ? null : ChunkyFab(
           onPressed: () => AddTransactionModal.show(context),
-          backgroundColor: AppColors.emerald,
-          elevation: 4,
-          shape: const CircleBorder(),
-          child: const Icon(Icons.add, color: Colors.white, size: 26),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       );
@@ -363,6 +370,14 @@ class ResponsiveScaffold extends StatelessWidget {
                   activeIcon: Icons.pie_chart_rounded,
                   label: 'Analytics',
                   index: 5,
+                  nav: nav,
+                  isCollapsed: isCollapsed,
+                ),
+                _sidebarItem(
+                  icon: Icons.auto_awesome_outlined,
+                  activeIcon: Icons.auto_awesome,
+                  label: 'AI Assistant',
+                  index: 6,
                   nav: nav,
                   isCollapsed: isCollapsed,
                 ),
@@ -618,7 +633,19 @@ class ResponsiveScaffold extends StatelessWidget {
                   nav: nav,
                 ),
               ),
-              const SizedBox(width: 52), // Balanced notch clearance for Center FAB
+              // Notch clearance for the centre FAB; on the AI chat (no FAB) the slot shows the AI tab instead.
+              if (nav.currentIndex == 6)
+                Expanded(
+                  child: _bottomNavItem(
+                    icon: Icons.auto_awesome_outlined,
+                    activeIcon: Icons.auto_awesome,
+                    label: 'AI',
+                    index: 6,
+                    nav: nav,
+                  ),
+                )
+              else
+                const SizedBox(width: 52),
               Expanded(
                 child: _bottomNavItem(
                   icon: Icons.account_balance_wallet_outlined,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/mascot/mascot_pop_in.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
@@ -203,14 +204,7 @@ class EnvelopesScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: AppColors.emeraldLight,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(Icons.all_inbox_rounded, size: 40, color: AppColors.emerald),
-                    ),
+                    const MascotPopIn(size: 110),
                     const SizedBox(height: 16),
                     Text('No Budget Envelopes Yet', style: AppTypography.heading2),
                     const SizedBox(height: 8),

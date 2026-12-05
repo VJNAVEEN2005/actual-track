@@ -118,10 +118,15 @@ class OpenUiRenderer extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // Wrap so the legend drops below the title on narrow phones.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            runSpacing: 6,
             children: [
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
                     padding: const EdgeInsets.all(6),
@@ -132,10 +137,11 @@ class OpenUiRenderer extends StatelessWidget {
                     child: const Icon(Icons.show_chart_rounded, size: 16, color: AppColors.cobalt),
                   ),
                   const SizedBox(width: 8),
-                  Text(chartNode.title, style: AppTypography.heading3.copyWith(fontSize: 14)),
+                  Flexible(child: Text(chartNode.title, overflow: TextOverflow.ellipsis, style: AppTypography.heading3.copyWith(fontSize: 14))),
                 ],
               ),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   _chartLegend('Inflow', AppColors.emerald),
                   const SizedBox(width: 12),
@@ -251,7 +257,7 @@ class OpenUiRenderer extends StatelessWidget {
                 child: const Icon(Icons.pie_chart_outline_rounded, size: 16, color: AppColors.coral),
               ),
               const SizedBox(width: 8),
-              Text(donutNode.title, style: AppTypography.heading3.copyWith(fontSize: 14)),
+              Flexible(child: Text(donutNode.title, overflow: TextOverflow.ellipsis, style: AppTypography.heading3.copyWith(fontSize: 14))),
             ],
           ),
           const SizedBox(height: 16),
@@ -262,53 +268,51 @@ class OpenUiRenderer extends StatelessWidget {
               child: Text('No spending recorded this month yet.', style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
             )
           else
-            Row(
-              children: [
-                SizedBox(
-                  width: 140,
-                  height: 140,
-                  child: PieChart(
-                    PieChartData(
-                      sectionsSpace: 2,
-                      centerSpaceRadius: 42,
-                      sections: entries.asMap().entries.map((e) {
-                        final color = palette[e.key % palette.length];
-                        final val = e.value.value;
-                        return PieChartSectionData(
-                          color: color,
-                          value: val,
-                          radius: 18,
-                          showTitle: false,
-                        );
-                      }).toList(),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 18),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: entries.take(5).toList().asMap().entries.map((e) {
-                      final color = palette[e.key % palette.length];
-                      final catName = e.value.key;
-                      final amount = e.value.value;
-                      final pct = (amount / totalSpent * 100).toStringAsFixed(1);
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 3),
-                        child: Row(
-                          children: [
-                            Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-                            const SizedBox(width: 8),
-                            Expanded(child: Text(catName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12))),
-                            Text('₹${amount.toStringAsFixed(0)} ($pct%)', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
-                          ],
-                        ),
+            LayoutBuilder(builder: (context, box) {
+              final donut = SizedBox(
+                width: 140,
+                height: 140,
+                child: PieChart(
+                  PieChartData(
+                    sectionsSpace: 2,
+                    centerSpaceRadius: 42,
+                    sections: entries.asMap().entries.map((e) {
+                      return PieChartSectionData(
+                        color: palette[e.key % palette.length],
+                        value: e.value.value,
+                        radius: 18,
+                        showTitle: false,
                       );
                     }).toList(),
                   ),
                 ),
-              ],
-            ),
+              );
+              final legend = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: entries.take(5).toList().asMap().entries.map((e) {
+                  final color = palette[e.key % palette.length];
+                  final amount = e.value.value;
+                  final pct = (amount / totalSpent * 100).toStringAsFixed(0);
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      children: [
+                        Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(e.value.key, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
+                        const SizedBox(width: 8),
+                        Text('${Formatters.currency(amount)} · $pct%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              );
+              // Phones: legend under the donut so envelope names fit.
+              if (box.maxWidth < 420) {
+                return Column(children: [donut, const SizedBox(height: 14), legend]);
+              }
+              return Row(children: [donut, const SizedBox(width: 18), Expanded(child: legend)]);
+            }),
         ],
       ),
     );
@@ -341,7 +345,7 @@ class OpenUiRenderer extends StatelessWidget {
                 child: const Icon(Icons.all_inbox_rounded, size: 16, color: AppColors.emerald),
               ),
               const SizedBox(width: 8),
-              Text(gridNode.title, style: AppTypography.heading3.copyWith(fontSize: 14)),
+              Flexible(child: Text(gridNode.title, overflow: TextOverflow.ellipsis, style: AppTypography.heading3.copyWith(fontSize: 14))),
             ],
           ),
           const SizedBox(height: 14),
@@ -359,9 +363,10 @@ class OpenUiRenderer extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(cat.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12)),
+                        Expanded(child: Text(cat.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12))),
+                        const SizedBox(width: 8),
                         Text(
-                          '₹${cat.spent.toStringAsFixed(0)} / ₹${cat.budgeted.toStringAsFixed(0)} (${(pct * 100).toStringAsFixed(0)}%)',
+                          '${Formatters.symbol}${cat.spent.toStringAsFixed(0)} / ${Formatters.symbol}${cat.budgeted.toStringAsFixed(0)} (${(pct * 100).toStringAsFixed(0)}%)',
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,

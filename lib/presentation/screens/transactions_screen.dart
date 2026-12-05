@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../widgets/mascot/mascot_pop_in.dart';
+import '../widgets/mascot/coin_mascot.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
@@ -196,7 +198,7 @@ class TransactionsScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    const Icon(Icons.receipt_long_outlined, size: 44, color: AppColors.textMuted),
+                    const MascotPopIn(mood: MascotMood.happy, size: 96),
                     const SizedBox(height: 12),
                     Text('No transactions match', style: AppTypography.heading3.copyWith(fontSize: 15)),
                     const SizedBox(height: 4),
