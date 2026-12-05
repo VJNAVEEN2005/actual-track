@@ -1,0 +1,7 @@
+<en-IN>
+New in 1.5.1
+• Cleaner Sikka screen: simple list of how to earn coins, tidier wardrobe.
+• Settings: App Lock row lines up with the rest.
+• Dark mode: Expense / Income switch is easier to read.
+• Goals and subscriptions: amounts without the extra .00.
+</en-IN>
