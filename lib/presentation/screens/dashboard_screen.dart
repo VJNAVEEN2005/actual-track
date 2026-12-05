@@ -1,4 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
+import '../widgets/feature_shortcuts.dart';
 import '../widgets/mascot/mascot_pop_in.dart';
 import '../widgets/mascot/coin_mascot.dart';
 import '../widgets/motion.dart';
@@ -45,6 +46,8 @@ class DashboardScreen extends StatelessWidget {
             SizedBox(height: isDesktop ? 24 : 16),
 
             const MascotGreetingCard(),
+            const SizedBox(height: 12),
+            const FeatureShortcuts(),
             SizedBox(height: isDesktop ? 24 : 16),
 
             // Top Metric Cards Row (4 cards)
@@ -585,7 +588,7 @@ class DashboardScreen extends StatelessWidget {
                     enabled: true,
                     touchTooltipData: LineTouchTooltipData(
                       getTooltipColor: (_) => AppColors.surface,
-                      tooltipBorder: const BorderSide(color: AppColors.border),
+                      tooltipBorder: BorderSide(color: AppColors.border),
                       getTooltipItems: (touchedSpots) {
                         return touchedSpots.map((spot) {
                           final isInflow = spot.barIndex == 0;

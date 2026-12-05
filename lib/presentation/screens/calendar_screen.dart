@@ -204,7 +204,7 @@ class CalendarScreen extends StatelessWidget {
                 .toList(),
           ),
           const SizedBox(height: 8),
-          const Divider(color: AppColors.border),
+          Divider(color: AppColors.border),
           const SizedBox(height: 8),
 
           // Days Grid
@@ -324,7 +324,7 @@ class CalendarScreen extends StatelessWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 3),
-        Text(label, style: const TextStyle(fontSize: 10, color: AppColors.textSecondary)),
+        Text(label, style: TextStyle(fontSize: 10, color: AppColors.textSecondary)),
       ],
     );
   }
@@ -513,7 +513,7 @@ class CalendarScreen extends StatelessWidget {
                       ),
                       child: Text(
                         sch.frequency.toUpperCase(),
-                        style: const TextStyle(fontSize: 8.5, fontWeight: FontWeight.w700, color: AppColors.textSecondary),
+                        style: TextStyle(fontSize: 8.5, fontWeight: FontWeight.w700, color: AppColors.textSecondary),
                       ),
                     ),
                     if (account != null) ...[
@@ -521,7 +521,7 @@ class CalendarScreen extends StatelessWidget {
                       Flexible(
                         child: Text(
                           '• ${account.name}',
-                          style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                          style: TextStyle(fontSize: 10, color: AppColors.textSecondary),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -562,7 +562,7 @@ class CalendarScreen extends StatelessWidget {
             ],
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline, size: 16, color: AppColors.textMuted),
+            icon: Icon(Icons.delete_outline, size: 16, color: AppColors.textMuted),
             onPressed: () => provider.deleteSchedule(sch.id),
             padding: const EdgeInsets.all(4),
             constraints: const BoxConstraints(),

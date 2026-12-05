@@ -40,8 +40,11 @@ class AppTheme {
     );
   }
 
-  static ThemeData get lightTheme {
-    final base = ThemeData(useMaterial3: true, brightness: Brightness.light);
+  /// The theme for the current mode ([AppColors.dark]).
+  static ThemeData get theme {
+    final dark = AppColors.dark;
+    final brightness = dark ? Brightness.dark : Brightness.light;
+    final base = ThemeData(useMaterial3: true, brightness: brightness);
     final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
     final label = WidgetStatePropertyAll(GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 15));
     return ThemeData(
@@ -68,7 +71,7 @@ class AppTheme {
         style: ButtonStyle(
           shape: WidgetStatePropertyAll(shape),
           textStyle: label,
-          side: const WidgetStatePropertyAll(BorderSide(color: AppColors.border, width: 2)),
+          side: WidgetStatePropertyAll(BorderSide(color: AppColors.border, width: 2)),
           backgroundBuilder: chunky,
         ),
       ),
@@ -86,7 +89,7 @@ class AppTheme {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.border, width: 2),
+          borderSide: BorderSide(color: AppColors.border, width: 2),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
@@ -94,7 +97,7 @@ class AppTheme {
         ),
       ),
       useMaterial3: true,
-      brightness: Brightness.light,
+      brightness: brightness,
       scaffoldBackgroundColor: AppColors.background,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
@@ -105,7 +108,7 @@ class AppTheme {
           TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
         },
       ),
-      colorScheme: const ColorScheme.light(
+      colorScheme: (dark ? ColorScheme.dark : ColorScheme.light)(
         primary: AppColors.emerald,
         secondary: AppColors.cobalt,
         surface: AppColors.surface,
@@ -114,17 +117,28 @@ class AppTheme {
         onSecondary: Colors.white,
         onSurface: AppColors.textPrimary,
         onError: Colors.white,
+        surfaceContainerLowest: AppColors.surface,
+        surfaceContainerLow: AppColors.surface,
+        surfaceContainer: AppColors.surface,
+        surfaceContainerHigh: AppColors.surface,
+        surfaceContainerHighest: AppColors.surfaceSecondary,
+        onSurfaceVariant: AppColors.textSecondary,
+        outline: AppColors.border,
+        outlineVariant: AppColors.borderSubtle,
       ),
+      dialogTheme: DialogThemeData(backgroundColor: AppColors.surface),
+      bottomSheetTheme: BottomSheetThemeData(backgroundColor: AppColors.surface, surfaceTintColor: Colors.transparent),
+      popupMenuTheme: PopupMenuThemeData(color: AppColors.surface),
       cardTheme: CardThemeData(
         color: AppColors.surface,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: AppColors.border, width: 2),
+          side: BorderSide(color: AppColors.border, width: 2),
         ),
         margin: EdgeInsets.zero,
       ),
-      dividerTheme: const DividerThemeData(
+      dividerTheme: DividerThemeData(
         color: AppColors.border,
         thickness: 1,
         space: 1,
@@ -134,7 +148,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
         titleTextStyle: AppTypography.heading3,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
+        iconTheme: IconThemeData(color: AppColors.textPrimary),
       ),
     );
   }

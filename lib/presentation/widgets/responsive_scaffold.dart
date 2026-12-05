@@ -13,7 +13,10 @@ import '../screens/analytics_screen.dart';
 import '../screens/calendar_screen.dart';
 import '../screens/dashboard_screen.dart';
 import '../screens/envelopes_screen.dart';
+import '../screens/goals_screen.dart';
 import '../screens/settings_screen.dart';
+import '../screens/sikka_screen.dart';
+import '../screens/subscriptions_screen.dart';
 import '../screens/sync_screen.dart';
 import '../screens/transactions_screen.dart';
 import 'add_transaction_modal.dart';
@@ -33,6 +36,9 @@ class ResponsiveScaffold extends StatelessWidget {
     AiAdvisorScreen(),     // 6
     SettingsScreen(),      // 7
     SyncScreen(),          // 8
+    GoalsScreen(),         // 9
+    SubscriptionsScreen(), // 10
+    SikkaScreen(),         // 11
   ];
 
   @override
@@ -46,7 +52,7 @@ class ResponsiveScaffold extends StatelessWidget {
         body: Row(
           children: [
             _buildDesktopSidebar(context, nav),
-            const VerticalDivider(width: 1, thickness: 1, color: AppColors.border),
+            VerticalDivider(width: 1, thickness: 1, color: AppColors.border),
             Expanded(
               child: AnimatedSwitcher(
                 duration: Motion.medium,
@@ -66,7 +72,13 @@ class ResponsiveScaffold extends StatelessWidget {
         ),
       );
     } else {
-      return Scaffold(
+      // Back on a secondary screen returns to Home instead of closing the app.
+      return PopScope(
+        canPop: nav.currentIndex == 0,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) nav.setIndex(0);
+        },
+        child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
           backgroundColor: AppColors.surface,
@@ -168,6 +180,7 @@ class ResponsiveScaffold extends StatelessWidget {
           onPressed: () => AddTransactionModal.show(context),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        ),
       );
     }
   }
@@ -317,7 +330,7 @@ class ResponsiveScaffold extends StatelessWidget {
               ],
             ),
           ),
-          const Divider(height: 1, color: AppColors.border),
+          Divider(height: 1, color: AppColors.border),
           const SizedBox(height: 12),
 
           // Nav Items
@@ -381,8 +394,32 @@ class ResponsiveScaffold extends StatelessWidget {
                   nav: nav,
                   isCollapsed: isCollapsed,
                 ),
+                _sidebarItem(
+                  icon: Icons.flag_outlined,
+                  activeIcon: Icons.flag_rounded,
+                  label: 'Savings Goals',
+                  index: 9,
+                  nav: nav,
+                  isCollapsed: isCollapsed,
+                ),
+                _sidebarItem(
+                  icon: Icons.autorenew_rounded,
+                  activeIcon: Icons.autorenew_rounded,
+                  label: 'Subscriptions',
+                  index: 10,
+                  nav: nav,
+                  isCollapsed: isCollapsed,
+                ),
+                _sidebarItem(
+                  icon: Icons.emoji_events_outlined,
+                  activeIcon: Icons.emoji_events_rounded,
+                  label: "Sikka's Corner",
+                  index: 11,
+                  nav: nav,
+                  isCollapsed: isCollapsed,
+                ),
                 const SizedBox(height: 8),
-                const Divider(height: 1, color: AppColors.border),
+                Divider(height: 1, color: AppColors.border),
                 const SizedBox(height: 8),
                 _sidebarItem(
                   icon: Icons.sync_rounded,
@@ -453,7 +490,7 @@ class ResponsiveScaffold extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: isCollapsed ? MainAxisAlignment.center : MainAxisAlignment.start,
                   children: [
-                    const Icon(Icons.delete_sweep_outlined, size: 18, color: AppColors.textMuted),
+                    Icon(Icons.delete_sweep_outlined, size: 18, color: AppColors.textMuted),
                     if (!isCollapsed) ...[
                       const SizedBox(width: 10),
                       Flexible(
@@ -591,7 +628,7 @@ class ResponsiveScaffold extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
-        border: const Border(
+        border: Border(
           top: BorderSide(color: AppColors.border, width: 0.8),
         ),
         boxShadow: [

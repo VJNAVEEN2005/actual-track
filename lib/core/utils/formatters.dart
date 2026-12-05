@@ -30,6 +30,12 @@ class Formatters {
     return _currencyFormat.format(amount);
   }
 
+  /// Like [currency] but drops ".00" on whole amounts: ₹20,000 not ₹20,000.00.
+  static String money(double amount) {
+    final s = _currencyFormat.format(amount);
+    return s.endsWith('.00') ? s.substring(0, s.length - 3) : s;
+  }
+
   static String compactCurrency(double amount) {
     return _compactCurrency.format(amount);
   }

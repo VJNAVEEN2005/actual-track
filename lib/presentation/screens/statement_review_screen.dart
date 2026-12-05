@@ -316,7 +316,7 @@ class _StatementReviewScreenState extends State<StatementReviewScreen> {
       margin: const EdgeInsets.only(bottom: 8),
       elevation: 0,
       color: AppColors.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.border)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: AppColors.border)),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: () => _editRow(r),

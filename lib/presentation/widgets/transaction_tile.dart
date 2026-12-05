@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/services/receipt_store.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/formatters.dart';
@@ -84,6 +85,12 @@ class TransactionTile extends StatelessWidget {
                           fontSize: 11,
                         ),
                       ),
+                      ListenableBuilder(
+                        listenable: ReceiptStore.instance,
+                        builder: (_, __) => ReceiptStore.instance.has(transaction.id)
+                            ? Icon(Icons.receipt_long_rounded, size: 13, color: AppColors.textMuted)
+                            : const SizedBox.shrink(),
+                      ),
                       if (account != null) ...[
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
@@ -159,7 +166,7 @@ class TransactionTile extends StatelessWidget {
             if (!narrow) ...[
               const SizedBox(width: 10),
               IconButton(
-                icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.textMuted),
+                icon: Icon(Icons.edit_outlined, size: 18, color: AppColors.textMuted),
                 tooltip: 'Edit Transaction',
                 onPressed: onEdit ?? () => EditTransactionModal.show(context, transaction),
                 padding: EdgeInsets.zero,
@@ -170,7 +177,7 @@ class TransactionTile extends StatelessWidget {
             if (onDelete != null) ...[
               const SizedBox(width: 8),
               IconButton(
-                icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.textMuted),
+                icon: Icon(Icons.delete_outline, size: 18, color: AppColors.textMuted),
                 tooltip: 'Delete Transaction',
                 onPressed: onDelete,
                 padding: EdgeInsets.zero,

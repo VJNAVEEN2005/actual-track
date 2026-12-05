@@ -279,7 +279,7 @@ class _SyncScreenState extends State<SyncScreen> {
               IconButton(
                 tooltip: 'Dismiss',
                 onPressed: () => syncEngine.dismissIncomingPairing(),
-                icon: const Icon(Icons.close, color: AppColors.textMuted),
+                icon: Icon(Icons.close, color: AppColors.textMuted),
               ),
             ],
           ),
@@ -368,7 +368,7 @@ class _SyncScreenState extends State<SyncScreen> {
                     InkWell(
                       onTap: () => _showEditDeviceNameDialog(context, syncEngine),
                       borderRadius: BorderRadius.circular(6),
-                      child: const Padding(
+                      child: Padding(
                         padding: EdgeInsets.all(3),
                         child: Icon(Icons.edit_outlined, size: 15, color: AppColors.textMuted),
                       ),
@@ -482,7 +482,7 @@ class _SyncScreenState extends State<SyncScreen> {
             ),
             child: Column(
               children: [
-                const Icon(Icons.wifi_tethering_rounded, size: 40, color: AppColors.textMuted),
+                Icon(Icons.wifi_tethering_rounded, size: 40, color: AppColors.textMuted),
                 const SizedBox(height: 12),
                 Text('Looking for Devices on Same Wi-Fi', style: AppTypography.heading3.copyWith(fontSize: 15)),
                 const SizedBox(height: 4),
@@ -611,7 +611,7 @@ class _SyncScreenState extends State<SyncScreen> {
             ),
             child: Column(
               children: [
-                const Icon(Icons.history_rounded, size: 36, color: AppColors.textMuted),
+                Icon(Icons.history_rounded, size: 36, color: AppColors.textMuted),
                 const SizedBox(height: 8),
                 Text('No sync history yet', style: AppTypography.heading3.copyWith(fontSize: 14)),
                 const SizedBox(height: 2),
@@ -778,7 +778,7 @@ class _SyncScreenState extends State<SyncScreen> {
                     fillColor: AppColors.background,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: AppColors.border),
+                      borderSide: BorderSide(color: AppColors.border),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -897,7 +897,7 @@ class _SyncScreenState extends State<SyncScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Enter the local Wi-Fi IP address shown on your other device:',
               style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
             ),

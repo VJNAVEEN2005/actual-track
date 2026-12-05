@@ -80,7 +80,7 @@ class EnvelopeCard extends StatelessWidget {
                 IconButton(
                   tooltip: 'History',
                   visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.history_rounded, size: 18, color: AppColors.textMuted),
+                  icon: Icon(Icons.history_rounded, size: 18, color: AppColors.textMuted),
                   onPressed: onHistory,
                 ),
               InkWell(
@@ -111,7 +111,7 @@ class EnvelopeCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(width: 4),
-                      const Icon(Icons.edit_outlined, size: 14, color: AppColors.textMuted),
+                      Icon(Icons.edit_outlined, size: 14, color: AppColors.textMuted),
                     ],
                   ),
                 ),

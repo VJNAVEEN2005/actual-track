@@ -162,7 +162,7 @@ class OpenUiRenderer extends StatelessWidget {
                 gridData: FlGridData(
                   show: true,
                   drawVerticalLine: false,
-                  getDrawingHorizontalLine: (_) => const FlLine(color: AppColors.border, strokeWidth: 1),
+                  getDrawingHorizontalLine: (_) => FlLine(color: AppColors.border, strokeWidth: 1),
                 ),
                 titlesData: FlTitlesData(
                   leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -175,7 +175,7 @@ class OpenUiRenderer extends StatelessWidget {
                       interval: (inflowSpots.length / 4).clamp(1.0, 10.0),
                       getTitlesWidget: (val, _) => Text(
                         'Day ${val.toInt() + 1}',
-                        style: const TextStyle(fontSize: 10, color: AppColors.textMuted),
+                        style: TextStyle(fontSize: 10, color: AppColors.textMuted),
                       ),
                     ),
                   ),
@@ -301,7 +301,7 @@ class OpenUiRenderer extends StatelessWidget {
                         const SizedBox(width: 8),
                         Expanded(child: Text(e.value.key, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
                         const SizedBox(width: 8),
-                        Text('${Formatters.currency(amount)} · $pct%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                        Text('${Formatters.currency(amount)} · $pct%', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                       ],
                     ),
                   );
@@ -451,7 +451,7 @@ class OpenUiRenderer extends StatelessWidget {
           ),
           if (invAccounts.isNotEmpty) ...[
             const SizedBox(height: 12),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.border),
             const SizedBox(height: 8),
             ...invAccounts.map((acc) => Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
@@ -637,7 +637,7 @@ class OpenUiRenderer extends StatelessWidget {
                 else if (isCancelled)
                   Row(
                     children: [
-                      const Icon(Icons.cancel_outlined, size: 16, color: AppColors.textMuted),
+                      Icon(Icons.cancel_outlined, size: 16, color: AppColors.textMuted),
                       const SizedBox(width: 6),
                       Text(
                         'Action was cancelled. No changes were made.',
@@ -678,7 +678,7 @@ class OpenUiRenderer extends StatelessWidget {
       children: [
         Container(width: 10, height: 3, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2))),
         const SizedBox(width: 4),
-        Text(label, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+        Text(label, style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
       ],
     );
   }

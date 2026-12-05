@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
@@ -207,6 +208,22 @@ class DbHelper {
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
+
+  /// Settings that hold user data (goals, rewards, reminders) and travel with
+  /// backups. Old backups without them leave the current values alone.
+  static const backedUpSettings = ['savings_goals', 'sikka_rewards', 'subscriptions', 'sms_imported'];
+
+  Future<dynamic> getJson(String key) async {
+    final raw = await getSetting(key);
+    if (raw == null) return null;
+    try {
+      return jsonDecode(raw);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> setJson(String key, Object value) => setSetting(key, jsonEncode(value));
 
   Future<void> close() async {
     final db = _database;

@@ -25,7 +25,7 @@ class MonthSelectorBar extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
-            icon: const Icon(Icons.chevron_left_rounded, size: 20, color: AppColors.textSecondary),
+            icon: Icon(Icons.chevron_left_rounded, size: 20, color: AppColors.textSecondary),
             onPressed: () => provider.prevMonth(),
             splashRadius: 16,
             padding: EdgeInsets.zero,
@@ -53,7 +53,7 @@ class MonthSelectorBar extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.textSecondary),
+            icon: Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.textSecondary),
             onPressed: () => provider.nextMonth(),
             splashRadius: 16,
             padding: EdgeInsets.zero,

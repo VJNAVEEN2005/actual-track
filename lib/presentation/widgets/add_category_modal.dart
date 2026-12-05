@@ -134,7 +134,7 @@ class _AddCategoryModalState extends State<AddCategoryModal> {
                   ],
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close, color: AppColors.textMuted),
+                  icon: Icon(Icons.close, color: AppColors.textMuted),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],

@@ -1,47 +1,49 @@
 import 'package:flutter/material.dart';
 
+/// App palette. Neutrals (surfaces, borders, text, tints) follow [dark];
+/// brand accents are the same in both themes.
 class AppColors {
-  // Light Theme Canvas ("Snow & Emerald")
-  static const Color background = Color(0xFFF8FAFC);
-  static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceSecondary = Color(0xFFF1F5F9);
-  static const Color surfaceTertiary = Color(0xFFE2E8F0);
+  /// Set by ThemeController; every neutral below reads it.
+  static bool dark = false;
+
+  static Color _p(int light, int night) => Color(dark ? night : light);
+
+  // Canvas ("Snow & Emerald" / "Slate night")
+  static Color get background => _p(0xFFF8FAFC, 0xFF0B1120);
+  static Color get surface => _p(0xFFFFFFFF, 0xFF141C2B);
+  static Color get surfaceSecondary => _p(0xFFF1F5F9, 0xFF1C2638);
+  static Color get surfaceTertiary => _p(0xFFE2E8F0, 0xFF263247);
 
   // Borders & Dividers
-  static const Color border = Color(0xFFE2E8F0);
-  static const Color borderSubtle = Color(0xFFEDF2F7);
+  static Color get border => _p(0xFFE2E8F0, 0xFF2A3649);
+  static Color get borderSubtle => _p(0xFFEDF2F7, 0xFF212B3C);
 
   // Typography
-  static const Color textPrimary = Color(0xFF0F172A);
-  static const Color textSecondary = Color(0xFF475569);
-  static const Color textMuted = Color(0xFF94A3B8);
+  static Color get textPrimary => _p(0xFF0F172A, 0xFFF1F5F9);
+  static Color get textSecondary => _p(0xFF475569, 0xFFB6C2D2);
+  static Color get textMuted => _p(0xFF94A3B8, 0xFF7D8BA1);
 
   // Brand Accents
   static const Color emerald = Color(0xFF1FAA59);
-  static const Color emeraldLight = Color(0xFFDDF7E6);
+  static Color get emeraldLight => _p(0xFFDDF7E6, 0xFF123A26);
   static const Color emeraldAccent = Color(0xFF2ECC71);
 
   static const Color cobalt = Color(0xFF2F80FF);
-  static const Color cobaltLight = Color(0xFFDDEBFF);
+  static Color get cobaltLight => _p(0xFFDDEBFF, 0xFF132A4D);
 
   static const Color violet = Color(0xFF8A4DFF);
-  static const Color violetLight = Color(0xFFF0E8FF);
+  static Color get violetLight => _p(0xFFF0E8FF, 0xFF2A1E4D);
   static const Color purple = Color(0xFF8A4DFF);
-  static const Color purpleLight = Color(0xFFF0E8FF);
+  static Color get purpleLight => _p(0xFFF0E8FF, 0xFF2A1E4D);
 
   static const Color coral = Color(0xFFFF4B5C);
-  static const Color coralLight = Color(0xFFFFE4E6);
+  static Color get coralLight => _p(0xFFFFE4E6, 0xFF45171E);
 
   static const Color amber = Color(0xFFE88A00);
-  static const Color amberLight = Color(0xFFFFF1CC);
+  static Color get amberLight => _p(0xFFFFF1CC, 0xFF3E2C0B);
 
   // Flat "lip" under cards instead of blurry shadows: a solid 3px edge.
-  static const Color lip = Color(0xFFE2E8F0);
-  static List<BoxShadow> softShadow = const [
-    BoxShadow(color: lip, offset: Offset(0, 3)),
-  ];
-
-  static List<BoxShadow> hoverShadow = const [
-    BoxShadow(color: Color(0xFFD3DAE3), offset: Offset(0, 5)),
-  ];
+  static Color get lip => _p(0xFFE2E8F0, 0xFF070B14);
+  static List<BoxShadow> get softShadow => [BoxShadow(color: lip, offset: const Offset(0, 3))];
+  static List<BoxShadow> get hoverShadow => [BoxShadow(color: _p(0xFFD3DAE3, 0xFF05080F), offset: const Offset(0, 5))];
 }

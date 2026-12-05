@@ -52,7 +52,7 @@ class _MascotGreetingCardState extends State<MascotGreetingCard> {
     final tint = switch (s.mood) {
       MascotMood.worried => AppColors.amberLight,
       MascotMood.proud => AppColors.emeraldLight,
-      _ => const Color(0xFFFFF7D6),
+      _ => AppColors.dark ? const Color(0xFF3A3212) : const Color(0xFFFFF7D6),
     };
 
     return Container(
@@ -132,5 +132,5 @@ class _BubbleTail extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BubbleTail old) => false;
+  bool shouldRepaint(_BubbleTail old) => true;
 }

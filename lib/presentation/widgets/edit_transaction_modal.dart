@@ -5,6 +5,7 @@ import '../../core/theme/app_typography.dart';
 import '../../core/utils/formatters.dart';
 import '../../data/models/transaction_model.dart';
 import '../../providers/app_provider.dart';
+import 'receipt_field.dart';
 
 enum EditTransactionFormType { expense, income }
 
@@ -91,7 +92,7 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
+            colorScheme: ColorScheme.light(
               primary: AppColors.emerald,
               onPrimary: Colors.white,
               onSurface: AppColors.textPrimary,
@@ -110,7 +111,7 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
         builder: (context, child) {
           return Theme(
             data: Theme.of(context).copyWith(
-              colorScheme: const ColorScheme.light(
+              colorScheme: ColorScheme.light(
                 primary: AppColors.emerald,
                 onPrimary: Colors.white,
                 onSurface: AppColors.textPrimary,
@@ -241,7 +242,7 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
                 ],
               ),
               IconButton(
-                icon: const Icon(Icons.close, size: 20, color: AppColors.textMuted),
+                icon: Icon(Icons.close, size: 20, color: AppColors.textMuted),
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ],
@@ -353,7 +354,7 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
                     isExpanded: true,
                     initialValue: _selectedCategoryId,
                     items: [
-                      const DropdownMenuItem<String>(
+                      DropdownMenuItem<String>(
                         value: null,
                         child: Text('Uncategorized', style: TextStyle(color: AppColors.textMuted)),
                       ),
@@ -422,6 +423,8 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
               ),
             ),
           ),
+          const SizedBox(height: 14),
+          ReceiptField(txId: widget.transaction.id),
           const SizedBox(height: 22),
 
           // Bottom Buttons: Delete & Save
@@ -477,7 +480,7 @@ class _EditTransactionModalState extends State<EditTransactionModal> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.transparent,
+          color: isSelected ? (AppColors.dark ? AppColors.surfaceTertiary : AppColors.surface) : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
           boxShadow: isSelected ? AppColors.softShadow : null,
         ),

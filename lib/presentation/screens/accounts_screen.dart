@@ -93,7 +93,7 @@ class AccountsScreen extends StatelessWidget {
                   children: [
                     TextButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Cancel', style: TextStyle(color: AppColors.textSecondary)),
+                      child: Text('Cancel', style: TextStyle(color: AppColors.textSecondary)),
                     ),
                     const SizedBox(width: 12),
                     ElevatedButton(
@@ -267,7 +267,7 @@ class AccountsScreen extends StatelessWidget {
                           valueColor: AppColors.emerald,
                           subtitle: 'Checking, Savings & Wallets',
                         ),
-                        const Divider(height: 20, color: AppColors.border),
+                        Divider(height: 20, color: AppColors.border),
                         _liquidityRow(
                           icon: Icons.trending_up_rounded,
                           iconColor: AppColors.purple,
@@ -276,7 +276,7 @@ class AccountsScreen extends StatelessWidget {
                           valueColor: AppColors.purple,
                           subtitle: 'Stocks, Mutual Funds, Crypto',
                         ),
-                        const Divider(height: 20, color: AppColors.border),
+                        Divider(height: 20, color: AppColors.border),
                         _liquidityRow(
                           icon: Icons.pie_chart_outline_rounded,
                           iconColor: AppColors.cobalt,

@@ -1,0 +1,9 @@
+<en-IN>
+New in 1.5.0
+• Dark mode: follows your phone, or pick Light or Dark in Settings.
+• App Lock: open the app with fingerprint, face or screen lock.
+• Savings goals: set a target and date, see how much to save each month.
+• Receipt photos: attach a bill to any spend.
+• Subscriptions: repeating payments are found for you, with renewal reminders.
+• Sikka levels: earn coins for logging and staying on budget, and unlock new looks.
+</en-IN>

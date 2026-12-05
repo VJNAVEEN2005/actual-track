@@ -1,17 +1,26 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'core/services/app_lock.dart';
 import 'core/services/notification_service.dart';
+import 'core/services/receipt_store.dart';
+import 'core/services/sikka_rewards.dart';
+import 'core/services/subscription_tracker.dart';
 import 'core/sync/sync_engine.dart';
+import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_controller.dart';
 import 'data/local/db_helper.dart';
+import 'presentation/widgets/app_lock_gate.dart';
 import 'presentation/widgets/home_widget_host.dart';
 import 'presentation/widgets/mascot/celebration_host.dart';
 import 'presentation/widgets/motion.dart';
 import 'presentation/widgets/responsive_scaffold.dart';
 import 'providers/ai_chat_provider.dart';
 import 'providers/app_provider.dart';
+import 'providers/goals_provider.dart';
 import 'providers/navigation_provider.dart';
 
 void main() async {
@@ -29,6 +38,12 @@ void main() async {
     };
 
     DbHelper.initializeFfi();
+    await ThemeController.instance.load();
+    await AppLock.instance.load();
+    await SikkaRewards.instance.load();
+    await GoalsProvider.instance.load();
+    await ReceiptStore.instance.load();
+    await SubscriptionTracker.instance.load();
 
     runApp(const ActualExpenseApp());
   }, (error, stack) {
@@ -57,15 +72,26 @@ class ActualExpenseApp extends StatelessWidget {
         ),
         ChangeNotifierProvider.value(value: SyncEngine.instance..init()),
         ChangeNotifierProvider.value(value: NotificationService.instance),
+        ChangeNotifierProvider.value(value: SikkaRewards.instance),
+        ChangeNotifierProvider.value(value: GoalsProvider.instance),
+        ChangeNotifierProvider.value(value: ReceiptStore.instance),
+        ChangeNotifierProvider.value(value: SubscriptionTracker.instance),
       ],
-      child: MaterialApp(
-        title: 'Actual Track - Expense & Budget',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        home: Builder(
-          builder: (context) => SplashGate(
-            ready: !context.select<AppProvider, bool>((p) => p.isLoading),
-            child: const NotificationHost(child: HomeWidgetHost(child: CelebrationHost(child: ResponsiveScaffold()))),
+      child: ListenableBuilder(
+        listenable: ThemeController.instance,
+        builder: (context, _) => MaterialApp(
+          title: 'Actual Track - Expense & Budget',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.theme,
+          builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: AppColors.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+            child: AppLockGate(child: child!),
+          ),
+          home: Builder(
+            builder: (context) => SplashGate(
+              ready: !context.select<AppProvider, bool>((p) => p.isLoading),
+              child: const NotificationHost(child: HomeWidgetHost(child: CelebrationHost(child: ResponsiveScaffold()))),
+            ),
           ),
         ),
       ),
@@ -100,6 +126,7 @@ class _NotificationHostState extends State<NotificationHost> {
 
   Future<void> _openAdvice(String payload) async {
     if (!mounted) return;
+    if (payload == 'subscriptions') return context.read<NavigationProvider>().setIndex(10);
     context.read<NavigationProvider>().setIndex(6);
     final ai = context.read<AiChatProvider>();
     // On a cold start the saved chat may still be loading.

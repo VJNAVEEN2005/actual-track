@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../core/services/backup_service.dart';
+import '../core/services/receipt_store.dart';
 import '../core/utils/formatters.dart';
 import 'package:uuid/uuid.dart';
 import '../data/local/db_helper.dart';
@@ -401,6 +402,7 @@ class AppProvider extends ChangeNotifier {
 
   Future<void> deleteTransaction(TransactionModel tx) async {
     await _repository.deleteTransaction(tx);
+    await ReceiptStore.instance.remove(tx.id);
     await refreshData();
   }
 

@@ -126,14 +126,14 @@ class AnimatedBar extends StatelessWidget {
   final double value;
   final double minHeight;
   final Color color;
-  final Color background;
+  final Color? background;
 
   const AnimatedBar({
     super.key,
     required this.value,
     required this.color,
     this.minHeight = 8,
-    this.background = AppColors.surfaceSecondary,
+    this.background,
   });
 
   @override
@@ -147,7 +147,7 @@ class AnimatedBar extends StatelessWidget {
         builder: (context, v, _) => LinearProgressIndicator(
           value: v.clamp(0.0, 1.0),
           minHeight: minHeight,
-          backgroundColor: background,
+          backgroundColor: background ?? AppColors.surfaceSecondary,
           valueColor: AlwaysStoppedAnimation(color),
         ),
       ),

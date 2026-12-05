@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../../core/services/sikka_rewards.dart';
 
 enum MascotMood { happy, proud, worried, sleepy, cheering, waving }
 
@@ -15,12 +16,16 @@ class CoinMascot extends StatefulWidget {
   /// Fixed animation phase 0..1 when [animate] is false.
   final double phase;
 
+  /// What Sikka wears (a [SikkaLook] id). Null: whatever the user equipped.
+  final String? look;
+
   const CoinMascot({
     super.key,
     required this.mood,
     this.size = 88,
     this.animate = true,
     this.phase = 0.25,
+    this.look,
   });
 
   @override
@@ -66,10 +71,13 @@ class _CoinMascotState extends State<CoinMascot> with SingleTickerProviderStateM
         duration: const Duration(milliseconds: 380),
         switchInCurve: Curves.elasticOut,
         transitionBuilder: (child, a) => ScaleTransition(scale: Tween(begin: 0.6, end: 1.0).animate(a), child: child),
-        child: CustomPaint(
+        child: ListenableBuilder(
           key: ValueKey(widget.mood),
-          size: Size.square(widget.size),
-          painter: CoinPainter(mood: widget.mood, t: _loop),
+          listenable: SikkaRewards.instance,
+          builder: (context, _) => CustomPaint(
+            size: Size.square(widget.size),
+            painter: CoinPainter(mood: widget.mood, t: _loop, look: widget.look ?? SikkaRewards.instance.equipped),
+          ),
         ),
       ),
     );
@@ -79,7 +87,8 @@ class _CoinMascotState extends State<CoinMascot> with SingleTickerProviderStateM
 class CoinPainter extends CustomPainter {
   final MascotMood mood;
   final Animation<double> t;
-  CoinPainter({required this.mood, required this.t}) : super(repaint: t);
+  final String look;
+  CoinPainter({required this.mood, required this.t, this.look = 'none'}) : super(repaint: t);
 
   // Flat two-tone gold, darker outline, warm brown features.
   static const _outline = Color(0xFFB7791F);
@@ -167,10 +176,98 @@ class CoinPainter extends CustomPainter {
     );
 
     _drawFace(canvas, cx, cy, r, v);
+    _drawLook(canvas, cx, cy, r);
     canvas.restore();
 
     if (mood == MascotMood.sleepy) _zzz(canvas, cx, cy, r, v);
     if (mood == MascotMood.proud) _sparkle(canvas, Offset(cx + r * 1.0, cy - r * 0.9), r * 0.3, v);
+  }
+
+  /// Accessories bought in Sikka's shop, drawn over the coin.
+  void _drawLook(Canvas c, double cx, double cy, double r) {
+    final top = cy - r; // top of the coin
+    switch (look) {
+      case 'shades':
+        final ey = cy - r * 0.1;
+        final lens = Paint()..color = const Color(0xFF1E1E2A);
+        for (final side in [-1.0, 1.0]) {
+          c.drawRRect(
+            RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(cx + side * r * 0.3, ey), width: r * 0.46, height: r * 0.3), Radius.circular(r * 0.1)),
+            lens,
+          );
+          c.drawLine(Offset(cx + side * r * 0.41, ey - r * 0.08), Offset(cx + side * r * 0.25, ey - r * 0.08),
+              Paint()..color = Colors.white.withValues(alpha: 0.5)..strokeWidth = r * 0.04..strokeCap = StrokeCap.round);
+        }
+        c.drawLine(Offset(cx - r * 0.08, ey - r * 0.05), Offset(cx + r * 0.08, ey - r * 0.05), lens..strokeWidth = r * 0.06);
+      case 'cap':
+        final cap = Paint()..color = const Color(0xFF1FAA59);
+        c.drawArc(Rect.fromCenter(center: Offset(cx, top + r * 0.42), width: r * 1.5, height: r * 1.0), math.pi, math.pi, true, cap);
+        c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(cx - r * 0.1, top + r * 0.34, r * 1.05, r * 0.16), Radius.circular(r * 0.08)),
+            Paint()..color = const Color(0xFF15803D));
+        c.drawCircle(Offset(cx, top - r * 0.08), r * 0.08, Paint()..color = const Color(0xFF15803D));
+      case 'bowtie':
+        final by = cy + r * 0.98;
+        final bow = Paint()..color = const Color(0xFFE11D48);
+        for (final side in [-1.0, 1.0]) {
+          c.drawPath(
+            Path()
+              ..moveTo(cx, by)
+              ..lineTo(cx + side * r * 0.34, by - r * 0.17)
+              ..lineTo(cx + side * r * 0.34, by + r * 0.17)
+              ..close(),
+            bow,
+          );
+        }
+        c.drawCircle(Offset(cx, by), r * 0.08, Paint()..color = const Color(0xFF9F1239));
+      case 'party':
+        final hat = Path()
+          ..moveTo(cx - r * 0.42, top + r * 0.16)
+          ..lineTo(cx + r * 0.42, top + r * 0.16)
+          ..lineTo(cx + r * 0.1, top - r * 0.75)
+          ..close();
+        c.drawPath(hat, Paint()..color = const Color(0xFF8A4DFF));
+        c.save();
+        c.clipPath(hat);
+        for (var i = 0; i < 4; i++) {
+          c.drawLine(Offset(cx - r, top - r * 0.6 + i * r * 0.26), Offset(cx + r, top - r * 0.9 + i * r * 0.26),
+              Paint()..color = const Color(0xFFFFC233)..strokeWidth = r * 0.07);
+        }
+        c.restore();
+        c.drawCircle(Offset(cx + r * 0.1, top - r * 0.78), r * 0.11, Paint()..color = const Color(0xFFFF4B5C));
+      case 'headphones':
+        final band = Paint()
+          ..color = const Color(0xFF2F80FF)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = r * 0.13
+          ..strokeCap = StrokeCap.round;
+        c.drawArc(Rect.fromCircle(center: Offset(cx, cy), radius: r * 1.08), math.pi * 1.05, math.pi * 0.9, false, band);
+        for (final side in [-1.0, 1.0]) {
+          c.drawRRect(
+            RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(cx + side * r * 1.0, cy - r * 0.05), width: r * 0.32, height: r * 0.55), Radius.circular(r * 0.14)),
+            Paint()..color = const Color(0xFF1E3A8A),
+          );
+        }
+      case 'tophat':
+        final hatC = Paint()..color = const Color(0xFF1E1E2A);
+        c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(cx, top + r * 0.12), width: r * 1.2, height: r * 0.16), Radius.circular(r * 0.08)), hatC);
+        c.drawRect(Rect.fromLTRB(cx - r * 0.38, top - r * 0.62, cx + r * 0.38, top + r * 0.1), hatC);
+        c.drawRect(Rect.fromLTRB(cx - r * 0.38, top - r * 0.08, cx + r * 0.38, top + r * 0.04), Paint()..color = const Color(0xFF1FAA59));
+      case 'crown':
+        final crown = Path()
+          ..moveTo(cx - r * 0.5, top + r * 0.14)
+          ..lineTo(cx - r * 0.55, top - r * 0.42)
+          ..lineTo(cx - r * 0.25, top - r * 0.14)
+          ..lineTo(cx, top - r * 0.55)
+          ..lineTo(cx + r * 0.25, top - r * 0.14)
+          ..lineTo(cx + r * 0.55, top - r * 0.42)
+          ..lineTo(cx + r * 0.5, top + r * 0.14)
+          ..close();
+        c.drawPath(crown, Paint()..color = const Color(0xFFFFB800));
+        c.drawPath(crown, Paint()..color = _outline..style = PaintingStyle.stroke..strokeWidth = r * 0.05..strokeJoin = StrokeJoin.round);
+        for (final g in [(-0.27, 0xFFFF4B5C), (0.0, 0xFF2F80FF), (0.27, 0xFF1FAA59)]) {
+          c.drawCircle(Offset(cx + g.$1 * r, top - r * 0.02), r * 0.07, Paint()..color = Color(g.$2));
+        }
+    }
   }
 
   void _feet(Canvas c, double cx, double cy, double r) {
@@ -340,5 +437,5 @@ class CoinPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(CoinPainter old) => old.mood != mood;
+  bool shouldRepaint(CoinPainter old) => old.mood != mood || old.look != look;
 }

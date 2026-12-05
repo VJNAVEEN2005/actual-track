@@ -192,7 +192,7 @@ class _AiAdvisorScreenState extends State<AiAdvisorScreen> {
         child: Column(
           children: [
             _topBar(ai),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.border),
             Expanded(
               child: !ai.ready
                   ? const Center(child: CircularProgressIndicator())
@@ -237,7 +237,7 @@ class _AiAdvisorScreenState extends State<AiAdvisorScreen> {
                         style: AppTypography.caption.copyWith(fontSize: 11, color: AppColors.textMuted),
                       ),
                     ),
-                    const Icon(Icons.expand_more, size: 14, color: AppColors.textMuted),
+                    Icon(Icons.expand_more, size: 14, color: AppColors.textMuted),
                   ]),
                 ],
               ),
@@ -245,7 +245,7 @@ class _AiAdvisorScreenState extends State<AiAdvisorScreen> {
           ),
           IconButton(
             tooltip: 'New chat',
-            icon: const Icon(Icons.edit_note_rounded, color: AppColors.textSecondary),
+            icon: Icon(Icons.edit_note_rounded, color: AppColors.textSecondary),
             onPressed: ai.busy || ai.entries.isEmpty
                 ? null
                 : () async {
@@ -265,7 +265,7 @@ class _AiAdvisorScreenState extends State<AiAdvisorScreen> {
           ),
           IconButton(
             tooltip: 'AI settings',
-            icon: const Icon(Icons.tune_rounded, color: AppColors.textSecondary),
+            icon: Icon(Icons.tune_rounded, color: AppColors.textSecondary),
             onPressed: () => AiSettingsScreen.open(context),
           ),
         ],
@@ -310,7 +310,7 @@ class _AiAdvisorScreenState extends State<AiAdvisorScreen> {
                 ActionChip(
                   label: Text(s.replaceAll('₹', Formatters.symbol), style: const TextStyle(fontSize: 12)),
                   backgroundColor: AppColors.surface,
-                  side: const BorderSide(color: AppColors.border),
+                  side: BorderSide(color: AppColors.border),
                   onPressed: () => _send(s.replaceAll('₹', Formatters.symbol)),
                 ),
             ],
@@ -367,7 +367,7 @@ class _AiAdvisorScreenState extends State<AiAdvisorScreen> {
               selectable: !e.streaming,
               styleSheet: MarkdownStyleSheet(
                 p: AppTypography.body.copyWith(height: 1.45, fontSize: 14),
-                strong: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                strong: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                 listBullet: const TextStyle(color: AppColors.emerald),
                 tableBorder: TableBorder.all(color: AppColors.border),
               ),
@@ -403,7 +403,7 @@ class _AiAdvisorScreenState extends State<AiAdvisorScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text(Formatters.shortTime(e.time), style: const TextStyle(fontSize: 10, color: AppColors.textMuted)),
+                Text(Formatters.shortTime(e.time), style: TextStyle(fontSize: 10, color: AppColors.textMuted)),
                 IconButton(
                   visualDensity: VisualDensity.compact,
                   iconSize: 16,
@@ -429,7 +429,7 @@ class _AiAdvisorScreenState extends State<AiAdvisorScreen> {
     final canSend = !ai.busy && ai.hasAnyConnection;
     return Container(
       padding: const EdgeInsets.fromLTRB(6, 6, 8, 8),
-      decoration: const BoxDecoration(color: AppColors.surface, border: Border(top: BorderSide(color: AppColors.border))),
+      decoration: BoxDecoration(color: AppColors.surface, border: Border(top: BorderSide(color: AppColors.border))),
       child: SafeArea(
         top: false,
         child: Column(

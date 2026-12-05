@@ -541,6 +541,9 @@ class ExpenseRepository {
     final categories = await db.query('categories');
     final transactions = await db.query('transactions');
     final schedules = await db.query('schedules');
+    final extras = await db.query('app_settings',
+        where: 'key IN (${List.filled(DbHelper.backedUpSettings.length, '?').join(',')})',
+        whereArgs: DbHelper.backedUpSettings);
 
     final data = {
       'version': 4,
@@ -549,6 +552,7 @@ class ExpenseRepository {
       'categories': categories,
       'transactions': transactions,
       'schedules': schedules,
+      'settings': {for (final r in extras) r['key']: r['value']},
     };
     return jsonEncode(data);
   }
@@ -575,6 +579,13 @@ class ExpenseRepository {
       }
       for (final sch in (data['schedules'] as List)) {
         batch.insert('schedules', Map<String, dynamic>.from(sch));
+      }
+      final settings = data['settings'];
+      if (settings is Map) {
+        for (final e in settings.entries) {
+          if (!DbHelper.backedUpSettings.contains(e.key) || e.value is! String) continue;
+          batch.insert('app_settings', {'key': e.key, 'value': e.value}, conflictAlgorithm: ConflictAlgorithm.replace);
+        }
       }
       await batch.commit(noResult: true);
     });

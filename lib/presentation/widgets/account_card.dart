@@ -99,7 +99,7 @@ class AccountCard extends StatelessWidget {
                     color: AppColors.surfaceSecondary,
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.sync_alt_rounded,
                     size: 14,
                     color: AppColors.textMuted,

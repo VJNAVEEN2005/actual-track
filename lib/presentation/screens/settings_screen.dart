@@ -7,6 +7,8 @@ import 'package:provider/provider.dart';
 import '../../core/services/backup_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/theme/theme_controller.dart';
+import '../../core/services/app_lock.dart';
 import '../../core/utils/share_file.dart';
 import '../../providers/app_provider.dart';
 import '../widgets/notification_settings_card.dart';
@@ -247,7 +249,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: ListTile(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
-                  side: const BorderSide(color: AppColors.border),
+                  side: BorderSide(color: AppColors.border),
                 ),
                 leading: const Icon(Icons.auto_awesome, color: AppColors.emerald),
                 title: Text('AI Assistant', style: AppTypography.bodyBold.copyWith(fontSize: 14)),
@@ -268,7 +270,65 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.payments_outlined, size: 20, color: AppColors.textSecondary),
+                    Icon(Icons.dark_mode_outlined, size: 20, color: AppColors.textSecondary),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text('Appearance', style: AppTypography.bodyBold.copyWith(fontSize: 13))),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                ListenableBuilder(
+                  listenable: ThemeController.instance,
+                  builder: (context, _) => SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<ThemeMode>(
+                      showSelectedIcon: false,
+                      style: const ButtonStyle(visualDensity: VisualDensity.compact),
+                      segments: const [
+                        ButtonSegment(value: ThemeMode.system, label: Text('Auto')),
+                        ButtonSegment(value: ThemeMode.light, label: Text('Light')),
+                        ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
+                      ],
+                      selected: {ThemeController.instance.mode},
+                      onSelectionChanged: (s) => ThemeController.instance.setMode(s.first),
+                    ),
+                  ),
+                ),
+                Divider(height: 24, color: AppColors.border),
+                ListenableBuilder(
+                  listenable: AppLock.instance,
+                  builder: (context, _) => Row(
+                    children: [
+                      Icon(Icons.fingerprint_rounded, size: 20, color: AppColors.textSecondary),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('App Lock', style: AppTypography.bodyBold.copyWith(fontSize: 13)),
+                            const SizedBox(height: 2),
+                            Text(
+                              'Ask for fingerprint, face or screen lock when the app opens.',
+                              style: AppTypography.caption.copyWith(color: AppColors.textSecondary),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Switch(
+                        value: AppLock.instance.enabled,
+                        activeThumbColor: AppColors.emerald,
+                        onChanged: (v) async {
+                          final messenger = ScaffoldMessenger.of(context);
+                          final error = await AppLock.instance.setEnabled(v);
+                          if (error != null) messenger.showSnackBar(SnackBar(content: Text(error)));
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                Divider(height: 24, color: AppColors.border),
+                Row(
+                  children: [
+                    Icon(Icons.payments_outlined, size: 20, color: AppColors.textSecondary),
                     const SizedBox(width: 12),
                     Expanded(child: Text('Currency symbol', style: AppTypography.bodyBold.copyWith(fontSize: 13))),
                     DropdownButton<String>(
@@ -283,7 +343,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ],
                 ),
-                const Divider(height: 24, color: AppColors.border),
+                Divider(height: 24, color: AppColors.border),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   value: provider.autoMonthlyReset,
@@ -295,10 +355,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     style: AppTypography.caption.copyWith(color: AppColors.textSecondary),
                   ),
                 ),
-                const Divider(height: 24, color: AppColors.border),
+                Divider(height: 24, color: AppColors.border),
                 Row(
                   children: [
-                    const Icon(Icons.restart_alt_rounded, size: 20, color: AppColors.textSecondary),
+                    Icon(Icons.restart_alt_rounded, size: 20, color: AppColors.textSecondary),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text('Reset all envelopes now', style: AppTypography.bodyBold.copyWith(fontSize: 13)),
@@ -336,7 +396,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   description: 'Accounts marked as "Investment / Vault" (e.g. Zerodha, Groww, Stocks, Mutual Funds, Crypto) fluctuate with market prices and are tracked separately so they never artificially inflate your spendable budget.',
                 ),
                 const SizedBox(height: 14),
-                const Divider(height: 1, color: AppColors.border),
+                Divider(height: 1, color: AppColors.border),
                 const SizedBox(height: 14),
                 _buildInfoRow(
                   icon: Icons.all_inbox_rounded,
@@ -376,7 +436,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               Platform.isWindows
                                   ? '%APPDATA%\\com.example\\expense_tracker\\actual_expense_tracker.db'
                                   : 'Application Support / Local App Storage',
-                              style: const TextStyle(fontSize: 11, fontFamily: 'monospace', color: AppColors.textSecondary),
+                              style: TextStyle(fontSize: 11, fontFamily: 'monospace', color: AppColors.textSecondary),
                             ),
                             const SizedBox(height: 4),
                             Text(
@@ -410,7 +470,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onPressed: _restoreFromFile,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.textPrimary,
-                        side: const BorderSide(color: AppColors.border),
+                        side: BorderSide(color: AppColors.border),
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
@@ -421,7 +481,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onPressed: _showAutoBackups,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.textPrimary,
-                        side: const BorderSide(color: AppColors.border),
+                        side: BorderSide(color: AppColors.border),
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
@@ -432,7 +492,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onPressed: () => ReportSheet.show(context),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.textPrimary,
-                        side: const BorderSide(color: AppColors.border),
+                        side: BorderSide(color: AppColors.border),
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
@@ -456,7 +516,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Column(
                 children: [
                   Text(
-                    'Actual Track v1.4.1 • Local-First Zero-Based Ledger',
+                    'Actual Track v1.5.0 • Local-First Zero-Based Ledger',
                     style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                   ),
                   const SizedBox(height: 4),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/services/logging_streak.dart';
+import '../../../core/services/sikka_rewards.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../providers/app_provider.dart';
 import 'coin_mascot.dart';
@@ -13,6 +14,11 @@ import 'streak_flame.dart';
 class CelebrationHost extends StatefulWidget {
   final Widget child;
   const CelebrationHost({super.key, required this.child});
+
+  static _CelebrationHostState? _current;
+
+  /// Pops Sikka up with a custom message (goals, rewards, level ups).
+  static void show(String title, String subtitle, {bool big = false}) => _current?._showCustom(title, subtitle, big);
 
   @override
   State<CelebrationHost> createState() => _CelebrationHostState();
@@ -33,9 +39,26 @@ class _CelebrationHostState extends State<CelebrationHost> {
   @override
   void initState() {
     super.initState();
+    CelebrationHost._current = this;
     _app = context.read<AppProvider>();
     _app.addListener(_onChange);
     _onChange();
+  }
+
+  void _showCustom(String title, String subtitle, bool big) {
+    if (!mounted) return;
+    _hide?.cancel();
+    setState(() {
+      _streak = LoggingStreak.of(_app.transactions);
+      _pieces = big ? 120 : 40;
+      _burst++;
+      _show = true;
+      _title = title;
+      _subtitle = subtitle;
+    });
+    _hide = Timer(Duration(milliseconds: big ? 3600 : 2800), () {
+      if (mounted) setState(() => _show = false);
+    });
   }
 
   void _onChange() {
@@ -46,7 +69,14 @@ class _CelebrationHostState extends State<CelebrationHost> {
     final count = _app.transactions.length;
     final before = _baseline;
     _baseline = count;
-    if (before == null || count <= before) return;
+    if (before == null) {
+      // App just loaded: pay out last month's on-budget bonus once.
+      SikkaRewards.instance.checkLastMonth(_app.transactions, _app.categories).then((msg) {
+        if (msg != null) Timer(const Duration(seconds: 3), () => _showCustom('Great month!', msg, true));
+      });
+      return;
+    }
+    if (count <= before) return;
     _celebrate();
   }
 
@@ -75,11 +105,15 @@ class _CelebrationHostState extends State<CelebrationHost> {
     _hide = Timer(Duration(milliseconds: milestone ? 3400 : 2400), () {
       if (mounted) setState(() => _show = false);
     });
+    SikkaRewards.instance.checkLogging(_app.transactions).then((msg) {
+      if (msg != null && mounted && _show) setState(() => _subtitle = '$_subtitle · $msg');
+    });
   }
 
   @override
   void dispose() {
     _hide?.cancel();
+    if (CelebrationHost._current == this) CelebrationHost._current = null;
     _app.removeListener(_onChange);
     super.dispose();
   }
@@ -152,9 +186,9 @@ class CelebrationToast extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: AppColors.textPrimary)),
+                  Text(title, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: AppColors.textPrimary)),
                   const SizedBox(height: 2),
-                  Text(subtitle, style: const TextStyle(fontSize: 12.5, color: AppColors.textSecondary, height: 1.3)),
+                  Text(subtitle, style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary, height: 1.3)),
                 ],
               ),
             ),

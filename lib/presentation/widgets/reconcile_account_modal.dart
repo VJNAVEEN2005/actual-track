@@ -72,7 +72,7 @@ class ReconcileAccountModal {
                       ),
                       IconButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.close, size: 20, color: AppColors.textMuted),
+                        icon: Icon(Icons.close, size: 20, color: AppColors.textMuted),
                       ),
                     ],
                   ),

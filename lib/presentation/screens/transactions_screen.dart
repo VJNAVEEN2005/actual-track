@@ -104,7 +104,7 @@ class TransactionsScreen extends StatelessWidget {
                     onChanged: (val) => provider.setSearchQuery(val),
                     decoration: InputDecoration(
                       hintText: 'Search by payee, note, or amount...',
-                      prefixIcon: const Icon(Icons.search, color: AppColors.textMuted, size: 20),
+                      prefixIcon: Icon(Icons.search, color: AppColors.textMuted, size: 20),
                       filled: true,
                       fillColor: AppColors.surfaceSecondary,
                       border: OutlineInputBorder(

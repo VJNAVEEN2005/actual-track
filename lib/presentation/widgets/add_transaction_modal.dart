@@ -266,7 +266,7 @@ class _AddTransactionModalState extends State<AddTransactionModal> with SingleTi
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close, color: AppColors.textMuted),
+                  icon: Icon(Icons.close, color: AppColors.textMuted),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
@@ -518,7 +518,7 @@ class _AddTransactionModalState extends State<AddTransactionModal> with SingleTi
           curve: Curves.easeOutCubic,
           padding: const EdgeInsets.symmetric(vertical: 9),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.surface : Colors.transparent,
+            color: isSelected ? (AppColors.dark ? AppColors.surfaceTertiary : AppColors.surface) : Colors.transparent,
             borderRadius: BorderRadius.circular(8),
             boxShadow: isSelected ? AppColors.softShadow : null,
           ),

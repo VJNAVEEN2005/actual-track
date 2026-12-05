@@ -4,6 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import '../../providers/app_provider.dart';
+import '../../providers/goals_provider.dart';
+import 'sikka_rewards.dart';
+import 'subscription_tracker.dart';
 
 /// One backup file on the phone.
 class BackupFile {
@@ -102,6 +105,10 @@ class BackupService {
     await _writeAtomic(File(p.join(dir.path, 'before_restore_$stamp.json')), await app.exportBackup());
     await _prune('before_restore_', _keepSafety);
     await app.importBackup(raw);
+    // Goals and Sikka's coins ride along in the backup's settings.
+    await GoalsProvider.instance.load();
+    await SikkaRewards.instance.load();
+    await SubscriptionTracker.instance.load();
   }
 
   static Future<void> _writeAtomic(File f, String data) async {

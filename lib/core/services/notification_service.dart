@@ -9,6 +9,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../data/local/db_helper.dart';
 import '../../providers/app_provider.dart';
 import 'spending_insights.dart';
+import 'subscription_tracker.dart';
 
 /// Phone notifications: envelope alerts (80% / over budget) and daily + weekly
 /// spending summaries with a tip. Everything is computed on the phone.
@@ -22,6 +23,7 @@ class NotificationService extends ChangeNotifier {
   static const _dailyId = 100;
   static const _weeklyId = 101;
   static const _alertBase = 1000;
+  static const _renewBase = 3000; // up to 50 subscription reminders
 
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
@@ -152,6 +154,7 @@ class NotificationService extends ChangeNotifier {
     try {
       await _checkBudgetAlerts(p);
       await _scheduleSummaries(p);
+      await _scheduleRenewals(p);
     } catch (e) {
       debugPrint('Notification update failed: $e');
     }
@@ -191,6 +194,33 @@ class NotificationService extends ChangeNotifier {
         notificationDetails: _details('weekly_summary', 'Weekly summary', 'Your week by category, with advice', body: s.body),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         payload: 'advice_week',
+      );
+    }
+  }
+
+  /// Reminders a couple of days before subscriptions the user asked about renew.
+  Future<void> _scheduleRenewals(AppProvider p) async {
+    for (var i = 0; i < 50; i++) {
+      await _plugin.cancel(id: _renewBase + i);
+    }
+    if (!enabled) return;
+    final tracker = SubscriptionTracker.instance;
+    final now = tz.TZDateTime.now(tz.local);
+    final subs = SubscriptionTracker.detect(p.transactions).where((s) => tracker.remindsFor(s.key) && !tracker.isIgnored(s.key));
+    var i = 0;
+    for (final s in subs.take(50)) {
+      final due = s.nextDate;
+      var at = tz.TZDateTime(tz.local, due.year, due.month, due.day - SubscriptionTracker.remindDaysBefore, 9);
+      if (!at.isAfter(now)) continue;
+      final body = '${_money(p, s.amount)} is due on ${due.day}/${due.month}. Still using it? Cancel before then if not.';
+      await _plugin.zonedSchedule(
+        id: _renewBase + i++,
+        title: '${s.name} renews in ${SubscriptionTracker.remindDaysBefore} days',
+        body: body,
+        scheduledDate: at,
+        notificationDetails: _details('renewals', 'Subscription reminders', 'Before a subscription renews', body: body),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: 'subscriptions',
       );
     }
   }
