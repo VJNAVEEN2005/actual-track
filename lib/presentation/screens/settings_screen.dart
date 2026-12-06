@@ -516,7 +516,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Column(
                 children: [
                   Text(
-                    'Actual Track v1.5.1 • Local-First Zero-Based Ledger',
+                    'Actual Track v1.5.2 • Local-First Zero-Based Ledger',
                     style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                   ),
                   const SizedBox(height: 4),

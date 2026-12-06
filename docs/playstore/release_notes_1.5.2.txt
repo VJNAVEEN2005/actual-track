@@ -1,0 +1,5 @@
+<en-IN>
+New in 1.5.2
+• Fixed an update problem: the new features from 1.4 and 1.5 now really arrive. Dark mode, App Lock, savings goals, receipt photos, subscriptions, Sikka levels, backups, reports and the home-screen widget.
+• Splash screen logo is centred.
+</en-IN>
